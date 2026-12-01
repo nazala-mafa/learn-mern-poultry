@@ -1,0 +1,15 @@
+import { z } from "zod";
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+  PORT: z.coerce.number().default(4000),
+  CORS_ORIGIN: z.string().default("http://localhost:5173"),
+  DATABASE_URL: z.string().min(1),
+  DATABASE_HOST: z.string().default("localhost"),
+  DATABASE_PORT: z.coerce.number().default(3306),
+  DATABASE_USER: z.string(),
+  DATABASE_PASSWORD: z.string().default(""),
+  DATABASE_NAME: z.string(),
+});
+
+export const env = envSchema.parse(process.env);
