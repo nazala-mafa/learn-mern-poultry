@@ -1,13 +1,8 @@
 import { Router } from "express";
-import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
+import { createUserSchema } from "../schemas/user.js";
 
 export const usersRouter = Router();
-
-const createUserSchema = z.object({
-  email: z.email(),
-  name: z.string().min(1).optional(),
-});
 
 usersRouter.get("/", async (_req, res) => {
   res.json(await prisma.user.findMany({ orderBy: { id: "desc" } }));

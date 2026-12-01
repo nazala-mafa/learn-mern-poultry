@@ -26,7 +26,9 @@ mern-poultry/
 │   │       ├── config/env.ts    # .env validation (Zod)
 │   │       ├── lib/prisma.ts    # Prisma client + MySQL adapter
 │   │       ├── middlewares/     # error handler, 404
+│   │       ├── docs/openapi.ts  # OpenAPI spec (Swagger)
 │   │       ├── routes/          # /api/health, /api/users
+│   │       ├── schemas/         # Zod schemas (validation + docs)
 │   │       ├── app.ts
 │   │       └── index.ts
 │   └── web/
@@ -108,6 +110,12 @@ Run `make help` for the full list.
 | GET | `/api/health` | API and database status |
 | GET | `/api/users` | List users |
 | POST | `/api/users` | Create a user `{ email, name? }` |
+| GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |
+| GET | `/api/docs.json` | Raw OpenAPI 3.1 spec |
+
+The spec is generated from the Zod schemas in `apps/server/src/schemas/` by
+[`@asteasolutions/zod-to-openapi`](https://github.com/asteasolutions/zod-to-openapi).
+When you add an endpoint, register it in `apps/server/src/docs/openapi.ts`.
 
 ## Adding a shadcn component
 
