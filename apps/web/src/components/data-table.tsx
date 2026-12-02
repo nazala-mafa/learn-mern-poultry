@@ -6,6 +6,7 @@ import {
   type Column,
   type ColumnDef,
   type ColumnOrderState,
+  type Row,
   type RowData,
   type VisibilityState,
 } from "@tanstack/react-table";
@@ -82,6 +83,55 @@ function pinProps<TData>(column: Column<TData>): { className: string; style: CSS
       ...(side === "left" ? { left: column.getStart("left") } : { right: 0 }),
     },
   };
+}
+
+/** How many fields a card shows before "show all". */
+const CARD_FIELDS = 6;
+
+/** One row as a card, for screens too narrow for the table. */
+function RowCard<TData>({ row, titleIds }: { row: Row<TData>; titleIds: string[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const cells = row.getVisibleCells();
+  const render = (cell: (typeof cells)[number]) => flexRender(cell.column.columnDef.cell, cell.getContext());
+  const number = cells.find((c) => c.column.id === NUMBER_ID);
+  const actions = cells.find((c) => c.column.id === ACTIONS_ID);
+  const data = cells.filter((c) => c !== number && c !== actions);
+  // Frozen columns identify the row; without any, the first column does.
+  const frozen = data.filter((c) => titleIds.includes(c.column.id));
+  const title = frozen.length ? frozen : data.slice(0, 1);
+  const fields = data.filter((c) => !title.includes(c));
+
+  return (
+    <li className="grid min-w-0 gap-3 rounded-2xl border p-3 text-sm">
+      <div className="flex min-w-0 items-start gap-2">
+        {number && <span className="text-muted-foreground tabular-nums">{render(number)}.</span>}
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 font-medium break-words">
+          {title.map((cell, i) => (
+            <div key={cell.id} className="flex min-w-0 items-center gap-2">
+              {i > 0 && <span className="text-muted-foreground">·</span>}
+              {render(cell)}
+            </div>
+          ))}
+        </div>
+      </div>
+      {fields.length > 0 && (
+        <dl className="grid gap-2">
+          {(expanded ? fields : fields.slice(0, CARD_FIELDS)).map((cell) => (
+            <div key={cell.id} className="flex items-start justify-between gap-3">
+              <dt className="text-muted-foreground shrink-0">{columnLabel(cell.column)}</dt>
+              <dd className="flex min-w-0 flex-col items-end text-right break-words">{render(cell)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {fields.length > CARD_FIELDS && (
+        <Button variant="ghost" size="sm" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? t.table.showLess : t.table.showMore(fields.length - CARD_FIELDS)}
+        </Button>
+      )}
+      {actions && <div className="border-t pt-2 [&_[data-slot=button]]:size-10">{render(actions)}</div>}
+    </li>
+  );
 }
 
 export function DataTable<TData>({
@@ -174,6 +224,23 @@ export function DataTable<TData>({
 
   const rows = table.getRowModel().rows;
 
+  const emptyContent = isLoading ? (
+    t.common.loading
+  ) : (
+    // Sticky keeps the picture in view when the table scrolls sideways.
+    <div className="sticky left-0 mx-auto grid w-[min(100%,18rem)] justify-items-center gap-2 py-4 md:mx-0">
+      <img
+        src={`/brand/${emptyMessage === t.common.loadFailed ? "error" : "empty"}-state.webp`}
+        alt=""
+        className="size-32"
+      />
+      {emptyMessage}
+    </div>
+  );
+
+  // The cards have no clickable headers, so sorting gets its own control there.
+  const sortable = movable.filter((c) => c.getCanSort());
+
   return (
     <div className="grid min-w-0 gap-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -194,7 +261,7 @@ export function DataTable<TData>({
               value={query.filters[column.columnDef.meta!.filterKey ?? column.id] ?? ALL}
               onValueChange={(value) => setFilter(column.columnDef.meta!.filterKey ?? column.id, value)}
             >
-              <SelectTrigger aria-label={t.table.filterBy(columnLabel(column))} className="min-w-40">
+              <SelectTrigger aria-label={t.table.filterBy(columnLabel(column))} className="min-w-40 flex-1 sm:flex-none">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper">
@@ -250,7 +317,49 @@ export function DataTable<TData>({
         </DropdownMenu>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border">
+      {sortable.length > 0 && (
+        <div className="flex gap-2 md:hidden">
+          <Select
+            value={query.sort || ALL}
+            onValueChange={(value) => onQueryChange({ sort: value === ALL ? undefined : value, order: query.order })}
+          >
+            <SelectTrigger aria-label={t.table.sortBy} className="min-w-0 flex-1">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectGroup>
+                <SelectItem value={ALL}>{t.table.defaultOrder}</SelectItem>
+                {sortable.map((column) => (
+                  <SelectItem key={column.id} value={column.id}>
+                    {columnLabel(column)}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <Button
+            size="icon"
+            variant="outline"
+            aria-label={query.order === "desc" ? t.table.descending : t.table.ascending}
+            disabled={!query.sort}
+            onClick={() => onQueryChange({ order: query.order === "desc" ? "asc" : "desc" })}
+          >
+            <HugeiconsIcon icon={query.order === "desc" ? ArrowDown01Icon : ArrowUp01Icon} strokeWidth={2} />
+          </Button>
+        </div>
+      )}
+
+      {rows.length ? (
+        <ul className="grid min-w-0 gap-3 md:hidden">
+          {rows.map((row) => (
+            <RowCard key={row.id} row={row} titleIds={frozenColumns} />
+          ))}
+        </ul>
+      ) : (
+        <div className="text-muted-foreground rounded-2xl border p-3 text-center text-sm md:hidden">{emptyContent}</div>
+      )}
+
+      <div className="hidden overflow-hidden rounded-2xl border md:block">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((group) => (
@@ -301,19 +410,7 @@ export function DataTable<TData>({
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getVisibleLeafColumns().length} className="text-muted-foreground text-center">
-                  {isLoading ? (
-                    t.common.loading
-                  ) : (
-                    // Sticky keeps the picture in view when the table scrolls sideways.
-                    <div className="sticky left-0 grid w-[min(100%,18rem)] justify-items-center gap-2 py-4">
-                      <img
-                        src={`/brand/${emptyMessage === t.common.loadFailed ? "error" : "empty"}-state.webp`}
-                        alt=""
-                        className="size-32"
-                      />
-                      {emptyMessage}
-                    </div>
-                  )}
+                  {emptyContent}
                 </TableCell>
               </TableRow>
             )}

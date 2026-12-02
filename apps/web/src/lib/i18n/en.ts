@@ -67,6 +67,12 @@ export const en: Dictionary = {
     reload: "Reload",
   },
   table: {
+    sortBy: "Sort by",
+    defaultOrder: "Default order",
+    ascending: "Ascending",
+    descending: "Descending",
+    showMore: (n: number) => `Show ${n} more`,
+    showLess: "Show less",
     search: "Search",
     searchPlaceholder: "Search…",
     filterBy: (column) => `Filter by ${column}`,
