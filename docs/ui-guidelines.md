@@ -11,6 +11,12 @@ Setiap halaman index menu memiliki:
 3. **Tombol tambah data**
 4. **Datatable**
 
+### Menu view-only
+
+Menu dengan data statis (misalnya Roles) tidak memiliki tombol tambah, edit, dan hapus. Kolom aksinya hanya berisi ikon lihat detail, yang membuka modal.
+
+Data berupa daftar yang panjang (misalnya akses pada role) hanya ditampilkan jumlahnya di datatable; daftarnya ditampilkan di detail data.
+
 ## Datatable
 
 | Fitur | Ketentuan |
@@ -37,7 +43,7 @@ Form tambah dan edit ditampilkan dalam **modal**.
 | `DataTable` | `apps/web/src/components/data-table.tsx` | Datatable dengan semua fitur di atas. Search, filter, sort, dan pagination diproses di server; state-nya disimpan di query URL lewat `useTableQuery` (`apps/web/src/lib/table-query.ts`). |
 | `FormModal`, `FormField` | `apps/web/src/components/form-modal.tsx` | Modal form untuk tambah, edit, dan konfirmasi hapus |
 
-Contoh pemakaian ada di `apps/web/src/pages/users.tsx`.
+Contoh pemakaian ada di `apps/web/src/pages/users.tsx`, dan versi view-only di `apps/web/src/pages/roles.tsx`.
 
 Props penting `DataTable`:
 

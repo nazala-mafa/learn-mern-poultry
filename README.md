@@ -121,7 +121,7 @@ Run `make help` for the full list.
 | PATCH | `/api/users/:id` | Update a user (partial) |
 | DELETE | `/api/users/:id` | Delete a user |
 | POST | `/api/uploads` | Upload a single file (`multipart/form-data`, field `file`) |
-| GET | `/api/roles` | List static roles & their permissions |
+| GET | `/api/roles?page=&perPage=&search=&sort=&order=&permission=` | List static roles & their permissions as `{ data, meta, summary }` |
 | GET | `/api/roles/:code` | Get a single role by code |
 | GET | `/api/permissions` | List all static permissions |
 | GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |

@@ -41,4 +41,4 @@ Jika `page` dan `perPage` tidak dikirim, semua data dikembalikan.
 3. Daftarkan di `apps/server/src/docs/openapi.ts` dengan `listResponseSchema(item, summary)`.
 4. Di web, pakai tipe `ListResponse<TItem, TSummary>`, `useTableQuery` (state tabel di URL), dan `DataTable`.
 
-Contoh: `GET /api/users`.
+Contoh: `GET /api/users` (data dari database) dan `GET /api/roles` (data statis, diproses di memori).

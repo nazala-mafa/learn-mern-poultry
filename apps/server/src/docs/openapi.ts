@@ -15,6 +15,8 @@ import {
   permissionCodeSchema,
   permissionSchema,
   roleCodeParamSchema,
+  roleListQuerySchema,
+  roleListSummarySchema,
   roleSchema,
 } from "../schemas/role.js";
 
@@ -164,8 +166,11 @@ registry.registerPath({
   path: "/roles",
   tags: ["Roles & Permissions"],
   summary: "List roles with their permission codes (static data)",
+  description: "Returns every role unless `page` or `perPage` is sent.",
+  request: { query: roleListQuerySchema },
   responses: {
-    200: json(z.array(roleSchema), "List of roles"),
+    200: json(listResponseSchema(roleSchema, roleListSummarySchema), "List of roles"),
+    400: json(errorSchema, "Invalid query"),
   },
 });
 

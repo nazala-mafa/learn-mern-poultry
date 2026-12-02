@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
 import axios from "axios";
@@ -7,7 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 import { api, uploadFile, type User } from "@/lib/api";
 import { useRoles, useUsers } from "@/lib/queries";
-import { toParams, useTableQuery } from "@/lib/table-query";
+import { toParams, useClampPage, useTableQuery } from "@/lib/table-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/data-table";
@@ -78,13 +78,7 @@ export function UsersPage() {
   const users = useUsers({ ...toParams(query), page: query.page, perPage: query.perPage });
   const roles = useRoles();
 
-  // E.g. the last item of the last page was deleted: step back to a page that exists.
-  const totalPages = users.isPlaceholderData ? undefined : users.data?.meta.totalPages;
-  useEffect(() => {
-    if (totalPages !== undefined && query.page > Math.max(totalPages, 1)) {
-      setQuery({ page: Math.max(totalPages, 1) }, { replace: true });
-    }
-  }, [totalPages, query.page, setQuery]);
+  useClampPage(users.isPlaceholderData ? undefined : users.data?.meta.totalPages, query.page, setQuery);
 
   const toggleRole = (code: string) => {
     setSelectedRoles((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
@@ -170,7 +164,7 @@ export function UsersPage() {
                   meta: {
                     ...c.meta,
                     filterKey: "role",
-                    filterOptions: roles.data?.map((r) => ({ value: r.code, label: r.name })) ?? [],
+                    filterOptions: roles.data?.data.map((r) => ({ value: r.code, label: r.name })) ?? [],
                   },
                 }
               : c,
@@ -246,10 +240,10 @@ export function UsersPage() {
             </label>
           ) : null}
         </FormField>
-        {roles.data?.length ? (
+        {roles.data?.data.length ? (
           <FormField label="Roles">
             <div className="flex flex-wrap gap-2">
-              {roles.data.map((role) => {
+              {roles.data.data.map((role) => {
                 const checked = selectedRoles.includes(role.code);
                 return (
                   <Button

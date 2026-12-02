@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type ListResponse, type Role, type User, type UserSummary } from "@/lib/api";
+import { api, type ListResponse, type Permission, type Role, type RoleListSummary, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
@@ -15,8 +15,16 @@ export const useUsers = (params: Record<string, string | number>) =>
     placeholderData: keepPreviousData,
   });
 
-export const useRoles = () =>
+/** Without params every role is returned. */
+export const useRoles = (params: Record<string, string | number> = {}) =>
   useQuery({
-    queryKey: ["roles"],
-    queryFn: async () => (await api.get<Role[]>("/roles")).data,
+    queryKey: ["roles", params],
+    queryFn: async () => (await api.get<ListResponse<Role, RoleListSummary>>("/roles", { params })).data,
+    placeholderData: keepPreviousData,
+  });
+
+export const usePermissions = () =>
+  useQuery({
+    queryKey: ["permissions"],
+    queryFn: async () => (await api.get<Permission[]>("/permissions")).data,
   });

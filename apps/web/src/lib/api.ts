@@ -47,6 +47,11 @@ export type UserSummary = {
   byRole: (RoleSummary & { count: number })[];
 };
 
+export type RoleListSummary = {
+  total: number;
+  totalPermissions: number;
+};
+
 export type UploadResult = {
   uri: string;
   filename: string;

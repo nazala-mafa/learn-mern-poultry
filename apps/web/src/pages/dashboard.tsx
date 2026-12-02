@@ -8,7 +8,7 @@ export function DashboardPage() {
 
   const stats = [
     { label: "Users", value: users.data?.summary.total ?? "—", href: "#/users" },
-    { label: "Roles", value: roles.data?.length ?? "—", href: "#/roles" },
+    { label: "Roles", value: roles.data?.meta.total ?? "—", href: "#/roles" },
     {
       label: "API",
       value: health.isLoading ? "Checking…" : health.isError ? "Offline" : (health.data?.status ?? "—"),

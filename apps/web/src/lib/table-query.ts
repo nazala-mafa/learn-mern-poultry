@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 /** Datatable state that lives in the URL: `#/users?page=2&search=budi&sort=name&order=desc&role=staff`. */
 export type TableQuery = {
@@ -61,4 +61,20 @@ export function useTableQuery(options: Options) {
   };
 
   return [parse(hash, options), setQuery] as const;
+}
+
+/**
+ * Steps back to a page that exists, e.g. after the last item of the last page was deleted.
+ * Pass `undefined` while `totalPages` is not known yet.
+ */
+export function useClampPage(
+  totalPages: number | undefined,
+  page: number,
+  setQuery: ReturnType<typeof useTableQuery>[1],
+) {
+  useEffect(() => {
+    if (totalPages !== undefined && page > Math.max(totalPages, 1)) {
+      setQuery({ page: Math.max(totalPages, 1) }, { replace: true });
+    }
+  }, [totalPages, page, setQuery]);
 }
