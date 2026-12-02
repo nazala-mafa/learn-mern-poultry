@@ -218,6 +218,9 @@ export type PipaWhereInput = {
   kapasitas?: Prisma.IntFilter<"Pipa"> | number
   flock?: Prisma.XOR<Prisma.FlockScalarRelationFilter, Prisma.FlockWhereInput>
   pakanItems?: Prisma.PerhitunganPakanItemListRelationFilter
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiListRelationFilter
+  populasiAyam?: Prisma.PopulasiAyamListRelationFilter
+  ayamPindahMasuk?: Prisma.AyamPindahListRelationFilter
 }
 
 export type PipaOrderByWithRelationInput = {
@@ -227,6 +230,9 @@ export type PipaOrderByWithRelationInput = {
   kapasitas?: Prisma.SortOrder
   flock?: Prisma.FlockOrderByWithRelationInput
   pakanItems?: Prisma.PerhitunganPakanItemOrderByRelationAggregateInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiOrderByRelationAggregateInput
+  populasiAyam?: Prisma.PopulasiAyamOrderByRelationAggregateInput
+  ayamPindahMasuk?: Prisma.AyamPindahOrderByRelationAggregateInput
   _relevance?: Prisma.PipaOrderByRelevanceInput
 }
 
@@ -240,6 +246,9 @@ export type PipaWhereUniqueInput = Prisma.AtLeast<{
   kapasitas?: Prisma.IntFilter<"Pipa"> | number
   flock?: Prisma.XOR<Prisma.FlockScalarRelationFilter, Prisma.FlockWhereInput>
   pakanItems?: Prisma.PerhitunganPakanItemListRelationFilter
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiListRelationFilter
+  populasiAyam?: Prisma.PopulasiAyamListRelationFilter
+  ayamPindahMasuk?: Prisma.AyamPindahListRelationFilter
 }, "id">
 
 export type PipaOrderByWithAggregationInput = {
@@ -269,6 +278,9 @@ export type PipaCreateInput = {
   kapasitas: number
   flock: Prisma.FlockCreateNestedOneWithoutPipasInput
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahCreateNestedManyWithoutTujuanPipaInput
 }
 
 export type PipaUncheckedCreateInput = {
@@ -277,6 +289,9 @@ export type PipaUncheckedCreateInput = {
   nama: string
   kapasitas: number
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedCreateNestedManyWithoutTujuanPipaInput
 }
 
 export type PipaUpdateInput = {
@@ -284,6 +299,9 @@ export type PipaUpdateInput = {
   kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
   flock?: Prisma.FlockUpdateOneRequiredWithoutPipasNestedInput
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUpdateManyWithoutTujuanPipaNestedInput
 }
 
 export type PipaUncheckedUpdateInput = {
@@ -292,6 +310,9 @@ export type PipaUncheckedUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedUpdateManyWithoutTujuanPipaNestedInput
 }
 
 export type PipaCreateManyInput = {
@@ -423,10 +444,55 @@ export type PipaUpdateOneRequiredWithoutPakanItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PipaUpdateToOneWithWhereWithoutPakanItemsInput, Prisma.PipaUpdateWithoutPakanItemsInput>, Prisma.PipaUncheckedUpdateWithoutPakanItemsInput>
 }
 
+export type PipaCreateNestedOneWithoutPengadaanDistribusiInput = {
+  create?: Prisma.XOR<Prisma.PipaCreateWithoutPengadaanDistribusiInput, Prisma.PipaUncheckedCreateWithoutPengadaanDistribusiInput>
+  connectOrCreate?: Prisma.PipaCreateOrConnectWithoutPengadaanDistribusiInput
+  connect?: Prisma.PipaWhereUniqueInput
+}
+
+export type PipaUpdateOneRequiredWithoutPengadaanDistribusiNestedInput = {
+  create?: Prisma.XOR<Prisma.PipaCreateWithoutPengadaanDistribusiInput, Prisma.PipaUncheckedCreateWithoutPengadaanDistribusiInput>
+  connectOrCreate?: Prisma.PipaCreateOrConnectWithoutPengadaanDistribusiInput
+  upsert?: Prisma.PipaUpsertWithoutPengadaanDistribusiInput
+  connect?: Prisma.PipaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PipaUpdateToOneWithWhereWithoutPengadaanDistribusiInput, Prisma.PipaUpdateWithoutPengadaanDistribusiInput>, Prisma.PipaUncheckedUpdateWithoutPengadaanDistribusiInput>
+}
+
+export type PipaCreateNestedOneWithoutPopulasiAyamInput = {
+  create?: Prisma.XOR<Prisma.PipaCreateWithoutPopulasiAyamInput, Prisma.PipaUncheckedCreateWithoutPopulasiAyamInput>
+  connectOrCreate?: Prisma.PipaCreateOrConnectWithoutPopulasiAyamInput
+  connect?: Prisma.PipaWhereUniqueInput
+}
+
+export type PipaUpdateOneRequiredWithoutPopulasiAyamNestedInput = {
+  create?: Prisma.XOR<Prisma.PipaCreateWithoutPopulasiAyamInput, Prisma.PipaUncheckedCreateWithoutPopulasiAyamInput>
+  connectOrCreate?: Prisma.PipaCreateOrConnectWithoutPopulasiAyamInput
+  upsert?: Prisma.PipaUpsertWithoutPopulasiAyamInput
+  connect?: Prisma.PipaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PipaUpdateToOneWithWhereWithoutPopulasiAyamInput, Prisma.PipaUpdateWithoutPopulasiAyamInput>, Prisma.PipaUncheckedUpdateWithoutPopulasiAyamInput>
+}
+
+export type PipaCreateNestedOneWithoutAyamPindahMasukInput = {
+  create?: Prisma.XOR<Prisma.PipaCreateWithoutAyamPindahMasukInput, Prisma.PipaUncheckedCreateWithoutAyamPindahMasukInput>
+  connectOrCreate?: Prisma.PipaCreateOrConnectWithoutAyamPindahMasukInput
+  connect?: Prisma.PipaWhereUniqueInput
+}
+
+export type PipaUpdateOneRequiredWithoutAyamPindahMasukNestedInput = {
+  create?: Prisma.XOR<Prisma.PipaCreateWithoutAyamPindahMasukInput, Prisma.PipaUncheckedCreateWithoutAyamPindahMasukInput>
+  connectOrCreate?: Prisma.PipaCreateOrConnectWithoutAyamPindahMasukInput
+  upsert?: Prisma.PipaUpsertWithoutAyamPindahMasukInput
+  connect?: Prisma.PipaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PipaUpdateToOneWithWhereWithoutAyamPindahMasukInput, Prisma.PipaUpdateWithoutAyamPindahMasukInput>, Prisma.PipaUncheckedUpdateWithoutAyamPindahMasukInput>
+}
+
 export type PipaCreateWithoutFlockInput = {
   nama: string
   kapasitas: number
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahCreateNestedManyWithoutTujuanPipaInput
 }
 
 export type PipaUncheckedCreateWithoutFlockInput = {
@@ -434,6 +500,9 @@ export type PipaUncheckedCreateWithoutFlockInput = {
   nama: string
   kapasitas: number
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedCreateNestedManyWithoutTujuanPipaInput
 }
 
 export type PipaCreateOrConnectWithoutFlockInput = {
@@ -476,6 +545,9 @@ export type PipaCreateWithoutPakanItemsInput = {
   nama: string
   kapasitas: number
   flock: Prisma.FlockCreateNestedOneWithoutPipasInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahCreateNestedManyWithoutTujuanPipaInput
 }
 
 export type PipaUncheckedCreateWithoutPakanItemsInput = {
@@ -483,6 +555,9 @@ export type PipaUncheckedCreateWithoutPakanItemsInput = {
   flockId: number
   nama: string
   kapasitas: number
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedCreateNestedManyWithoutTujuanPipaInput
 }
 
 export type PipaCreateOrConnectWithoutPakanItemsInput = {
@@ -505,6 +580,9 @@ export type PipaUpdateWithoutPakanItemsInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
   flock?: Prisma.FlockUpdateOneRequiredWithoutPipasNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUpdateManyWithoutTujuanPipaNestedInput
 }
 
 export type PipaUncheckedUpdateWithoutPakanItemsInput = {
@@ -512,6 +590,171 @@ export type PipaUncheckedUpdateWithoutPakanItemsInput = {
   flockId?: Prisma.IntFieldUpdateOperationsInput | number
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedUpdateManyWithoutTujuanPipaNestedInput
+}
+
+export type PipaCreateWithoutPengadaanDistribusiInput = {
+  nama: string
+  kapasitas: number
+  flock: Prisma.FlockCreateNestedOneWithoutPipasInput
+  pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahCreateNestedManyWithoutTujuanPipaInput
+}
+
+export type PipaUncheckedCreateWithoutPengadaanDistribusiInput = {
+  id?: number
+  flockId: number
+  nama: string
+  kapasitas: number
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedCreateNestedManyWithoutTujuanPipaInput
+}
+
+export type PipaCreateOrConnectWithoutPengadaanDistribusiInput = {
+  where: Prisma.PipaWhereUniqueInput
+  create: Prisma.XOR<Prisma.PipaCreateWithoutPengadaanDistribusiInput, Prisma.PipaUncheckedCreateWithoutPengadaanDistribusiInput>
+}
+
+export type PipaUpsertWithoutPengadaanDistribusiInput = {
+  update: Prisma.XOR<Prisma.PipaUpdateWithoutPengadaanDistribusiInput, Prisma.PipaUncheckedUpdateWithoutPengadaanDistribusiInput>
+  create: Prisma.XOR<Prisma.PipaCreateWithoutPengadaanDistribusiInput, Prisma.PipaUncheckedCreateWithoutPengadaanDistribusiInput>
+  where?: Prisma.PipaWhereInput
+}
+
+export type PipaUpdateToOneWithWhereWithoutPengadaanDistribusiInput = {
+  where?: Prisma.PipaWhereInput
+  data: Prisma.XOR<Prisma.PipaUpdateWithoutPengadaanDistribusiInput, Prisma.PipaUncheckedUpdateWithoutPengadaanDistribusiInput>
+}
+
+export type PipaUpdateWithoutPengadaanDistribusiInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
+  flock?: Prisma.FlockUpdateOneRequiredWithoutPipasNestedInput
+  pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUpdateManyWithoutTujuanPipaNestedInput
+}
+
+export type PipaUncheckedUpdateWithoutPengadaanDistribusiInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  flockId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedUpdateManyWithoutTujuanPipaNestedInput
+}
+
+export type PipaCreateWithoutPopulasiAyamInput = {
+  nama: string
+  kapasitas: number
+  flock: Prisma.FlockCreateNestedOneWithoutPipasInput
+  pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahCreateNestedManyWithoutTujuanPipaInput
+}
+
+export type PipaUncheckedCreateWithoutPopulasiAyamInput = {
+  id?: number
+  flockId: number
+  nama: string
+  kapasitas: number
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutPipaInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedCreateNestedManyWithoutTujuanPipaInput
+}
+
+export type PipaCreateOrConnectWithoutPopulasiAyamInput = {
+  where: Prisma.PipaWhereUniqueInput
+  create: Prisma.XOR<Prisma.PipaCreateWithoutPopulasiAyamInput, Prisma.PipaUncheckedCreateWithoutPopulasiAyamInput>
+}
+
+export type PipaUpsertWithoutPopulasiAyamInput = {
+  update: Prisma.XOR<Prisma.PipaUpdateWithoutPopulasiAyamInput, Prisma.PipaUncheckedUpdateWithoutPopulasiAyamInput>
+  create: Prisma.XOR<Prisma.PipaCreateWithoutPopulasiAyamInput, Prisma.PipaUncheckedCreateWithoutPopulasiAyamInput>
+  where?: Prisma.PipaWhereInput
+}
+
+export type PipaUpdateToOneWithWhereWithoutPopulasiAyamInput = {
+  where?: Prisma.PipaWhereInput
+  data: Prisma.XOR<Prisma.PipaUpdateWithoutPopulasiAyamInput, Prisma.PipaUncheckedUpdateWithoutPopulasiAyamInput>
+}
+
+export type PipaUpdateWithoutPopulasiAyamInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
+  flock?: Prisma.FlockUpdateOneRequiredWithoutPipasNestedInput
+  pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUpdateManyWithoutTujuanPipaNestedInput
+}
+
+export type PipaUncheckedUpdateWithoutPopulasiAyamInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  flockId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedUpdateManyWithoutTujuanPipaNestedInput
+}
+
+export type PipaCreateWithoutAyamPindahMasukInput = {
+  nama: string
+  kapasitas: number
+  flock: Prisma.FlockCreateNestedOneWithoutPipasInput
+  pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutPipaInput
+}
+
+export type PipaUncheckedCreateWithoutAyamPindahMasukInput = {
+  id?: number
+  flockId: number
+  nama: string
+  kapasitas: number
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutPipaInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutPipaInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutPipaInput
+}
+
+export type PipaCreateOrConnectWithoutAyamPindahMasukInput = {
+  where: Prisma.PipaWhereUniqueInput
+  create: Prisma.XOR<Prisma.PipaCreateWithoutAyamPindahMasukInput, Prisma.PipaUncheckedCreateWithoutAyamPindahMasukInput>
+}
+
+export type PipaUpsertWithoutAyamPindahMasukInput = {
+  update: Prisma.XOR<Prisma.PipaUpdateWithoutAyamPindahMasukInput, Prisma.PipaUncheckedUpdateWithoutAyamPindahMasukInput>
+  create: Prisma.XOR<Prisma.PipaCreateWithoutAyamPindahMasukInput, Prisma.PipaUncheckedCreateWithoutAyamPindahMasukInput>
+  where?: Prisma.PipaWhereInput
+}
+
+export type PipaUpdateToOneWithWhereWithoutAyamPindahMasukInput = {
+  where?: Prisma.PipaWhereInput
+  data: Prisma.XOR<Prisma.PipaUpdateWithoutAyamPindahMasukInput, Prisma.PipaUncheckedUpdateWithoutAyamPindahMasukInput>
+}
+
+export type PipaUpdateWithoutAyamPindahMasukInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
+  flock?: Prisma.FlockUpdateOneRequiredWithoutPipasNestedInput
+  pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutPipaNestedInput
+}
+
+export type PipaUncheckedUpdateWithoutAyamPindahMasukInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  flockId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutPipaNestedInput
 }
 
 export type PipaCreateManyFlockInput = {
@@ -524,6 +767,9 @@ export type PipaUpdateWithoutFlockInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUpdateManyWithoutTujuanPipaNestedInput
 }
 
 export type PipaUncheckedUpdateWithoutFlockInput = {
@@ -531,6 +777,9 @@ export type PipaUncheckedUpdateWithoutFlockInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   kapasitas?: Prisma.IntFieldUpdateOperationsInput | number
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutPipaNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutPipaNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutPipaNestedInput
+  ayamPindahMasuk?: Prisma.AyamPindahUncheckedUpdateManyWithoutTujuanPipaNestedInput
 }
 
 export type PipaUncheckedUpdateManyWithoutFlockInput = {
@@ -546,10 +795,16 @@ export type PipaUncheckedUpdateManyWithoutFlockInput = {
 
 export type PipaCountOutputType = {
   pakanItems: number
+  pengadaanDistribusi: number
+  populasiAyam: number
+  ayamPindahMasuk: number
 }
 
 export type PipaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pakanItems?: boolean | PipaCountOutputTypeCountPakanItemsArgs
+  pengadaanDistribusi?: boolean | PipaCountOutputTypeCountPengadaanDistribusiArgs
+  populasiAyam?: boolean | PipaCountOutputTypeCountPopulasiAyamArgs
+  ayamPindahMasuk?: boolean | PipaCountOutputTypeCountAyamPindahMasukArgs
 }
 
 /**
@@ -569,6 +824,27 @@ export type PipaCountOutputTypeCountPakanItemsArgs<ExtArgs extends runtime.Types
   where?: Prisma.PerhitunganPakanItemWhereInput
 }
 
+/**
+ * PipaCountOutputType without action
+ */
+export type PipaCountOutputTypeCountPengadaanDistribusiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PengadaanAyamDistribusiWhereInput
+}
+
+/**
+ * PipaCountOutputType without action
+ */
+export type PipaCountOutputTypeCountPopulasiAyamArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PopulasiAyamWhereInput
+}
+
+/**
+ * PipaCountOutputType without action
+ */
+export type PipaCountOutputTypeCountAyamPindahMasukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AyamPindahWhereInput
+}
+
 
 export type PipaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -577,6 +853,9 @@ export type PipaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   kapasitas?: boolean
   flock?: boolean | Prisma.FlockDefaultArgs<ExtArgs>
   pakanItems?: boolean | Prisma.Pipa$pakanItemsArgs<ExtArgs>
+  pengadaanDistribusi?: boolean | Prisma.Pipa$pengadaanDistribusiArgs<ExtArgs>
+  populasiAyam?: boolean | Prisma.Pipa$populasiAyamArgs<ExtArgs>
+  ayamPindahMasuk?: boolean | Prisma.Pipa$ayamPindahMasukArgs<ExtArgs>
   _count?: boolean | Prisma.PipaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pipa"]>
 
@@ -593,6 +872,9 @@ export type PipaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type PipaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   flock?: boolean | Prisma.FlockDefaultArgs<ExtArgs>
   pakanItems?: boolean | Prisma.Pipa$pakanItemsArgs<ExtArgs>
+  pengadaanDistribusi?: boolean | Prisma.Pipa$pengadaanDistribusiArgs<ExtArgs>
+  populasiAyam?: boolean | Prisma.Pipa$populasiAyamArgs<ExtArgs>
+  ayamPindahMasuk?: boolean | Prisma.Pipa$ayamPindahMasukArgs<ExtArgs>
   _count?: boolean | Prisma.PipaCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -601,6 +883,9 @@ export type $PipaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     flock: Prisma.$FlockPayload<ExtArgs>
     pakanItems: Prisma.$PerhitunganPakanItemPayload<ExtArgs>[]
+    pengadaanDistribusi: Prisma.$PengadaanAyamDistribusiPayload<ExtArgs>[]
+    populasiAyam: Prisma.$PopulasiAyamPayload<ExtArgs>[]
+    ayamPindahMasuk: Prisma.$AyamPindahPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -949,6 +1234,9 @@ export interface Prisma__PipaClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   flock<T extends Prisma.FlockDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FlockDefaultArgs<ExtArgs>>): Prisma.Prisma__FlockClient<runtime.Types.Result.GetResult<Prisma.$FlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   pakanItems<T extends Prisma.Pipa$pakanItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pipa$pakanItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerhitunganPakanItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pengadaanDistribusi<T extends Prisma.Pipa$pengadaanDistribusiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pipa$pengadaanDistribusiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PengadaanAyamDistribusiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  populasiAyam<T extends Prisma.Pipa$populasiAyamArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pipa$populasiAyamArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PopulasiAyamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ayamPindahMasuk<T extends Prisma.Pipa$ayamPindahMasukArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pipa$ayamPindahMasukArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AyamPindahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1351,6 +1639,78 @@ export type Pipa$pakanItemsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.PerhitunganPakanItemScalarFieldEnum | Prisma.PerhitunganPakanItemScalarFieldEnum[]
+}
+
+/**
+ * Pipa.pengadaanDistribusi
+ */
+export type Pipa$pengadaanDistribusiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PengadaanAyamDistribusi
+   */
+  select?: Prisma.PengadaanAyamDistribusiSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PengadaanAyamDistribusi
+   */
+  omit?: Prisma.PengadaanAyamDistribusiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PengadaanAyamDistribusiInclude<ExtArgs> | null
+  where?: Prisma.PengadaanAyamDistribusiWhereInput
+  orderBy?: Prisma.PengadaanAyamDistribusiOrderByWithRelationInput | Prisma.PengadaanAyamDistribusiOrderByWithRelationInput[]
+  cursor?: Prisma.PengadaanAyamDistribusiWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PengadaanAyamDistribusiScalarFieldEnum | Prisma.PengadaanAyamDistribusiScalarFieldEnum[]
+}
+
+/**
+ * Pipa.populasiAyam
+ */
+export type Pipa$populasiAyamArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PopulasiAyam
+   */
+  select?: Prisma.PopulasiAyamSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PopulasiAyam
+   */
+  omit?: Prisma.PopulasiAyamOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PopulasiAyamInclude<ExtArgs> | null
+  where?: Prisma.PopulasiAyamWhereInput
+  orderBy?: Prisma.PopulasiAyamOrderByWithRelationInput | Prisma.PopulasiAyamOrderByWithRelationInput[]
+  cursor?: Prisma.PopulasiAyamWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PopulasiAyamScalarFieldEnum | Prisma.PopulasiAyamScalarFieldEnum[]
+}
+
+/**
+ * Pipa.ayamPindahMasuk
+ */
+export type Pipa$ayamPindahMasukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AyamPindah
+   */
+  select?: Prisma.AyamPindahSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AyamPindah
+   */
+  omit?: Prisma.AyamPindahOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AyamPindahInclude<ExtArgs> | null
+  where?: Prisma.AyamPindahWhereInput
+  orderBy?: Prisma.AyamPindahOrderByWithRelationInput | Prisma.AyamPindahOrderByWithRelationInput[]
+  cursor?: Prisma.AyamPindahWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AyamPindahScalarFieldEnum | Prisma.AyamPindahScalarFieldEnum[]
 }
 
 /**

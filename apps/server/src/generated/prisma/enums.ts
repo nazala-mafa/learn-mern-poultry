@@ -9,7 +9,9 @@
 * 🟢 You can import this file directly.
 */
 
+export const JenisBerkasPengadaan = {
+  SUPPLIER: 'SUPPLIER',
+  DOKUMENTASI: 'DOKUMENTASI'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type JenisBerkasPengadaan = (typeof JenisBerkasPengadaan)[keyof typeof JenisBerkasPengadaan]

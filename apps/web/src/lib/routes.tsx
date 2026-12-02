@@ -1,6 +1,6 @@
 import type { PermissionCode } from "@/lib/permissions";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, UserCircleIcon } from "@hugeicons/core-free-icons";
+import { Alert02Icon, Analytics01Icon, DeliveryBox01Icon, FirstAidKitIcon, DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, UserCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { KandangPage } from "@/pages/master-kandang/kandang";
 import { DashboardPage } from "@/pages/dashboard";
@@ -11,6 +11,10 @@ import { JenisPakanPage, JenisTreatmentPage, MetodeTreatmentPage } from "@/pages
 import { TreatmentPage } from "@/pages/treatment";
 import { PemberianPakanPage } from "@/pages/pemberian-pakan";
 import { ProduksiTelurPage } from "@/pages/produksi-telur";
+import { PengadaanPage } from "@/pages/populasi/pengadaan";
+import { PopulasiPage } from "@/pages/populasi/populasi";
+import { AfkirPage } from "@/pages/populasi/afkir";
+import { KarantinaPage } from "@/pages/populasi/karantina";
 import { UsersPage } from "@/pages/users";
 import { ProfilePage } from "@/pages/profile";
 import { subscribeHash } from "@/lib/table-query";
@@ -58,6 +62,38 @@ export const routes: [Route, ...Route[]] = [
     title: t.nav.treatment,
     icon: <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />,
     page: <TreatmentPage />,
+  },
+  {
+    path: "#/pengadaan-ayam",
+    permission: "populasi.read",
+    title: t.chicken.procurement,
+    group: t.chicken.group,
+    icon: <HugeiconsIcon icon={DeliveryBox01Icon} strokeWidth={2} />,
+    page: <PengadaanPage />,
+  },
+  {
+    path: "#/populasi-ayam",
+    permission: "populasi.read",
+    title: t.chicken.population,
+    group: t.chicken.group,
+    icon: <HugeiconsIcon icon={Analytics01Icon} strokeWidth={2} />,
+    page: <PopulasiPage />,
+  },
+  {
+    path: "#/ayam-afkir",
+    permission: "populasi.read",
+    title: t.chicken.culled,
+    group: t.chicken.group,
+    icon: <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} />,
+    page: <AfkirPage />,
+  },
+  {
+    path: "#/ayam-karantina",
+    permission: "populasi.read",
+    title: t.chicken.quarantine,
+    group: t.chicken.group,
+    icon: <HugeiconsIcon icon={FirstAidKitIcon} strokeWidth={2} />,
+    page: <KarantinaPage />,
   },
   {
     path: "#/master-kandang/strains",

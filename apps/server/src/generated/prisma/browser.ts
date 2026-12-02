@@ -123,3 +123,38 @@ export type ProduksiTelur = Prisma.ProduksiTelurModel
  * The harvest of one flock. Weights are in kg.
  */
 export type ProduksiTelurItem = Prisma.ProduksiTelurItemModel
+/**
+ * Model PengadaanAyam
+ * One batch of chickens arriving at a kandang.
+ */
+export type PengadaanAyam = Prisma.PengadaanAyamModel
+/**
+ * Model PengadaanAyamDistribusi
+ * Chickens of one batch placed in one pipa.
+ */
+export type PengadaanAyamDistribusi = Prisma.PengadaanAyamDistribusiModel
+/**
+ * Model PengadaanAyamBerkas
+ * 
+ */
+export type PengadaanAyamBerkas = Prisma.PengadaanAyamBerkasModel
+/**
+ * Model PopulasiAyam
+ * The birds of one pipa on one day. `ayamSehat` is the count after that day's changes.
+ */
+export type PopulasiAyam = Prisma.PopulasiAyamModel
+/**
+ * Model AyamPindah
+ * Birds moved from the pipa of a population row to another pipa on the same day.
+ */
+export type AyamPindah = Prisma.AyamPindahModel
+/**
+ * Model AyamAfkir
+ * Sale and cause of the birds culled in one kandang on one day. The counts live in PopulasiAyam.
+ */
+export type AyamAfkir = Prisma.AyamAfkirModel
+/**
+ * Model KarantinaAyam
+ * Daily care of the quarantined birds of one kandang. Egg weights are in grams.
+ */
+export type KarantinaAyam = Prisma.KarantinaAyamModel

@@ -210,6 +210,8 @@ export type FlockWhereInput = {
   pakanItems?: Prisma.PerhitunganPakanItemListRelationFilter
   sisaPakan?: Prisma.PemberianPakanSisaPakanListRelationFilter
   telurItems?: Prisma.ProduksiTelurItemListRelationFilter
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiListRelationFilter
+  populasiAyam?: Prisma.PopulasiAyamListRelationFilter
 }
 
 export type FlockOrderByWithRelationInput = {
@@ -222,6 +224,8 @@ export type FlockOrderByWithRelationInput = {
   pakanItems?: Prisma.PerhitunganPakanItemOrderByRelationAggregateInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanOrderByRelationAggregateInput
   telurItems?: Prisma.ProduksiTelurItemOrderByRelationAggregateInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiOrderByRelationAggregateInput
+  populasiAyam?: Prisma.PopulasiAyamOrderByRelationAggregateInput
   _relevance?: Prisma.FlockOrderByRelevanceInput
 }
 
@@ -238,6 +242,8 @@ export type FlockWhereUniqueInput = Prisma.AtLeast<{
   pakanItems?: Prisma.PerhitunganPakanItemListRelationFilter
   sisaPakan?: Prisma.PemberianPakanSisaPakanListRelationFilter
   telurItems?: Prisma.ProduksiTelurItemListRelationFilter
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiListRelationFilter
+  populasiAyam?: Prisma.PopulasiAyamListRelationFilter
 }, "id">
 
 export type FlockOrderByWithAggregationInput = {
@@ -268,6 +274,8 @@ export type FlockCreateInput = {
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUncheckedCreateInput = {
@@ -279,6 +287,8 @@ export type FlockUncheckedCreateInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUpdateInput = {
@@ -289,6 +299,8 @@ export type FlockUpdateInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateInput = {
@@ -300,6 +312,8 @@ export type FlockUncheckedUpdateInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockCreateManyInput = {
@@ -479,6 +493,34 @@ export type FlockUpdateOneRequiredWithoutTelurItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FlockUpdateToOneWithWhereWithoutTelurItemsInput, Prisma.FlockUpdateWithoutTelurItemsInput>, Prisma.FlockUncheckedUpdateWithoutTelurItemsInput>
 }
 
+export type FlockCreateNestedOneWithoutPengadaanDistribusiInput = {
+  create?: Prisma.XOR<Prisma.FlockCreateWithoutPengadaanDistribusiInput, Prisma.FlockUncheckedCreateWithoutPengadaanDistribusiInput>
+  connectOrCreate?: Prisma.FlockCreateOrConnectWithoutPengadaanDistribusiInput
+  connect?: Prisma.FlockWhereUniqueInput
+}
+
+export type FlockUpdateOneRequiredWithoutPengadaanDistribusiNestedInput = {
+  create?: Prisma.XOR<Prisma.FlockCreateWithoutPengadaanDistribusiInput, Prisma.FlockUncheckedCreateWithoutPengadaanDistribusiInput>
+  connectOrCreate?: Prisma.FlockCreateOrConnectWithoutPengadaanDistribusiInput
+  upsert?: Prisma.FlockUpsertWithoutPengadaanDistribusiInput
+  connect?: Prisma.FlockWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FlockUpdateToOneWithWhereWithoutPengadaanDistribusiInput, Prisma.FlockUpdateWithoutPengadaanDistribusiInput>, Prisma.FlockUncheckedUpdateWithoutPengadaanDistribusiInput>
+}
+
+export type FlockCreateNestedOneWithoutPopulasiAyamInput = {
+  create?: Prisma.XOR<Prisma.FlockCreateWithoutPopulasiAyamInput, Prisma.FlockUncheckedCreateWithoutPopulasiAyamInput>
+  connectOrCreate?: Prisma.FlockCreateOrConnectWithoutPopulasiAyamInput
+  connect?: Prisma.FlockWhereUniqueInput
+}
+
+export type FlockUpdateOneRequiredWithoutPopulasiAyamNestedInput = {
+  create?: Prisma.XOR<Prisma.FlockCreateWithoutPopulasiAyamInput, Prisma.FlockUncheckedCreateWithoutPopulasiAyamInput>
+  connectOrCreate?: Prisma.FlockCreateOrConnectWithoutPopulasiAyamInput
+  upsert?: Prisma.FlockUpsertWithoutPopulasiAyamInput
+  connect?: Prisma.FlockWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FlockUpdateToOneWithWhereWithoutPopulasiAyamInput, Prisma.FlockUpdateWithoutPopulasiAyamInput>, Prisma.FlockUncheckedUpdateWithoutPopulasiAyamInput>
+}
+
 export type FlockCreateWithoutKandangInput = {
   nama: string
   pipas?: Prisma.PipaCreateNestedManyWithoutFlockInput
@@ -486,6 +528,8 @@ export type FlockCreateWithoutKandangInput = {
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUncheckedCreateWithoutKandangInput = {
@@ -496,6 +540,8 @@ export type FlockUncheckedCreateWithoutKandangInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
 }
 
 export type FlockCreateOrConnectWithoutKandangInput = {
@@ -540,6 +586,8 @@ export type FlockCreateWithoutPipasInput = {
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUncheckedCreateWithoutPipasInput = {
@@ -550,6 +598,8 @@ export type FlockUncheckedCreateWithoutPipasInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
 }
 
 export type FlockCreateOrConnectWithoutPipasInput = {
@@ -575,6 +625,8 @@ export type FlockUpdateWithoutPipasInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateWithoutPipasInput = {
@@ -585,6 +637,8 @@ export type FlockUncheckedUpdateWithoutPipasInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockCreateWithoutTreatmentsInput = {
@@ -594,6 +648,8 @@ export type FlockCreateWithoutTreatmentsInput = {
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUncheckedCreateWithoutTreatmentsInput = {
@@ -604,6 +660,8 @@ export type FlockUncheckedCreateWithoutTreatmentsInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
 }
 
 export type FlockCreateOrConnectWithoutTreatmentsInput = {
@@ -629,6 +687,8 @@ export type FlockUpdateWithoutTreatmentsInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateWithoutTreatmentsInput = {
@@ -639,6 +699,8 @@ export type FlockUncheckedUpdateWithoutTreatmentsInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockCreateWithoutPakanItemsInput = {
@@ -648,6 +710,8 @@ export type FlockCreateWithoutPakanItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUncheckedCreateWithoutPakanItemsInput = {
@@ -658,6 +722,8 @@ export type FlockUncheckedCreateWithoutPakanItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
 }
 
 export type FlockCreateOrConnectWithoutPakanItemsInput = {
@@ -683,6 +749,8 @@ export type FlockUpdateWithoutPakanItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateWithoutPakanItemsInput = {
@@ -693,6 +761,8 @@ export type FlockUncheckedUpdateWithoutPakanItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockCreateWithoutSisaPakanInput = {
@@ -702,6 +772,8 @@ export type FlockCreateWithoutSisaPakanInput = {
   treatments?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutFlockInput
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUncheckedCreateWithoutSisaPakanInput = {
@@ -712,6 +784,8 @@ export type FlockUncheckedCreateWithoutSisaPakanInput = {
   treatments?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutFlockInput
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
 }
 
 export type FlockCreateOrConnectWithoutSisaPakanInput = {
@@ -737,6 +811,8 @@ export type FlockUpdateWithoutSisaPakanInput = {
   treatments?: Prisma.TreatmentJadwalFlockUpdateManyWithoutFlockNestedInput
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateWithoutSisaPakanInput = {
@@ -747,6 +823,8 @@ export type FlockUncheckedUpdateWithoutSisaPakanInput = {
   treatments?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutFlockNestedInput
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockCreateWithoutTelurItemsInput = {
@@ -756,6 +834,8 @@ export type FlockCreateWithoutTelurItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutFlockInput
   pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
 }
 
 export type FlockUncheckedCreateWithoutTelurItemsInput = {
@@ -766,6 +846,8 @@ export type FlockUncheckedCreateWithoutTelurItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutFlockInput
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
 }
 
 export type FlockCreateOrConnectWithoutTelurItemsInput = {
@@ -791,6 +873,8 @@ export type FlockUpdateWithoutTelurItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockUpdateManyWithoutFlockNestedInput
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateWithoutTelurItemsInput = {
@@ -801,6 +885,132 @@ export type FlockUncheckedUpdateWithoutTelurItemsInput = {
   treatments?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutFlockNestedInput
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
+}
+
+export type FlockCreateWithoutPengadaanDistribusiInput = {
+  nama: string
+  kandang: Prisma.KandangCreateNestedOneWithoutFlocksInput
+  pipas?: Prisma.PipaCreateNestedManyWithoutFlockInput
+  treatments?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutFlockInput
+  pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
+  telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamCreateNestedManyWithoutFlockInput
+}
+
+export type FlockUncheckedCreateWithoutPengadaanDistribusiInput = {
+  id?: number
+  kandangId: number
+  nama: string
+  pipas?: Prisma.PipaUncheckedCreateNestedManyWithoutFlockInput
+  treatments?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutFlockInput
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
+  telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedCreateNestedManyWithoutFlockInput
+}
+
+export type FlockCreateOrConnectWithoutPengadaanDistribusiInput = {
+  where: Prisma.FlockWhereUniqueInput
+  create: Prisma.XOR<Prisma.FlockCreateWithoutPengadaanDistribusiInput, Prisma.FlockUncheckedCreateWithoutPengadaanDistribusiInput>
+}
+
+export type FlockUpsertWithoutPengadaanDistribusiInput = {
+  update: Prisma.XOR<Prisma.FlockUpdateWithoutPengadaanDistribusiInput, Prisma.FlockUncheckedUpdateWithoutPengadaanDistribusiInput>
+  create: Prisma.XOR<Prisma.FlockCreateWithoutPengadaanDistribusiInput, Prisma.FlockUncheckedCreateWithoutPengadaanDistribusiInput>
+  where?: Prisma.FlockWhereInput
+}
+
+export type FlockUpdateToOneWithWhereWithoutPengadaanDistribusiInput = {
+  where?: Prisma.FlockWhereInput
+  data: Prisma.XOR<Prisma.FlockUpdateWithoutPengadaanDistribusiInput, Prisma.FlockUncheckedUpdateWithoutPengadaanDistribusiInput>
+}
+
+export type FlockUpdateWithoutPengadaanDistribusiInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kandang?: Prisma.KandangUpdateOneRequiredWithoutFlocksNestedInput
+  pipas?: Prisma.PipaUpdateManyWithoutFlockNestedInput
+  treatments?: Prisma.TreatmentJadwalFlockUpdateManyWithoutFlockNestedInput
+  pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
+  telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
+}
+
+export type FlockUncheckedUpdateWithoutPengadaanDistribusiInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  kandangId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  pipas?: Prisma.PipaUncheckedUpdateManyWithoutFlockNestedInput
+  treatments?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutFlockNestedInput
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
+  telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
+}
+
+export type FlockCreateWithoutPopulasiAyamInput = {
+  nama: string
+  kandang: Prisma.KandangCreateNestedOneWithoutFlocksInput
+  pipas?: Prisma.PipaCreateNestedManyWithoutFlockInput
+  treatments?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutFlockInput
+  pakanItems?: Prisma.PerhitunganPakanItemCreateNestedManyWithoutFlockInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanCreateNestedManyWithoutFlockInput
+  telurItems?: Prisma.ProduksiTelurItemCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiCreateNestedManyWithoutFlockInput
+}
+
+export type FlockUncheckedCreateWithoutPopulasiAyamInput = {
+  id?: number
+  kandangId: number
+  nama: string
+  pipas?: Prisma.PipaUncheckedCreateNestedManyWithoutFlockInput
+  treatments?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutFlockInput
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedCreateNestedManyWithoutFlockInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedCreateNestedManyWithoutFlockInput
+  telurItems?: Prisma.ProduksiTelurItemUncheckedCreateNestedManyWithoutFlockInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedCreateNestedManyWithoutFlockInput
+}
+
+export type FlockCreateOrConnectWithoutPopulasiAyamInput = {
+  where: Prisma.FlockWhereUniqueInput
+  create: Prisma.XOR<Prisma.FlockCreateWithoutPopulasiAyamInput, Prisma.FlockUncheckedCreateWithoutPopulasiAyamInput>
+}
+
+export type FlockUpsertWithoutPopulasiAyamInput = {
+  update: Prisma.XOR<Prisma.FlockUpdateWithoutPopulasiAyamInput, Prisma.FlockUncheckedUpdateWithoutPopulasiAyamInput>
+  create: Prisma.XOR<Prisma.FlockCreateWithoutPopulasiAyamInput, Prisma.FlockUncheckedCreateWithoutPopulasiAyamInput>
+  where?: Prisma.FlockWhereInput
+}
+
+export type FlockUpdateToOneWithWhereWithoutPopulasiAyamInput = {
+  where?: Prisma.FlockWhereInput
+  data: Prisma.XOR<Prisma.FlockUpdateWithoutPopulasiAyamInput, Prisma.FlockUncheckedUpdateWithoutPopulasiAyamInput>
+}
+
+export type FlockUpdateWithoutPopulasiAyamInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kandang?: Prisma.KandangUpdateOneRequiredWithoutFlocksNestedInput
+  pipas?: Prisma.PipaUpdateManyWithoutFlockNestedInput
+  treatments?: Prisma.TreatmentJadwalFlockUpdateManyWithoutFlockNestedInput
+  pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
+  telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+}
+
+export type FlockUncheckedUpdateWithoutPopulasiAyamInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  kandangId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  pipas?: Prisma.PipaUncheckedUpdateManyWithoutFlockNestedInput
+  treatments?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutFlockNestedInput
+  pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
+  sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
+  telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockCreateManyKandangInput = {
@@ -815,6 +1025,8 @@ export type FlockUpdateWithoutKandangInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateWithoutKandangInput = {
@@ -825,6 +1037,8 @@ export type FlockUncheckedUpdateWithoutKandangInput = {
   pakanItems?: Prisma.PerhitunganPakanItemUncheckedUpdateManyWithoutFlockNestedInput
   sisaPakan?: Prisma.PemberianPakanSisaPakanUncheckedUpdateManyWithoutFlockNestedInput
   telurItems?: Prisma.ProduksiTelurItemUncheckedUpdateManyWithoutFlockNestedInput
+  pengadaanDistribusi?: Prisma.PengadaanAyamDistribusiUncheckedUpdateManyWithoutFlockNestedInput
+  populasiAyam?: Prisma.PopulasiAyamUncheckedUpdateManyWithoutFlockNestedInput
 }
 
 export type FlockUncheckedUpdateManyWithoutKandangInput = {
@@ -843,6 +1057,8 @@ export type FlockCountOutputType = {
   pakanItems: number
   sisaPakan: number
   telurItems: number
+  pengadaanDistribusi: number
+  populasiAyam: number
 }
 
 export type FlockCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -851,6 +1067,8 @@ export type FlockCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   pakanItems?: boolean | FlockCountOutputTypeCountPakanItemsArgs
   sisaPakan?: boolean | FlockCountOutputTypeCountSisaPakanArgs
   telurItems?: boolean | FlockCountOutputTypeCountTelurItemsArgs
+  pengadaanDistribusi?: boolean | FlockCountOutputTypeCountPengadaanDistribusiArgs
+  populasiAyam?: boolean | FlockCountOutputTypeCountPopulasiAyamArgs
 }
 
 /**
@@ -898,6 +1116,20 @@ export type FlockCountOutputTypeCountTelurItemsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ProduksiTelurItemWhereInput
 }
 
+/**
+ * FlockCountOutputType without action
+ */
+export type FlockCountOutputTypeCountPengadaanDistribusiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PengadaanAyamDistribusiWhereInput
+}
+
+/**
+ * FlockCountOutputType without action
+ */
+export type FlockCountOutputTypeCountPopulasiAyamArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PopulasiAyamWhereInput
+}
+
 
 export type FlockSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -909,6 +1141,8 @@ export type FlockSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   pakanItems?: boolean | Prisma.Flock$pakanItemsArgs<ExtArgs>
   sisaPakan?: boolean | Prisma.Flock$sisaPakanArgs<ExtArgs>
   telurItems?: boolean | Prisma.Flock$telurItemsArgs<ExtArgs>
+  pengadaanDistribusi?: boolean | Prisma.Flock$pengadaanDistribusiArgs<ExtArgs>
+  populasiAyam?: boolean | Prisma.Flock$populasiAyamArgs<ExtArgs>
   _count?: boolean | Prisma.FlockCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["flock"]>
 
@@ -928,6 +1162,8 @@ export type FlockInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   pakanItems?: boolean | Prisma.Flock$pakanItemsArgs<ExtArgs>
   sisaPakan?: boolean | Prisma.Flock$sisaPakanArgs<ExtArgs>
   telurItems?: boolean | Prisma.Flock$telurItemsArgs<ExtArgs>
+  pengadaanDistribusi?: boolean | Prisma.Flock$pengadaanDistribusiArgs<ExtArgs>
+  populasiAyam?: boolean | Prisma.Flock$populasiAyamArgs<ExtArgs>
   _count?: boolean | Prisma.FlockCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -940,6 +1176,8 @@ export type $FlockPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     pakanItems: Prisma.$PerhitunganPakanItemPayload<ExtArgs>[]
     sisaPakan: Prisma.$PemberianPakanSisaPakanPayload<ExtArgs>[]
     telurItems: Prisma.$ProduksiTelurItemPayload<ExtArgs>[]
+    pengadaanDistribusi: Prisma.$PengadaanAyamDistribusiPayload<ExtArgs>[]
+    populasiAyam: Prisma.$PopulasiAyamPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1291,6 +1529,8 @@ export interface Prisma__FlockClient<T, Null = never, ExtArgs extends runtime.Ty
   pakanItems<T extends Prisma.Flock$pakanItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flock$pakanItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerhitunganPakanItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sisaPakan<T extends Prisma.Flock$sisaPakanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flock$sisaPakanArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PemberianPakanSisaPakanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   telurItems<T extends Prisma.Flock$telurItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flock$telurItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProduksiTelurItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pengadaanDistribusi<T extends Prisma.Flock$pengadaanDistribusiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flock$pengadaanDistribusiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PengadaanAyamDistribusiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  populasiAyam<T extends Prisma.Flock$populasiAyamArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flock$populasiAyamArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PopulasiAyamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1788,6 +2028,54 @@ export type Flock$telurItemsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ProduksiTelurItemScalarFieldEnum | Prisma.ProduksiTelurItemScalarFieldEnum[]
+}
+
+/**
+ * Flock.pengadaanDistribusi
+ */
+export type Flock$pengadaanDistribusiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PengadaanAyamDistribusi
+   */
+  select?: Prisma.PengadaanAyamDistribusiSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PengadaanAyamDistribusi
+   */
+  omit?: Prisma.PengadaanAyamDistribusiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PengadaanAyamDistribusiInclude<ExtArgs> | null
+  where?: Prisma.PengadaanAyamDistribusiWhereInput
+  orderBy?: Prisma.PengadaanAyamDistribusiOrderByWithRelationInput | Prisma.PengadaanAyamDistribusiOrderByWithRelationInput[]
+  cursor?: Prisma.PengadaanAyamDistribusiWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PengadaanAyamDistribusiScalarFieldEnum | Prisma.PengadaanAyamDistribusiScalarFieldEnum[]
+}
+
+/**
+ * Flock.populasiAyam
+ */
+export type Flock$populasiAyamArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PopulasiAyam
+   */
+  select?: Prisma.PopulasiAyamSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PopulasiAyam
+   */
+  omit?: Prisma.PopulasiAyamOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PopulasiAyamInclude<ExtArgs> | null
+  where?: Prisma.PopulasiAyamWhereInput
+  orderBy?: Prisma.PopulasiAyamOrderByWithRelationInput | Prisma.PopulasiAyamOrderByWithRelationInput[]
+  cursor?: Prisma.PopulasiAyamWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PopulasiAyamScalarFieldEnum | Prisma.PopulasiAyamScalarFieldEnum[]
 }
 
 /**

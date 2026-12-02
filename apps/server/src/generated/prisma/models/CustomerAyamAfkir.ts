@@ -240,6 +240,7 @@ export type CustomerAyamAfkirWhereInput = {
   aktif?: Prisma.BoolFilter<"CustomerAyamAfkir"> | boolean
   createdAt?: Prisma.DateTimeFilter<"CustomerAyamAfkir"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomerAyamAfkir"> | Date | string
+  ayamAfkir?: Prisma.AyamAfkirListRelationFilter
 }
 
 export type CustomerAyamAfkirOrderByWithRelationInput = {
@@ -251,6 +252,7 @@ export type CustomerAyamAfkirOrderByWithRelationInput = {
   aktif?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  ayamAfkir?: Prisma.AyamAfkirOrderByRelationAggregateInput
   _relevance?: Prisma.CustomerAyamAfkirOrderByRelevanceInput
 }
 
@@ -266,6 +268,7 @@ export type CustomerAyamAfkirWhereUniqueInput = Prisma.AtLeast<{
   aktif?: Prisma.BoolFilter<"CustomerAyamAfkir"> | boolean
   createdAt?: Prisma.DateTimeFilter<"CustomerAyamAfkir"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomerAyamAfkir"> | Date | string
+  ayamAfkir?: Prisma.AyamAfkirListRelationFilter
 }, "id" | "nama">
 
 export type CustomerAyamAfkirOrderByWithAggregationInput = {
@@ -306,6 +309,7 @@ export type CustomerAyamAfkirCreateInput = {
   aktif?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  ayamAfkir?: Prisma.AyamAfkirCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerAyamAfkirUncheckedCreateInput = {
@@ -317,6 +321,7 @@ export type CustomerAyamAfkirUncheckedCreateInput = {
   aktif?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  ayamAfkir?: Prisma.AyamAfkirUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerAyamAfkirUpdateInput = {
@@ -327,6 +332,7 @@ export type CustomerAyamAfkirUpdateInput = {
   aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ayamAfkir?: Prisma.AyamAfkirUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerAyamAfkirUncheckedUpdateInput = {
@@ -338,6 +344,7 @@ export type CustomerAyamAfkirUncheckedUpdateInput = {
   aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ayamAfkir?: Prisma.AyamAfkirUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerAyamAfkirCreateManyInput = {
@@ -419,10 +426,118 @@ export type CustomerAyamAfkirSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
+export type CustomerAyamAfkirNullableScalarRelationFilter = {
+  is?: Prisma.CustomerAyamAfkirWhereInput | null
+  isNot?: Prisma.CustomerAyamAfkirWhereInput | null
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type CustomerAyamAfkirCreateNestedOneWithoutAyamAfkirInput = {
+  create?: Prisma.XOR<Prisma.CustomerAyamAfkirCreateWithoutAyamAfkirInput, Prisma.CustomerAyamAfkirUncheckedCreateWithoutAyamAfkirInput>
+  connectOrCreate?: Prisma.CustomerAyamAfkirCreateOrConnectWithoutAyamAfkirInput
+  connect?: Prisma.CustomerAyamAfkirWhereUniqueInput
+}
+
+export type CustomerAyamAfkirUpdateOneWithoutAyamAfkirNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerAyamAfkirCreateWithoutAyamAfkirInput, Prisma.CustomerAyamAfkirUncheckedCreateWithoutAyamAfkirInput>
+  connectOrCreate?: Prisma.CustomerAyamAfkirCreateOrConnectWithoutAyamAfkirInput
+  upsert?: Prisma.CustomerAyamAfkirUpsertWithoutAyamAfkirInput
+  disconnect?: Prisma.CustomerAyamAfkirWhereInput | boolean
+  delete?: Prisma.CustomerAyamAfkirWhereInput | boolean
+  connect?: Prisma.CustomerAyamAfkirWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerAyamAfkirUpdateToOneWithWhereWithoutAyamAfkirInput, Prisma.CustomerAyamAfkirUpdateWithoutAyamAfkirInput>, Prisma.CustomerAyamAfkirUncheckedUpdateWithoutAyamAfkirInput>
+}
+
+export type CustomerAyamAfkirCreateWithoutAyamAfkirInput = {
+  nama: string
+  telepon?: string | null
+  alamat?: string | null
+  catatan?: string | null
+  aktif?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CustomerAyamAfkirUncheckedCreateWithoutAyamAfkirInput = {
+  id?: number
+  nama: string
+  telepon?: string | null
+  alamat?: string | null
+  catatan?: string | null
+  aktif?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CustomerAyamAfkirCreateOrConnectWithoutAyamAfkirInput = {
+  where: Prisma.CustomerAyamAfkirWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerAyamAfkirCreateWithoutAyamAfkirInput, Prisma.CustomerAyamAfkirUncheckedCreateWithoutAyamAfkirInput>
+}
+
+export type CustomerAyamAfkirUpsertWithoutAyamAfkirInput = {
+  update: Prisma.XOR<Prisma.CustomerAyamAfkirUpdateWithoutAyamAfkirInput, Prisma.CustomerAyamAfkirUncheckedUpdateWithoutAyamAfkirInput>
+  create: Prisma.XOR<Prisma.CustomerAyamAfkirCreateWithoutAyamAfkirInput, Prisma.CustomerAyamAfkirUncheckedCreateWithoutAyamAfkirInput>
+  where?: Prisma.CustomerAyamAfkirWhereInput
+}
+
+export type CustomerAyamAfkirUpdateToOneWithWhereWithoutAyamAfkirInput = {
+  where?: Prisma.CustomerAyamAfkirWhereInput
+  data: Prisma.XOR<Prisma.CustomerAyamAfkirUpdateWithoutAyamAfkirInput, Prisma.CustomerAyamAfkirUncheckedUpdateWithoutAyamAfkirInput>
+}
+
+export type CustomerAyamAfkirUpdateWithoutAyamAfkirInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CustomerAyamAfkirUncheckedUpdateWithoutAyamAfkirInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type CustomerAyamAfkirCountOutputType
+ */
+
+export type CustomerAyamAfkirCountOutputType = {
+  ayamAfkir: number
+}
+
+export type CustomerAyamAfkirCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  ayamAfkir?: boolean | CustomerAyamAfkirCountOutputTypeCountAyamAfkirArgs
+}
+
+/**
+ * CustomerAyamAfkirCountOutputType without action
+ */
+export type CustomerAyamAfkirCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAyamAfkirCountOutputType
+   */
+  select?: Prisma.CustomerAyamAfkirCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CustomerAyamAfkirCountOutputType without action
+ */
+export type CustomerAyamAfkirCountOutputTypeCountAyamAfkirArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AyamAfkirWhereInput
+}
 
 
 export type CustomerAyamAfkirSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -434,6 +549,8 @@ export type CustomerAyamAfkirSelect<ExtArgs extends runtime.Types.Extensions.Int
   aktif?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  ayamAfkir?: boolean | Prisma.CustomerAyamAfkir$ayamAfkirArgs<ExtArgs>
+  _count?: boolean | Prisma.CustomerAyamAfkirCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customerAyamAfkir"]>
 
 
@@ -450,10 +567,16 @@ export type CustomerAyamAfkirSelectScalar = {
 }
 
 export type CustomerAyamAfkirOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama" | "telepon" | "alamat" | "catatan" | "aktif" | "createdAt" | "updatedAt", ExtArgs["result"]["customerAyamAfkir"]>
+export type CustomerAyamAfkirInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  ayamAfkir?: boolean | Prisma.CustomerAyamAfkir$ayamAfkirArgs<ExtArgs>
+  _count?: boolean | Prisma.CustomerAyamAfkirCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $CustomerAyamAfkirPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CustomerAyamAfkir"
-  objects: {}
+  objects: {
+    ayamAfkir: Prisma.$AyamAfkirPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nama: string
@@ -806,6 +929,7 @@ readonly fields: CustomerAyamAfkirFieldRefs;
  */
 export interface Prisma__CustomerAyamAfkirClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  ayamAfkir<T extends Prisma.CustomerAyamAfkir$ayamAfkirArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerAyamAfkir$ayamAfkirArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AyamAfkirPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -860,6 +984,10 @@ export type CustomerAyamAfkirFindUniqueArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
+  /**
    * Filter, which CustomerAyamAfkir to fetch.
    */
   where: Prisma.CustomerAyamAfkirWhereUniqueInput
@@ -878,6 +1006,10 @@ export type CustomerAyamAfkirFindUniqueOrThrowArgs<ExtArgs extends runtime.Types
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
+  /**
    * Filter, which CustomerAyamAfkir to fetch.
    */
   where: Prisma.CustomerAyamAfkirWhereUniqueInput
@@ -895,6 +1027,10 @@ export type CustomerAyamAfkirFindFirstArgs<ExtArgs extends runtime.Types.Extensi
    * Omit specific fields from the CustomerAyamAfkir
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
   /**
    * Filter, which CustomerAyamAfkir to fetch.
    */
@@ -944,6 +1080,10 @@ export type CustomerAyamAfkirFindFirstOrThrowArgs<ExtArgs extends runtime.Types.
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
+  /**
    * Filter, which CustomerAyamAfkir to fetch.
    */
   where?: Prisma.CustomerAyamAfkirWhereInput
@@ -991,6 +1131,10 @@ export type CustomerAyamAfkirFindManyArgs<ExtArgs extends runtime.Types.Extensio
    * Omit specific fields from the CustomerAyamAfkir
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
   /**
    * Filter, which CustomerAyamAfkirs to fetch.
    */
@@ -1040,6 +1184,10 @@ export type CustomerAyamAfkirCreateArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
+  /**
    * The data needed to create a CustomerAyamAfkir.
    */
   data: Prisma.XOR<Prisma.CustomerAyamAfkirCreateInput, Prisma.CustomerAyamAfkirUncheckedCreateInput>
@@ -1068,6 +1216,10 @@ export type CustomerAyamAfkirUpdateArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the CustomerAyamAfkir
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
   /**
    * The data needed to update a CustomerAyamAfkir.
    */
@@ -1109,6 +1261,10 @@ export type CustomerAyamAfkirUpsertArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
+  /**
    * The filter to search for the CustomerAyamAfkir to update in case it exists.
    */
   where: Prisma.CustomerAyamAfkirWhereUniqueInput
@@ -1135,6 +1291,10 @@ export type CustomerAyamAfkirDeleteArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
+  /**
    * Filter which CustomerAyamAfkir to delete.
    */
   where: Prisma.CustomerAyamAfkirWhereUniqueInput
@@ -1155,6 +1315,30 @@ export type CustomerAyamAfkirDeleteManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
+ * CustomerAyamAfkir.ayamAfkir
+ */
+export type CustomerAyamAfkir$ayamAfkirArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AyamAfkir
+   */
+  select?: Prisma.AyamAfkirSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AyamAfkir
+   */
+  omit?: Prisma.AyamAfkirOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AyamAfkirInclude<ExtArgs> | null
+  where?: Prisma.AyamAfkirWhereInput
+  orderBy?: Prisma.AyamAfkirOrderByWithRelationInput | Prisma.AyamAfkirOrderByWithRelationInput[]
+  cursor?: Prisma.AyamAfkirWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AyamAfkirScalarFieldEnum | Prisma.AyamAfkirScalarFieldEnum[]
+}
+
+/**
  * CustomerAyamAfkir without action
  */
 export type CustomerAyamAfkirDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1166,4 +1350,8 @@ export type CustomerAyamAfkirDefaultArgs<ExtArgs extends runtime.Types.Extension
    * Omit specific fields from the CustomerAyamAfkir
    */
   omit?: Prisma.CustomerAyamAfkirOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAyamAfkirInclude<ExtArgs> | null
 }

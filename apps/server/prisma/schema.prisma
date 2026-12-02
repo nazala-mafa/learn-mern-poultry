@@ -24,6 +24,10 @@ model User {
   pakanCreated        PerhitunganPakan[]     @relation("PakanCreator")
   pakanExecuted       PerhitunganPakan[]     @relation("PakanExecutor")
   telurCreated        ProduksiTelur[]
+  pengadaanAyam       PengadaanAyam[]
+  populasiAyam        PopulasiAyam[]
+  ayamAfkir           AyamAfkir[]
+  karantinaAyam       KarantinaAyam[]
 
   @@map("users")
 }
@@ -89,6 +93,10 @@ model Kandang {
   treatments Treatment[]
   perhitunganPakan PerhitunganPakan[]
   produksiTelur ProduksiTelur[]
+  pengadaanAyam PengadaanAyam[]
+  populasiAyam  PopulasiAyam[]
+  ayamAfkir     AyamAfkir[]
+  karantinaAyam KarantinaAyam[]
 
   @@index([strainId])
   @@map("kandangs")
@@ -116,6 +124,8 @@ model Flock {
   pakanItems PerhitunganPakanItem[]
   sisaPakan  PemberianPakanSisaPakan[]
   telurItems ProduksiTelurItem[]
+  pengadaanDistribusi PengadaanAyamDistribusi[]
+  populasiAyam        PopulasiAyam[]
 
   @@index([kandangId])
   @@map("flocks")
@@ -128,6 +138,9 @@ model Pipa {
   kapasitas Int
   flock     Flock  @relation(fields: [flockId], references: [id], onDelete: Cascade)
   pakanItems PerhitunganPakanItem[]
+  pengadaanDistribusi PengadaanAyamDistribusi[]
+  populasiAyam        PopulasiAyam[]
+  ayamPindahMasuk     AyamPindah[]
 
   @@index([flockId])
   @@map("pipas")
@@ -175,6 +188,7 @@ model CustomerAyamAfkir {
   aktif     Boolean  @default(true)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+  ayamAfkir AyamAfkir[]
 
   @@map("customer_ayam_afkir")
 }
@@ -354,4 +368,161 @@ model ProduksiTelurItem {
 
   @@unique([produksiTelurId, flockId])
   @@map("produksi_telur_item")
+}
+
+// The chicken population tables follow md25_spms (without `peternakan_id`).
+
+/// One batch of chickens arriving at a kandang.
+model PengadaanAyam {
+  id                  Int      @id @default(autoincrement())
+  kandangId           Int      @map("kandang_id")
+  userCreatorId       Int?     @map("user_creator_id")
+  tanggal             DateTime @db.Date
+  kondisiAyam         String   @map("kondisi_ayam") @db.VarChar(255)
+  /// Weeks, on arrival.
+  umurAyam            Int      @map("umur_ayam")
+  /// Days added to the date when counting the age.
+  penyesuaianHari     Int      @default(0) @map("penyesuaian_hari_umur_ayam")
+  jumlahDatang        Int      @map("jumlah_ayam_datang")
+  jumlahMati          Int      @default(0) @map("jumlah_ayam_mati")
+  jumlahSakit         Int      @default(0) @map("jumlah_ayam_sakit")
+  catatan             String?  @db.Text
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+  kandang             Kandang  @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  userCreator         User?    @relation(fields: [userCreatorId], references: [id], onDelete: Restrict)
+  distribusi          PengadaanAyamDistribusi[]
+  berkas              PengadaanAyamBerkas[]
+
+  @@unique([kandangId, tanggal])
+  @@index([tanggal])
+  @@map("pengadaan_ayam")
+}
+
+/// Chickens of one batch placed in one pipa.
+model PengadaanAyamDistribusi {
+  id              Int           @id @default(autoincrement())
+  pengadaanAyamId Int           @map("pengadaan_ayam_id")
+  flockId         Int           @map("flock_id")
+  pipaId          Int           @map("pipe_id")
+  jumlahAyam      Int           @map("jumlah_ayam")
+  pengadaanAyam   PengadaanAyam @relation(fields: [pengadaanAyamId], references: [id], onDelete: Cascade)
+  flock           Flock         @relation(fields: [flockId], references: [id], onDelete: Restrict)
+  pipa            Pipa          @relation(fields: [pipaId], references: [id], onDelete: Restrict)
+  populasi        PopulasiAyam[]
+
+  @@unique([pengadaanAyamId, pipaId])
+  @@map("pengadaan_ayam_distribusi")
+}
+
+enum JenisBerkasPengadaan {
+  SUPPLIER
+  DOKUMENTASI
+}
+
+model PengadaanAyamBerkas {
+  id              Int                  @id @default(autoincrement())
+  pengadaanAyamId Int                  @map("pengadaan_ayam_id")
+  jenis           JenisBerkasPengadaan
+  nama            String               @db.VarChar(255)
+  uri             String               @db.VarChar(500)
+  createdAt       DateTime             @default(now()) @map("created_at")
+  pengadaanAyam   PengadaanAyam        @relation(fields: [pengadaanAyamId], references: [id], onDelete: Cascade)
+
+  @@index([pengadaanAyamId])
+  @@map("pengadaan_ayam_berkas")
+}
+
+/// The birds of one pipa on one day. `ayamSehat` is the count after that day's changes.
+model PopulasiAyam {
+  id                    Int       @id @default(autoincrement())
+  /// Set on the rows made by a pengadaan: their starting count is the distributed amount.
+  pengadaanDistribusiId Int?      @map("pengadaan_ayam_distribusi_id")
+  userCreatorId         Int?      @map("pic_user_id")
+  tanggal               DateTime  @db.Date
+  kandangId             Int       @map("kandang_id")
+  flockId               Int       @map("flock_id")
+  pipaId                Int       @map("pipe_id")
+  umurAyam              Int       @map("umur_ayam_record")
+  ayamSehat             Int       @default(0) @map("ayam_sehat")
+  ayamMati              Int       @default(0) @map("ayam_mati")
+  ayamAfkir             Int       @default(0) @map("ayam_afkir")
+  masukKarantina        Int       @default(0) @map("ayam_masuk_karantina")
+  keluarKarantina       Int       @default(0) @map("ayam_keluar_karantina")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  distribusi            PengadaanAyamDistribusi? @relation(fields: [pengadaanDistribusiId], references: [id], onDelete: SetNull)
+  userCreator           User?     @relation(fields: [userCreatorId], references: [id], onDelete: Restrict)
+  kandang               Kandang   @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  flock                 Flock     @relation(fields: [flockId], references: [id], onDelete: Restrict)
+  pipa                  Pipa      @relation(fields: [pipaId], references: [id], onDelete: Restrict)
+  pindah                AyamPindah[]
+
+  @@unique([pipaId, tanggal])
+  @@index([kandangId, tanggal])
+  @@map("populasi_ayam")
+}
+
+/// Birds moved from the pipa of a population row to another pipa on the same day.
+model AyamPindah {
+  id             Int          @id @default(autoincrement())
+  populasiAyamId Int          @map("populasi_ayam_id")
+  tujuanPipaId   Int          @map("tujuan_pipe_id")
+  jumlah         Int          @map("jumlah_perubahan")
+  populasiAyam   PopulasiAyam @relation(fields: [populasiAyamId], references: [id], onDelete: Cascade)
+  tujuanPipa     Pipa         @relation(fields: [tujuanPipaId], references: [id], onDelete: Restrict)
+
+  @@index([populasiAyamId])
+  @@map("ayam_pindah")
+}
+
+/// Sale and cause of the birds culled in one kandang on one day. The counts live in PopulasiAyam.
+model AyamAfkir {
+  id            Int                @id @default(autoincrement())
+  kandangId     Int                @map("kandang_id")
+  tanggal       DateTime           @db.Date
+  umurAyam      Int                @map("umur_ayam")
+  userPicId     Int?               @map("pic_user_id")
+  customerId    Int?               @map("customer_ayam_afkir_id")
+  hargaJual     Decimal?           @map("harga_jual") @db.Decimal(15, 2)
+  penyebabAfkir String?            @map("penyebab_afkir") @db.VarChar(500)
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+  kandang       Kandang            @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  userPic       User?              @relation(fields: [userPicId], references: [id], onDelete: Restrict)
+  customer      CustomerAyamAfkir? @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  @@unique([kandangId, tanggal])
+  @@map("ayam_afkir")
+}
+
+/// Daily care of the quarantined birds of one kandang. Egg weights are in grams.
+model KarantinaAyam {
+  id               Int      @id @default(autoincrement())
+  kandangId        Int      @map("kandang_id")
+  tanggal          DateTime @db.Date
+  userCreatorId    Int?     @map("pic_user_id")
+  totalAyam        Int      @default(0) @map("total_ayam_karantina")
+  ayamMati         Int      @default(0) @map("ayam_mati")
+  ayamAfkir        Int      @default(0) @map("ayam_afkir")
+  pemberianPakan   Decimal  @default(0) @map("pemberian_pakan") @db.Decimal(8, 2)
+  sisaPakan        Decimal  @default(0) @map("sisa_pakan") @db.Decimal(8, 2)
+  telurBagus       Int      @default(0) @map("jumlah_telur_bagus")
+  telurRetak       Int      @default(0) @map("jumlah_telur_retak")
+  telurRusak       Int      @default(0) @map("jumlah_telur_rusak")
+  beratBagus       Int      @default(0) @map("berat_telur_bagus")
+  beratRetak       Int      @default(0) @map("berat_telur_retak")
+  beratRusak       Int      @default(0) @map("berat_telur_rusak")
+  pengobatan       String?  @map("pengobatan_yang_dilakukan") @db.VarChar(255)
+  jumlahDiobati    Int      @default(0) @map("jumlah_ayam_diobati")
+  penyemprotan     String?  @db.VarChar(255)
+  vaksin           String?  @db.VarChar(255)
+  catatan          String?  @db.VarChar(500)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+  kandang          Kandang  @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  userCreator      User?    @relation(fields: [userCreatorId], references: [id], onDelete: Restrict)
+
+  @@unique([kandangId, tanggal])
+  @@map("karantina_ayam")
 }

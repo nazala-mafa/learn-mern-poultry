@@ -71,6 +71,17 @@ import {
   telurListSummarySchema,
   telurRowSchema,
 } from "../schemas/produksi-telur.js";
+import {
+  afkirInputSchema,
+  dayParamSchema,
+  idParamSchema as populasiIdSchema,
+  karantinaCreateSchema,
+  karantinaUpdateSchema,
+  pengadaanCreateSchema,
+  pengadaanUpdateSchema,
+  populasiFilterSchema,
+  populasiInputSchema,
+} from "../schemas/populasi.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -456,6 +467,45 @@ telur("get", "/{id}", "Get one record with its flocks", { params: telurIdParamSc
 telur("post", "", "Create a record", { body: telurBody }, 201, telurDetailSchema);
 telur("put", "/{id}", "Edit a record", { params: telurIdParamSchema, body: telurBody }, 200, telurDetailSchema);
 telur("delete", "/{id}", "Delete a record with its flocks", { params: telurIdParamSchema }, 204);
+
+const populasi = (method: "get" | "post" | "put" | "delete", path: string, tag: string, summary: string, request: object = {}) =>
+  registry.registerPath({
+    method,
+    path,
+    tags: [tag],
+    summary,
+    request,
+    responses: {
+      [method === "delete" ? 204 : 200]: { description: "Success" },
+      400: json(errorSchema, "Validation error"),
+      404: json(errorSchema, "Not found"),
+      409: json(errorSchema, "Conflicts with existing records"),
+    },
+  });
+const content = (schema: z.ZodType) => ({ body: { required: true, content: { "application/json": { schema } } } });
+const byId = { params: populasiIdSchema };
+const byDay = { params: dayParamSchema };
+const filtered = { query: populasiFilterSchema };
+
+populasi("get", "/pengadaan-ayam", "Pengadaan Ayam", "List arrivals", filtered);
+populasi("get", "/pengadaan-ayam/{id}", "Pengadaan Ayam", "Get one arrival with distribution and files", byId);
+populasi("post", "/pengadaan-ayam", "Pengadaan Ayam", "Create an arrival", content(pengadaanCreateSchema));
+populasi("put", "/pengadaan-ayam/{id}", "Pengadaan Ayam", "Edit distribution and files", { ...byId, ...content(pengadaanUpdateSchema) });
+populasi("delete", "/pengadaan-ayam/{id}", "Pengadaan Ayam", "Delete an arrival without population", byId);
+populasi("get", "/populasi-ayam", "Populasi Ayam", "List population per kandang and day", filtered);
+populasi("get", "/populasi-ayam/rekap", "Populasi Ayam", "Daily recap with running deaths and culls", filtered);
+populasi("get", "/populasi-ayam/{kandangId}/{tanggal}", "Populasi Ayam", "Pipa table of one day, also for a new day", byDay);
+populasi("post", "/populasi-ayam/{kandangId}/{tanggal}", "Populasi Ayam", "Record a new day", { ...byDay, ...content(populasiInputSchema) });
+populasi("put", "/populasi-ayam/{kandangId}/{tanggal}", "Populasi Ayam", "Edit the newest day", { ...byDay, ...content(populasiInputSchema) });
+populasi("delete", "/populasi-ayam/{kandangId}/{tanggal}", "Populasi Ayam", "Delete the newest day", byDay);
+populasi("get", "/ayam-afkir", "Ayam Afkir", "List culled birds", filtered);
+populasi("get", "/ayam-afkir/{id}", "Ayam Afkir", "Get one record with its pipa", byId);
+populasi("put", "/ayam-afkir/{id}", "Ayam Afkir", "Fill in customer, price and cause", { ...byId, ...content(afkirInputSchema) });
+populasi("get", "/ayam-karantina", "Ayam Karantina", "List quarantine records", filtered);
+populasi("get", "/ayam-karantina/saldo/{kandangId}/{tanggal}", "Ayam Karantina", "Quarantine balance of a day", byDay);
+populasi("get", "/ayam-karantina/{id}", "Ayam Karantina", "Get one record", byId);
+populasi("post", "/ayam-karantina", "Ayam Karantina", "Create a record", content(karantinaCreateSchema));
+populasi("put", "/ayam-karantina/{id}", "Ayam Karantina", "Edit the care data", { ...byId, ...content(karantinaUpdateSchema) });
 
 export const openApiDocument = new OpenApiGeneratorV31(registry.definitions).generateDocument({
   openapi: "3.1.0",

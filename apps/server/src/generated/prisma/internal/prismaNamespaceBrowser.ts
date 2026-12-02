@@ -71,7 +71,14 @@ export const ModelName = {
   PerhitunganPakanItem: 'PerhitunganPakanItem',
   PemberianPakanSisaPakan: 'PemberianPakanSisaPakan',
   ProduksiTelur: 'ProduksiTelur',
-  ProduksiTelurItem: 'ProduksiTelurItem'
+  ProduksiTelurItem: 'ProduksiTelurItem',
+  PengadaanAyam: 'PengadaanAyam',
+  PengadaanAyamDistribusi: 'PengadaanAyamDistribusi',
+  PengadaanAyamBerkas: 'PengadaanAyamBerkas',
+  PopulasiAyam: 'PopulasiAyam',
+  AyamPindah: 'AyamPindah',
+  AyamAfkir: 'AyamAfkir',
+  KarantinaAyam: 'KarantinaAyam'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -348,6 +355,123 @@ export const ProduksiTelurItemScalarFieldEnum = {
 export type ProduksiTelurItemScalarFieldEnum = (typeof ProduksiTelurItemScalarFieldEnum)[keyof typeof ProduksiTelurItemScalarFieldEnum]
 
 
+export const PengadaanAyamScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  userCreatorId: 'userCreatorId',
+  tanggal: 'tanggal',
+  kondisiAyam: 'kondisiAyam',
+  umurAyam: 'umurAyam',
+  penyesuaianHari: 'penyesuaianHari',
+  jumlahDatang: 'jumlahDatang',
+  jumlahMati: 'jumlahMati',
+  jumlahSakit: 'jumlahSakit',
+  catatan: 'catatan',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PengadaanAyamScalarFieldEnum = (typeof PengadaanAyamScalarFieldEnum)[keyof typeof PengadaanAyamScalarFieldEnum]
+
+
+export const PengadaanAyamDistribusiScalarFieldEnum = {
+  id: 'id',
+  pengadaanAyamId: 'pengadaanAyamId',
+  flockId: 'flockId',
+  pipaId: 'pipaId',
+  jumlahAyam: 'jumlahAyam'
+} as const
+
+export type PengadaanAyamDistribusiScalarFieldEnum = (typeof PengadaanAyamDistribusiScalarFieldEnum)[keyof typeof PengadaanAyamDistribusiScalarFieldEnum]
+
+
+export const PengadaanAyamBerkasScalarFieldEnum = {
+  id: 'id',
+  pengadaanAyamId: 'pengadaanAyamId',
+  jenis: 'jenis',
+  nama: 'nama',
+  uri: 'uri',
+  createdAt: 'createdAt'
+} as const
+
+export type PengadaanAyamBerkasScalarFieldEnum = (typeof PengadaanAyamBerkasScalarFieldEnum)[keyof typeof PengadaanAyamBerkasScalarFieldEnum]
+
+
+export const PopulasiAyamScalarFieldEnum = {
+  id: 'id',
+  pengadaanDistribusiId: 'pengadaanDistribusiId',
+  userCreatorId: 'userCreatorId',
+  tanggal: 'tanggal',
+  kandangId: 'kandangId',
+  flockId: 'flockId',
+  pipaId: 'pipaId',
+  umurAyam: 'umurAyam',
+  ayamSehat: 'ayamSehat',
+  ayamMati: 'ayamMati',
+  ayamAfkir: 'ayamAfkir',
+  masukKarantina: 'masukKarantina',
+  keluarKarantina: 'keluarKarantina',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PopulasiAyamScalarFieldEnum = (typeof PopulasiAyamScalarFieldEnum)[keyof typeof PopulasiAyamScalarFieldEnum]
+
+
+export const AyamPindahScalarFieldEnum = {
+  id: 'id',
+  populasiAyamId: 'populasiAyamId',
+  tujuanPipaId: 'tujuanPipaId',
+  jumlah: 'jumlah'
+} as const
+
+export type AyamPindahScalarFieldEnum = (typeof AyamPindahScalarFieldEnum)[keyof typeof AyamPindahScalarFieldEnum]
+
+
+export const AyamAfkirScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  tanggal: 'tanggal',
+  umurAyam: 'umurAyam',
+  userPicId: 'userPicId',
+  customerId: 'customerId',
+  hargaJual: 'hargaJual',
+  penyebabAfkir: 'penyebabAfkir',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AyamAfkirScalarFieldEnum = (typeof AyamAfkirScalarFieldEnum)[keyof typeof AyamAfkirScalarFieldEnum]
+
+
+export const KarantinaAyamScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  tanggal: 'tanggal',
+  userCreatorId: 'userCreatorId',
+  totalAyam: 'totalAyam',
+  ayamMati: 'ayamMati',
+  ayamAfkir: 'ayamAfkir',
+  pemberianPakan: 'pemberianPakan',
+  sisaPakan: 'sisaPakan',
+  telurBagus: 'telurBagus',
+  telurRetak: 'telurRetak',
+  telurRusak: 'telurRusak',
+  beratBagus: 'beratBagus',
+  beratRetak: 'beratRetak',
+  beratRusak: 'beratRusak',
+  pengobatan: 'pengobatan',
+  jumlahDiobati: 'jumlahDiobati',
+  penyemprotan: 'penyemprotan',
+  vaksin: 'vaksin',
+  catatan: 'catatan',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KarantinaAyamScalarFieldEnum = (typeof KarantinaAyamScalarFieldEnum)[keyof typeof KarantinaAyamScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -461,4 +585,37 @@ export const PerhitunganPakanOrderByRelevanceFieldEnum = {
 } as const
 
 export type PerhitunganPakanOrderByRelevanceFieldEnum = (typeof PerhitunganPakanOrderByRelevanceFieldEnum)[keyof typeof PerhitunganPakanOrderByRelevanceFieldEnum]
+
+
+export const PengadaanAyamOrderByRelevanceFieldEnum = {
+  kondisiAyam: 'kondisiAyam',
+  catatan: 'catatan'
+} as const
+
+export type PengadaanAyamOrderByRelevanceFieldEnum = (typeof PengadaanAyamOrderByRelevanceFieldEnum)[keyof typeof PengadaanAyamOrderByRelevanceFieldEnum]
+
+
+export const PengadaanAyamBerkasOrderByRelevanceFieldEnum = {
+  nama: 'nama',
+  uri: 'uri'
+} as const
+
+export type PengadaanAyamBerkasOrderByRelevanceFieldEnum = (typeof PengadaanAyamBerkasOrderByRelevanceFieldEnum)[keyof typeof PengadaanAyamBerkasOrderByRelevanceFieldEnum]
+
+
+export const AyamAfkirOrderByRelevanceFieldEnum = {
+  penyebabAfkir: 'penyebabAfkir'
+} as const
+
+export type AyamAfkirOrderByRelevanceFieldEnum = (typeof AyamAfkirOrderByRelevanceFieldEnum)[keyof typeof AyamAfkirOrderByRelevanceFieldEnum]
+
+
+export const KarantinaAyamOrderByRelevanceFieldEnum = {
+  pengobatan: 'pengobatan',
+  penyemprotan: 'penyemprotan',
+  vaksin: 'vaksin',
+  catatan: 'catatan'
+} as const
+
+export type KarantinaAyamOrderByRelevanceFieldEnum = (typeof KarantinaAyamOrderByRelevanceFieldEnum)[keyof typeof KarantinaAyamOrderByRelevanceFieldEnum]
 

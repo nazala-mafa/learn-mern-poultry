@@ -8,6 +8,7 @@ import { treatmentsRouter } from "./treatments.js";
 import { pemberianPakanRouter } from "./pemberian-pakan.js";
 import { produksiTelurRouter } from "./produksi-telur.js";
 import { masterKandangRouter } from "./master-kandang/index.js";
+import { ayamAfkirRouter, karantinaRouter, pengadaanRouter, populasiRouter } from "./populasi/index.js";
 import { permissionsRouter, rolesRouter } from "./roles.js";
 
 export const router = Router();
@@ -24,3 +25,7 @@ router.use("/master-kandang", masterKandangRouter);
 router.use("/treatments", treatmentsRouter);
 router.use("/pemberian-pakan", pemberianPakanRouter);
 router.use("/produksi-telur", produksiTelurRouter);
+router.use("/pengadaan-ayam", pengadaanRouter);
+router.use("/populasi-ayam", populasiRouter);
+router.use("/ayam-afkir", ayamAfkirRouter);
+router.use("/ayam-karantina", karantinaRouter);

@@ -115,6 +115,7 @@ Run `make help` for the full list.
 | `make db-deploy` | Apply migrations (production) |
 | `make db-seed` | Sync static roles & permissions to DB |
 | `pnpm --filter server db:import-treatments` | Copy the treatment history from the SPMS database (safe to re-run) |
+| `pnpm --filter server db:import-populasi` | Copy procurement, population, culled and quarantine records from SPMS (safe to re-run) |
 | `make db-reset` | Reset the database (deletes all data) |
 | `make db-studio` | Prisma Studio |
 | `make clean` | Remove node_modules, dist, generated |
