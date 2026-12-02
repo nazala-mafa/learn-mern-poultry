@@ -27,6 +27,8 @@ export type Route = {
   icon: ReactNode;
   page: ReactNode;
   group?: string;
+  /** Collapsible parent item; routes sharing one must be adjacent. */
+  submenu?: { title: string; icon: ReactNode };
   /** Reached from elsewhere than the sidebar menu. */
   hidden?: boolean;
   /** Needed to see the menu and open the page. Without it every user may. */
@@ -35,6 +37,7 @@ export type Route = {
 
 const MASTER_KANDANG = t.nav.masterKandang;
 const SETTING = t.nav.setting;
+const CHICKEN = { title: t.chicken.group, icon: <HugeiconsIcon icon={Analytics01Icon} strokeWidth={2} /> };
 
 export const routes: [Route, ...Route[]] = [
   {
@@ -42,6 +45,38 @@ export const routes: [Route, ...Route[]] = [
     title: t.nav.dashboard,
     icon: <HugeiconsIcon icon={DashboardSquare01Icon} strokeWidth={2} />,
     page: <DashboardPage />,
+  },
+  {
+    path: "#/pengadaan-ayam",
+    permission: "populasi.read",
+    title: t.chicken.procurement,
+    submenu: CHICKEN,
+    icon: <HugeiconsIcon icon={DeliveryBox01Icon} strokeWidth={2} />,
+    page: <PengadaanPage />,
+  },
+  {
+    path: "#/populasi-ayam",
+    permission: "populasi.read",
+    title: t.chicken.population,
+    submenu: CHICKEN,
+    icon: <HugeiconsIcon icon={Analytics01Icon} strokeWidth={2} />,
+    page: <PopulasiPage />,
+  },
+  {
+    path: "#/ayam-afkir",
+    permission: "populasi.read",
+    title: t.chicken.culled,
+    submenu: CHICKEN,
+    icon: <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} />,
+    page: <AfkirPage />,
+  },
+  {
+    path: "#/ayam-karantina",
+    permission: "populasi.read",
+    title: t.chicken.quarantine,
+    submenu: CHICKEN,
+    icon: <HugeiconsIcon icon={FirstAidKitIcon} strokeWidth={2} />,
+    page: <KarantinaPage />,
   },
   {
     path: "#/pemberian-pakan",
@@ -70,38 +105,6 @@ export const routes: [Route, ...Route[]] = [
     title: t.sampling.title,
     icon: <HugeiconsIcon icon={WeightScale01Icon} strokeWidth={2} />,
     page: <SamplingBobotPage />,
-  },
-  {
-    path: "#/pengadaan-ayam",
-    permission: "populasi.read",
-    title: t.chicken.procurement,
-    group: t.chicken.group,
-    icon: <HugeiconsIcon icon={DeliveryBox01Icon} strokeWidth={2} />,
-    page: <PengadaanPage />,
-  },
-  {
-    path: "#/populasi-ayam",
-    permission: "populasi.read",
-    title: t.chicken.population,
-    group: t.chicken.group,
-    icon: <HugeiconsIcon icon={Analytics01Icon} strokeWidth={2} />,
-    page: <PopulasiPage />,
-  },
-  {
-    path: "#/ayam-afkir",
-    permission: "populasi.read",
-    title: t.chicken.culled,
-    group: t.chicken.group,
-    icon: <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} />,
-    page: <AfkirPage />,
-  },
-  {
-    path: "#/ayam-karantina",
-    permission: "populasi.read",
-    title: t.chicken.quarantine,
-    group: t.chicken.group,
-    icon: <HugeiconsIcon icon={FirstAidKitIcon} strokeWidth={2} />,
-    page: <KarantinaPage />,
   },
   {
     path: "#/master-kandang/strains",
