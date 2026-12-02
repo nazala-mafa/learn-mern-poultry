@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := help
 .PHONY: help install setup env dev dev-server dev-web build lint typecheck \
-        db-create db-generate db-migrate db-deploy db-seed db-reset db-studio clean
+        db-create db-generate db-migrate db-deploy db-seed db-reset db-studio clean \
+        create-admin import prod-seed prod-create-admin prod-import prod-logs
 
 DB_HOST ?= 127.0.0.1
 DB_PORT ?= 3306
@@ -8,8 +9,19 @@ DB_USER ?= root
 DB_PASS ?= 1234
 DB_NAME ?= learn_mern_poultry
 
+APP_CONTAINER ?= mern-poultry
+# Order of the SPMS import scripts
+IMPORTS := treatments pakan telur populasi sampling
+
+# Asks for ADMIN_EMAIL / ADMIN_PASSWORD when not given, so the password can stay out of shell history
+define ask_admin
+if [ -z "$$ADMIN_EMAIL" ]; then printf 'Admin email: '; read -r ADMIN_EMAIL; fi; \
+if [ -z "$$ADMIN_PASSWORD" ]; then printf 'Admin password (min 8): '; stty -echo; read -r ADMIN_PASSWORD; stty echo; echo; fi; \
+export ADMIN_EMAIL ADMIN_PASSWORD
+endef
+
 help: ## Show this list of commands
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_%-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
 install: ## Install all dependencies (pnpm)
 	pnpm install
@@ -55,6 +67,27 @@ db-deploy: ## Apply migrations (production)
 
 db-seed: ## Sync static roles & permissions into the database
 	pnpm db:seed
+
+create-admin: ## Create an admin or reset their password (run db-seed first)
+	@$(ask_admin); pnpm --filter server db:create-admin
+
+import: ## Import all SPMS data (create the users first)
+	@set -e; for x in $(IMPORTS); do pnpm --filter server db:import-$$x; done
+
+import-%: ## One SPMS import: make import-pakan
+	pnpm --filter server db:import-$*
+
+prod-seed: ## [VPS] Sync roles & permissions in the app container
+	docker exec $(APP_CONTAINER) node dist/db/seed.js
+
+prod-create-admin: ## [VPS] Create an admin or reset their password
+	@$(ask_admin); docker exec -e ADMIN_EMAIL -e ADMIN_PASSWORD $(APP_CONTAINER) node dist/db/create-admin.js
+
+prod-import: ## [VPS] Import all SPMS data (back up and create the users first)
+	@set -e; for x in $(IMPORTS); do docker exec $(APP_CONTAINER) node dist/db/import-spms-$$x.js; done
+
+prod-logs: ## [VPS] Follow the app container logs
+	docker logs -f --tail 100 $(APP_CONTAINER)
 
 db-reset: ## Reset the database (DELETES ALL DATA)
 	pnpm --filter server exec prisma migrate reset
