@@ -95,11 +95,11 @@ export function ListCard<T extends Base>({
   };
 
   const dateFilter = (key: "dateStart" | "dateEnd", label: string) => (
-    <label className="text-muted-foreground flex items-center gap-2 text-sm">
+    <label className="text-muted-foreground flex min-w-0 flex-col gap-1 text-sm sm:flex-row sm:items-center sm:gap-2">
       {label}
       <Input
         type="date"
-        className="w-40"
+        className="w-full sm:w-40"
         value={query.filters[key] ?? ""}
         onChange={(e) => {
           const filters = { ...query.filters, [key]: e.target.value };
@@ -120,7 +120,7 @@ export function ListCard<T extends Base>({
         {button}
       </CardHeader>
       <CardContent className="grid min-w-0 gap-3">
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
           {dateFilter("dateStart", t.feeding.from)}
           {dateFilter("dateEnd", t.feeding.to)}
         </div>

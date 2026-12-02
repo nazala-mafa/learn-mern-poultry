@@ -62,7 +62,17 @@ export const en: Dictionary = {
     saved: "Profile saved",
     impersonating: "The profile cannot be changed while impersonating.",
   },
+  pwa: {
+    updateAvailable: "A new version is available",
+    reload: "Reload",
+  },
   table: {
+    sortBy: "Sort by",
+    defaultOrder: "Default order",
+    ascending: "Ascending",
+    descending: "Descending",
+    showMore: (n: number) => `Show ${n} more`,
+    showLess: "Show less",
     search: "Search",
     searchPlaceholder: "Search…",
     filterBy: (column) => `Filter by ${column}`,

@@ -1,6 +1,10 @@
 {
   "name": "MERN Poultry",
   "short_name": "Poultry",
+  "description": "Manajemen peternakan ayam petelur",
+  "lang": "id",
+  "id": "/",
+  "scope": "/",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -69,12 +69,40 @@ pnpm db:migrate
 pnpm dev
 ```
 
-To log in to the web app, create an administrator:
+To log in to the web app, create an administrator (see below).
+
+## Seed, admin and SPMS import
+
+Run them in this order.
+
+| Step | Local | VPS (production) |
+| --- | --- | --- |
+| 1. Sync roles & permissions | `make db-seed` | `make prod-seed` (also runs on every container start) |
+| 2. Create an administrator | `make create-admin` | `make prod-create-admin` |
+| 3. Add the other users | web app, **Users** menu | web app, **Users** menu |
+| 4. Import the SPMS data | `make import` | `make prod-import` |
+
+- **Create the users before importing.** History is linked to users by email. Unmatched records are left without a user, and re-running the import does not fill them in, because existing records are skipped.
+- `create-admin` asks for the email and password. Running it again for the same email resets the password.
+- `make import` runs `treatments`, `pakan`, `telur`, `populasi`, `sampling`. Run a single one with, for example, `make import-pakan`.
+- The SPMS database (`SPMS_DATABASE_NAME`) must be on the same database server and readable by `DATABASE_USER`. It is only read. Uploaded files are not copied.
+- Back up the application database before importing in production.
+
+### Without Make on the VPS
 
 ```bash
-pnpm db:seed
-ADMIN_EMAIL=you@example.com ADMIN_PASSWORD=change-me-123 pnpm --filter server db:create-admin
+docker exec mern-poultry node dist/db/seed.js
+
+read -rsp 'Password: ' ADMIN_PASSWORD; echo; export ADMIN_PASSWORD
+docker exec -e ADMIN_EMAIL=you@example.com -e ADMIN_PASSWORD mern-poultry node dist/db/create-admin.js
+unset ADMIN_PASSWORD
+
+for x in treatments pakan telur populasi sampling; do
+  docker exec mern-poultry node dist/db/import-spms-$x.js || break
+done
 ```
+
+The `prod-*` targets need this `Makefile` on the VPS. Server setup is described in [docs/deployment.md](docs/deployment.md).
 
 ## Environment variables
 
@@ -114,9 +142,11 @@ Run `make help` for the full list.
 | `make db-migrate name=xxx` | Create/apply a migration |
 | `make db-deploy` | Apply migrations (production) |
 | `make db-seed` | Sync static roles & permissions to DB |
-| `pnpm --filter server db:import-treatments` | Copy the treatment history from the SPMS database (safe to re-run) |
-| `pnpm --filter server db:import-populasi` | Copy procurement, population, culled and quarantine records from SPMS (safe to re-run) |
-| `pnpm --filter server db:import-sampling` | Copy body weight samplings from SPMS (safe to re-run) |
+| `make create-admin` | Create an admin or reset their password |
+| `make import` | Copy all SPMS data (safe to re-run) |
+| `make import-<name>` | Copy one SPMS data set |
+| `make prod-seed` / `prod-create-admin` / `prod-import` | The same inside the production container |
+| `make prod-logs` | Follow the production container logs |
 | `make db-reset` | Reset the database (deletes all data) |
 | `make db-studio` | Prisma Studio |
 | `make clean` | Remove node_modules, dist, generated |
@@ -165,6 +195,12 @@ Run `make help` for the full list.
 The spec is generated from the Zod schemas in `apps/server/src/schemas/` by
 [`@asteasolutions/zod-to-openapi`](https://github.com/asteasolutions/zod-to-openapi).
 When you add an endpoint, register it in `apps/server/src/docs/openapi.ts`.
+
+## PWA
+
+The web app is installable. The service worker (`vite-plugin-pwa`, see `apps/web/vite.config.ts`) caches the app shell only, never `/api`, so data still needs a connection. After a deploy, open tabs get a "new version" toast with a reload button.
+
+The service worker runs only in a production build (`pnpm --filter web build`, then `pnpm --filter web preview`), and needs HTTPS or `localhost`. The manifest is `apps/web/public/site.webmanifest`.
 
 ## Access control
 

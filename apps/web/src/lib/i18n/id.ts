@@ -61,7 +61,17 @@ export const id = {
     saved: "Profil disimpan",
     impersonating: "Profil tidak bisa diubah saat masuk sebagai pengguna lain.",
   },
+  pwa: {
+    updateAvailable: "Versi baru tersedia",
+    reload: "Muat ulang",
+  },
   table: {
+    sortBy: "Urutkan",
+    defaultOrder: "Urutan bawaan",
+    ascending: "Urutan naik",
+    descending: "Urutan turun",
+    showMore: (n: number) => `Tampilkan ${n} lainnya`,
+    showLess: "Ringkas",
     search: "Cari",
     searchPlaceholder: "Cari…",
     filterBy: (column: string) => `Filter ${column}`,
