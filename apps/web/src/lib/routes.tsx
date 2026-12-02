@@ -14,6 +14,7 @@ import { subscribeHash } from "@/lib/table-query";
 export type Route = { path: string; title: string; icon: ReactNode; page: ReactNode; group?: string };
 
 const MASTER_KANDANG = "Master Data Kandang";
+const SETTING = "Setting";
 
 export const routes: [Route, ...Route[]] = [
   {
@@ -73,12 +74,14 @@ export const routes: [Route, ...Route[]] = [
   {
     path: "#/users",
     title: "Users",
+    group: SETTING,
     icon: <HugeiconsIcon icon={UserMultipleIcon} strokeWidth={2} />,
     page: <UsersPage />,
   },
   {
     path: "#/roles",
     title: "Roles",
+    group: SETTING,
     icon: <HugeiconsIcon icon={UserShield01Icon} strokeWidth={2} />,
     page: <RolesPage />,
   },
