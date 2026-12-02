@@ -60,6 +60,16 @@ import {
   perhitunganInputSchema,
   sisaPakanInputSchema,
 } from "../schemas/pemberian-pakan.js";
+import {
+  telurDetailSchema,
+  telurDraftQuerySchema,
+  telurDraftSchema,
+  telurIdParamSchema,
+  telurInputSchema,
+  telurListQuerySchema,
+  telurListSummarySchema,
+  telurRowSchema,
+} from "../schemas/produksi-telur.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -401,6 +411,29 @@ pakan("put", "/{id}/sisa", "Record feeding and leftover per flock", pakanBody(si
 pakan("delete", "/{id}/sisa", "Remove the recorded leftover", { params: pakanIdParamSchema }, 204);
 pakan("post", "/{id}/duplicate", "Copy a calculation to another date or kandang", pakanBody(duplicatePakanSchema), 201, pakanDetailSchema);
 pakan("delete", "/{id}", "Delete a calculation with its items and leftovers", { params: pakanIdParamSchema }, 204);
+
+const telur = (method: "get" | "post" | "put" | "delete", path: string, summary: string, request: object, status: number, schema?: z.ZodType) =>
+  registry.registerPath({
+    method,
+    path: `/produksi-telur${path}`,
+    tags: ["Produksi Telur"],
+    summary,
+    request,
+    responses: {
+      [status]: schema ? json(schema, "Success") : { description: "Success" },
+      400: json(errorSchema, "Validation error"),
+      404: json(errorSchema, "Not found"),
+      409: json(errorSchema, "Kandang and date already used"),
+    },
+  });
+const telurBody = { required: true, content: { "application/json": { schema: telurInputSchema } } };
+
+telur("get", "", "List egg production and recap per kandang and day", { query: telurListQuerySchema }, 200, listResponseSchema(telurRowSchema, telurListSummarySchema));
+telur("get", "/draft", "Starting values of a new record", { query: telurDraftQuerySchema }, 200, telurDraftSchema);
+telur("get", "/{id}", "Get one record with its flocks", { params: telurIdParamSchema }, 200, telurDetailSchema);
+telur("post", "", "Create a record", { body: telurBody }, 201, telurDetailSchema);
+telur("put", "/{id}", "Edit a record", { params: telurIdParamSchema, body: telurBody }, 200, telurDetailSchema);
+telur("delete", "/{id}", "Delete a record with its flocks", { params: telurIdParamSchema }, 204);
 
 export const openApiDocument = new OpenApiGeneratorV31(registry.definitions).generateDocument({
   openapi: "3.1.0",

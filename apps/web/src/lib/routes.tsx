@@ -1,5 +1,5 @@
 import { useSyncExternalStore, type ReactNode } from "react";
-import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, LanguageSquareIcon } from "@hugeicons/core-free-icons";
+import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, LanguageSquareIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { KandangPage } from "@/pages/master-kandang/kandang";
 import { DashboardPage } from "@/pages/dashboard";
@@ -9,6 +9,7 @@ import { CustomerAyamAfkirPage } from "@/pages/master-kandang/customer-ayam-afki
 import { JenisPakanPage, JenisTreatmentPage, MetodeTreatmentPage } from "@/pages/master-kandang/name-pages";
 import { TreatmentPage } from "@/pages/treatment";
 import { PemberianPakanPage } from "@/pages/pemberian-pakan";
+import { ProduksiTelurPage } from "@/pages/produksi-telur";
 import { UsersPage } from "@/pages/users";
 import { LanguagePage } from "@/pages/language";
 import { subscribeHash } from "@/lib/table-query";
@@ -31,6 +32,12 @@ export const routes: [Route, ...Route[]] = [
     title: t.nav.feeding,
     icon: <HugeiconsIcon icon={PackageIcon} strokeWidth={2} />,
     page: <PemberianPakanPage />,
+  },
+  {
+    path: "#/produksi-telur",
+    title: t.nav.eggs,
+    icon: <HugeiconsIcon icon={EggsIcon} strokeWidth={2} />,
+    page: <ProduksiTelurPage />,
   },
   {
     path: "#/treatment",

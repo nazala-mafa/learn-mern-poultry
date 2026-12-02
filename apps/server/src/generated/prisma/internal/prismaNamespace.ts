@@ -415,7 +415,9 @@ export const ModelName = {
   TreatmentJadwalFlock: 'TreatmentJadwalFlock',
   PerhitunganPakan: 'PerhitunganPakan',
   PerhitunganPakanItem: 'PerhitunganPakanItem',
-  PemberianPakanSisaPakan: 'PemberianPakanSisaPakan'
+  PemberianPakanSisaPakan: 'PemberianPakanSisaPakan',
+  ProduksiTelur: 'ProduksiTelur',
+  ProduksiTelurItem: 'ProduksiTelurItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "kandang" | "kandangUser" | "flock" | "pipa" | "jenisPakan" | "jenisTreatment" | "metodeTreatment" | "customerAyamAfkir" | "treatment" | "treatmentJadwal" | "treatmentJadwalFlock" | "perhitunganPakan" | "perhitunganPakanItem" | "pemberianPakanSisaPakan"
+    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "kandang" | "kandangUser" | "flock" | "pipa" | "jenisPakan" | "jenisTreatment" | "metodeTreatment" | "customerAyamAfkir" | "treatment" | "treatmentJadwal" | "treatmentJadwalFlock" | "perhitunganPakan" | "perhitunganPakanItem" | "pemberianPakanSisaPakan" | "produksiTelur" | "produksiTelurItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1689,6 +1691,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProduksiTelur: {
+      payload: Prisma.$ProduksiTelurPayload<ExtArgs>
+      fields: Prisma.ProduksiTelurFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProduksiTelurFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProduksiTelurFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload>
+        }
+        findFirst: {
+          args: Prisma.ProduksiTelurFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProduksiTelurFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload>
+        }
+        findMany: {
+          args: Prisma.ProduksiTelurFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload>[]
+        }
+        create: {
+          args: Prisma.ProduksiTelurCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload>
+        }
+        createMany: {
+          args: Prisma.ProduksiTelurCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ProduksiTelurDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload>
+        }
+        update: {
+          args: Prisma.ProduksiTelurUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProduksiTelurDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProduksiTelurUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ProduksiTelurUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurPayload>
+        }
+        aggregate: {
+          args: Prisma.ProduksiTelurAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProduksiTelur>
+        }
+        groupBy: {
+          args: Prisma.ProduksiTelurGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProduksiTelurGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProduksiTelurCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProduksiTelurCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProduksiTelurItem: {
+      payload: Prisma.$ProduksiTelurItemPayload<ExtArgs>
+      fields: Prisma.ProduksiTelurItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProduksiTelurItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProduksiTelurItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload>
+        }
+        findFirst: {
+          args: Prisma.ProduksiTelurItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProduksiTelurItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload>
+        }
+        findMany: {
+          args: Prisma.ProduksiTelurItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload>[]
+        }
+        create: {
+          args: Prisma.ProduksiTelurItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload>
+        }
+        createMany: {
+          args: Prisma.ProduksiTelurItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ProduksiTelurItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload>
+        }
+        update: {
+          args: Prisma.ProduksiTelurItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProduksiTelurItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProduksiTelurItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ProduksiTelurItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProduksiTelurItemPayload>
+        }
+        aggregate: {
+          args: Prisma.ProduksiTelurItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProduksiTelurItem>
+        }
+        groupBy: {
+          args: Prisma.ProduksiTelurItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProduksiTelurItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProduksiTelurItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProduksiTelurItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1952,6 +2086,38 @@ export const PemberianPakanSisaPakanScalarFieldEnum = {
 } as const
 
 export type PemberianPakanSisaPakanScalarFieldEnum = (typeof PemberianPakanSisaPakanScalarFieldEnum)[keyof typeof PemberianPakanSisaPakanScalarFieldEnum]
+
+
+export const ProduksiTelurScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  tanggal: 'tanggal',
+  umurAyam: 'umurAyam',
+  jumlahAyam: 'jumlahAyam',
+  jumlahAyamPengadaan: 'jumlahAyamPengadaan',
+  userCreatorId: 'userCreatorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProduksiTelurScalarFieldEnum = (typeof ProduksiTelurScalarFieldEnum)[keyof typeof ProduksiTelurScalarFieldEnum]
+
+
+export const ProduksiTelurItemScalarFieldEnum = {
+  id: 'id',
+  produksiTelurId: 'produksiTelurId',
+  flockId: 'flockId',
+  jumlahBagus: 'jumlahBagus',
+  jumlahPutih: 'jumlahPutih',
+  jumlahReject: 'jumlahReject',
+  beratBagus: 'beratBagus',
+  beratPutih: 'beratPutih',
+  beratReject: 'beratReject',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProduksiTelurItemScalarFieldEnum = (typeof ProduksiTelurItemScalarFieldEnum)[keyof typeof ProduksiTelurItemScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2286,6 +2452,8 @@ export type GlobalOmitConfig = {
   perhitunganPakan?: Prisma.PerhitunganPakanOmit
   perhitunganPakanItem?: Prisma.PerhitunganPakanItemOmit
   pemberianPakanSisaPakan?: Prisma.PemberianPakanSisaPakanOmit
+  produksiTelur?: Prisma.ProduksiTelurOmit
+  produksiTelurItem?: Prisma.ProduksiTelurItemOmit
 }
 
 /* Types for Logging */

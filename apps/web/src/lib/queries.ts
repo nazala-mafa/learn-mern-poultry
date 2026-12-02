@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
+import { api, type TelurDetail, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
@@ -108,5 +108,29 @@ export const usePakanDraft = (kandangId: number | undefined, tanggal: string) =>
   useQuery({
     queryKey: ["pakan", "draft", kandangId, tanggal],
     queryFn: async () => (await api.get<PakanDraft>("/pemberian-pakan/draft", { params: { kandangId, tanggal } })).data,
+    enabled: kandangId !== undefined && tanggal !== "",
+  });
+
+// Every egg query starts with "telur", so one invalidation refreshes list and form.
+export const useTelurList = (params: Record<string, string | number>) =>
+  useQuery({
+    queryKey: ["telur", "list", params],
+    queryFn: async () => (await api.get<ListResponse<TelurRow, { total: number }>>("/produksi-telur", { params })).data,
+    placeholderData: keepPreviousData,
+  });
+
+export const useTelur = (id: number | undefined) =>
+  useQuery({
+    queryKey: ["telur", id],
+    queryFn: async () => (await api.get<TelurDetail>(`/produksi-telur/${id}`)).data,
+    enabled: id !== undefined,
+    // A background refetch must not replace what the user is typing.
+    refetchOnWindowFocus: false,
+  });
+
+export const useTelurDraft = (kandangId: number | undefined, tanggal: string) =>
+  useQuery({
+    queryKey: ["telur", "draft", kandangId, tanggal],
+    queryFn: async () => (await api.get<TelurDraft>("/produksi-telur/draft", { params: { kandangId, tanggal } })).data,
     enabled: kandangId !== undefined && tanggal !== "",
   });

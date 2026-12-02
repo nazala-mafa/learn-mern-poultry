@@ -165,3 +165,42 @@ export type PakanDetail = PakanRow & {
 };
 
 export type PakanDraft = { umurAyam: number | null; items: PakanItem[] };
+
+export type TelurJumlah = {
+  jumlahBagus: number;
+  jumlahPutih: number;
+  jumlahReject: number;
+  /** kg, as are the other weights. */
+  beratBagus: number;
+  beratPutih: number;
+  beratReject: number;
+};
+
+export type TelurRow = TelurJumlah & {
+  id: number;
+  tanggal: string;
+  kandangId: number;
+  kandang: string;
+  pencatat: string | null;
+  umurAyam: number;
+  jumlahAyam: number;
+  jumlahAyamPengadaan: number;
+  totalButir: number;
+  totalBerat: number;
+  hhp: number | null;
+  hdp: number | null;
+  fcr: number | null;
+  eggWeight: number | null;
+  eggMass: number | null;
+};
+
+export type TelurItem = TelurJumlah & { flockId: number; flock: string };
+
+export type TelurDetail = TelurRow & { userCreatorId: number | null; items: TelurItem[] };
+
+export type TelurDraft = {
+  umurAyam: number | null;
+  jumlahAyam: number | null;
+  jumlahAyamPengadaan: number | null;
+  items: TelurItem[];
+};

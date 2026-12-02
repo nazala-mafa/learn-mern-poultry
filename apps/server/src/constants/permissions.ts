@@ -57,6 +57,12 @@ export const PERMISSIONS = {
   PAKAN_CREATE: { id: 61, code: "pakan.create", name: "Create pemberian pakan", group: "Pemberian Pakan" },
   PAKAN_UPDATE: { id: 62, code: "pakan.update", name: "Update pemberian pakan", group: "Pemberian Pakan" },
   PAKAN_DELETE: { id: 63, code: "pakan.delete", name: "Delete pemberian pakan", group: "Pemberian Pakan" },
+
+  // Egg production
+  TELUR_READ: { id: 70, code: "telur.read", name: "View produksi telur", group: "Produksi Telur" },
+  TELUR_CREATE: { id: 71, code: "telur.create", name: "Create produksi telur", group: "Produksi Telur" },
+  TELUR_UPDATE: { id: 72, code: "telur.update", name: "Update produksi telur", group: "Produksi Telur" },
+  TELUR_DELETE: { id: 73, code: "telur.delete", name: "Delete produksi telur", group: "Produksi Telur" },
 } as const satisfies Record<string, PermissionDef>;
 
 export type PermissionKey = keyof typeof PERMISSIONS;

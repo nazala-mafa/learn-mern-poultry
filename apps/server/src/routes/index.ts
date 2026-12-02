@@ -4,6 +4,7 @@ import { usersRouter } from "./users.js";
 import { uploadsRouter } from "./uploads.js";
 import { treatmentsRouter } from "./treatments.js";
 import { pemberianPakanRouter } from "./pemberian-pakan.js";
+import { produksiTelurRouter } from "./produksi-telur.js";
 import { masterKandangRouter } from "./master-kandang/index.js";
 import { permissionsRouter, rolesRouter } from "./roles.js";
 
@@ -17,3 +18,4 @@ router.use("/permissions", permissionsRouter);
 router.use("/master-kandang", masterKandangRouter);
 router.use("/treatments", treatmentsRouter);
 router.use("/pemberian-pakan", pemberianPakanRouter);
+router.use("/produksi-telur", produksiTelurRouter);

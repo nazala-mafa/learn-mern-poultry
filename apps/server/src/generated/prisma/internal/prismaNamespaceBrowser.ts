@@ -69,7 +69,9 @@ export const ModelName = {
   TreatmentJadwalFlock: 'TreatmentJadwalFlock',
   PerhitunganPakan: 'PerhitunganPakan',
   PerhitunganPakanItem: 'PerhitunganPakanItem',
-  PemberianPakanSisaPakan: 'PemberianPakanSisaPakan'
+  PemberianPakanSisaPakan: 'PemberianPakanSisaPakan',
+  ProduksiTelur: 'ProduksiTelur',
+  ProduksiTelurItem: 'ProduksiTelurItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -312,6 +314,38 @@ export const PemberianPakanSisaPakanScalarFieldEnum = {
 } as const
 
 export type PemberianPakanSisaPakanScalarFieldEnum = (typeof PemberianPakanSisaPakanScalarFieldEnum)[keyof typeof PemberianPakanSisaPakanScalarFieldEnum]
+
+
+export const ProduksiTelurScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  tanggal: 'tanggal',
+  umurAyam: 'umurAyam',
+  jumlahAyam: 'jumlahAyam',
+  jumlahAyamPengadaan: 'jumlahAyamPengadaan',
+  userCreatorId: 'userCreatorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProduksiTelurScalarFieldEnum = (typeof ProduksiTelurScalarFieldEnum)[keyof typeof ProduksiTelurScalarFieldEnum]
+
+
+export const ProduksiTelurItemScalarFieldEnum = {
+  id: 'id',
+  produksiTelurId: 'produksiTelurId',
+  flockId: 'flockId',
+  jumlahBagus: 'jumlahBagus',
+  jumlahPutih: 'jumlahPutih',
+  jumlahReject: 'jumlahReject',
+  beratBagus: 'beratBagus',
+  beratPutih: 'beratPutih',
+  beratReject: 'beratReject',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProduksiTelurItemScalarFieldEnum = (typeof ProduksiTelurItemScalarFieldEnum)[keyof typeof ProduksiTelurItemScalarFieldEnum]
 
 
 export const SortOrder = {

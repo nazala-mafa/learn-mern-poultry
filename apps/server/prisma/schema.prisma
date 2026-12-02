@@ -23,6 +23,7 @@ model User {
   treatmentFlocks     TreatmentJadwalFlock[] @relation("TreatmentFlockExecutor")
   pakanCreated        PerhitunganPakan[]     @relation("PakanCreator")
   pakanExecuted       PerhitunganPakan[]     @relation("PakanExecutor")
+  telurCreated        ProduksiTelur[]
 
   @@map("users")
 }
@@ -87,6 +88,7 @@ model Kandang {
   flocks    Flock[]
   treatments Treatment[]
   perhitunganPakan PerhitunganPakan[]
+  produksiTelur ProduksiTelur[]
 
   @@index([strainId])
   @@map("kandangs")
@@ -113,6 +115,7 @@ model Flock {
   treatments TreatmentJadwalFlock[]
   pakanItems PerhitunganPakanItem[]
   sisaPakan  PemberianPakanSisaPakan[]
+  telurItems ProduksiTelurItem[]
 
   @@index([kandangId])
   @@map("flocks")
@@ -306,4 +309,49 @@ model PemberianPakanSisaPakan {
 
   @@unique([perhitunganPakanId, flockId])
   @@map("pemberian_pakan_sisa_pakan")
+}
+
+// The two egg tables follow md25_spms (without `peternakan_id`).
+
+/// One kandang on one day: the harvest.
+model ProduksiTelur {
+  id                  Int                 @id @default(autoincrement())
+  kandangId           Int                 @map("kandang_id")
+  tanggal             DateTime            @db.Date
+  /// Weeks.
+  umurAyam            Int                 @map("umur_ayam")
+  /// Snapshots, because there is no population module yet: the denominators of HDP and HHP.
+  jumlahAyam          Int                 @map("jumlah_ayam")
+  jumlahAyamPengadaan Int                 @map("jumlah_ayam_pengadaan")
+  /// Null until the app has login.
+  userCreatorId       Int?                @map("user_creator_id")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+  kandang             Kandang             @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  userCreator         User?               @relation(fields: [userCreatorId], references: [id], onDelete: Restrict)
+  items               ProduksiTelurItem[]
+
+  @@unique([kandangId, tanggal])
+  @@index([tanggal])
+  @@map("produksi_telur")
+}
+
+/// The harvest of one flock. Weights are in kg.
+model ProduksiTelurItem {
+  id              Int           @id @default(autoincrement())
+  produksiTelurId Int           @map("produksi_telur_id")
+  flockId         Int           @map("flock_id")
+  jumlahBagus     Int           @map("jumlah_telur_bagus")
+  jumlahPutih     Int           @map("jumlah_telur_putih")
+  jumlahReject    Int           @map("jumlah_telur_reject")
+  beratBagus      Decimal       @map("berat_telur_bagus") @db.Decimal(10, 3)
+  beratPutih      Decimal       @map("berat_telur_putih") @db.Decimal(10, 3)
+  beratReject     Decimal       @map("berat_telur_reject") @db.Decimal(10, 3)
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  produksiTelur   ProduksiTelur @relation(fields: [produksiTelurId], references: [id], onDelete: Cascade)
+  flock           Flock         @relation(fields: [flockId], references: [id], onDelete: Restrict)
+
+  @@unique([produksiTelurId, flockId])
+  @@map("produksi_telur_item")
 }

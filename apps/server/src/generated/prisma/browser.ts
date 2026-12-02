@@ -113,3 +113,13 @@ export type PerhitunganPakanItem = Prisma.PerhitunganPakanItemModel
  * Leftover feed of one flock.
  */
 export type PemberianPakanSisaPakan = Prisma.PemberianPakanSisaPakanModel
+/**
+ * Model ProduksiTelur
+ * One kandang on one day: the harvest.
+ */
+export type ProduksiTelur = Prisma.ProduksiTelurModel
+/**
+ * Model ProduksiTelurItem
+ * The harvest of one flock. Weights are in kg.
+ */
+export type ProduksiTelurItem = Prisma.ProduksiTelurItemModel

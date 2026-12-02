@@ -14,7 +14,8 @@
     "prisma:studio": "prisma studio",
     "db:seed": "tsx --env-file=.env src/db/seed.ts",
     "db:import-treatments": "tsx --env-file=.env src/db/import-spms-treatments.ts",
-    "db:import-pakan": "tsx --env-file=.env src/db/import-spms-pakan.ts"
+    "db:import-pakan": "tsx --env-file=.env src/db/import-spms-pakan.ts",
+    "db:import-telur": "tsx --env-file=.env src/db/import-spms-telur.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",
