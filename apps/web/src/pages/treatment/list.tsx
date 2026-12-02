@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Add01Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
@@ -58,6 +59,7 @@ function NewScheduleModal({ kandang, onClose }: { kandang: { id: number; nama: s
 }
 
 export function TreatmentListPage() {
+  const can = useCan();
   const [query, setQuery] = useTableQuery(tableOptions);
   const list = useTreatmentList({ ...toParams(query), page: query.page, perPage: query.perPage });
   const kandang = useKandangList({});
@@ -97,10 +99,12 @@ export function TreatmentListPage() {
           <CardTitle>{t.nav.treatment}</CardTitle>
           <CardDescription>{t.treatment.description}</CardDescription>
         </div>
-        <Button onClick={() => setAdding(true)}>
-          <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          {t.common.add(t.nav.treatment)}
-        </Button>
+        {can("treatment.create") && (
+          <Button onClick={() => setAdding(true)}>
+            <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
+            {t.common.add(t.nav.treatment)}
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="min-w-0">
         <DataTable

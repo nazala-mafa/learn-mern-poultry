@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Add01Icon, PencilEdit02Icon, ViewIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -14,6 +15,7 @@ import { t } from "@/lib/i18n";
 const tableOptions = { sortable: ["strain", "nama", "kapasitas"], filters: ["strainId"] };
 
 export function KandangListPage() {
+  const can = useCan();
   const [query, setQuery] = useTableQuery(tableOptions);
   const kandang = useKandangList({ ...toParams(query), page: query.page, perPage: query.perPage });
   const strains = useStrains();
@@ -48,10 +50,12 @@ export function KandangListPage() {
           <CardTitle>{t.nav.kandang}</CardTitle>
           <CardDescription>{t.kandang.description}</CardDescription>
         </div>
-        <Button onClick={() => form.open()}>
-          <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          {t.common.add(t.nav.kandang)}
-        </Button>
+        {can("kandang.create") && (
+          <Button onClick={() => form.open()}>
+            <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
+            {t.common.add(t.nav.kandang)}
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="min-w-0">
         <DataTable
@@ -69,9 +73,9 @@ export function KandangListPage() {
                   <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
                 </a>
               </Button>
-              <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(k.nama)} title={t.common.edit} onClick={() => form.open(k)}>
+              {can("kandang.update") && <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(k.nama)} title={t.common.edit} onClick={() => form.open(k)}>
                 <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
-              </Button>
+              </Button>}
             </>
           )}
         />

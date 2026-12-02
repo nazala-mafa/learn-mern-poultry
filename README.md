@@ -161,6 +161,15 @@ The spec is generated from the Zod schemas in `apps/server/src/schemas/` by
 [`@asteasolutions/zod-to-openapi`](https://github.com/asteasolutions/zod-to-openapi).
 When you add an endpoint, register it in `apps/server/src/docs/openapi.ts`.
 
+## Access control
+
+Every endpoint except `/api/health`, `/api/auth/*` and `/api/docs*` needs a session, including reading uploaded files.
+
+- Each route declares its permission with `requirePermission(...)` (`apps/server/src/middlewares/auth.ts`).
+- Roles and their permissions live in `apps/server/src/constants/`; run `pnpm db:seed` after changing them.
+- The web app hides menus, pages and actions with `useCan()` and the `permission` field in `apps/web/src/lib/routes.tsx`.
+- A user cannot edit, delete or impersonate an account that has access they do not have.
+
 ## Documentation
 
 - [API conventions](docs/api-conventions.md) (Indonesian): list response shape and pagination

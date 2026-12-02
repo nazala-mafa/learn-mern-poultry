@@ -1,3 +1,4 @@
+import { covers, permissionsOf, requirePermission, type AuthContext, type UserRecord } from "../middlewares/auth.js";
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { prisma } from "../lib/prisma.js";
@@ -31,10 +32,25 @@ const getUserSummary = async (): Promise<UserSummary> => {
   };
 };
 
+const forbidden = (message: string) => Object.assign(new Error(message), { status: 403 });
+
+/** Giving or taking roles needs its own permission, and never beyond the actor's own access. */
+function assertCanAssign(actor: UserRecord, roleLinks: { roleId: number }[]) {
+  if (!permissionsOf(actor).includes("user.assign_role")) throw forbidden("You are not allowed to assign roles");
+  if (!covers(actor, { roles: roleLinks })) throw forbidden("You cannot assign access that you do not have");
+}
+
+/** Changing a more privileged account (e.g. its password) would be a way to take it over. */
+async function findManageable(actor: UserRecord, id: number) {
+  const target = await prisma.user.findUniqueOrThrow({ where: { id }, include: userInclude });
+  if (!covers(actor, target)) throw forbidden("This user has access that you do not have");
+  return target;
+}
+
 export const usersRouter = Router();
 
 // List
-usersRouter.get("/", async (req, res) => {
+usersRouter.get("/", requirePermission("user.read"), async (req, res) => {
   const query = userListQuerySchema.parse(req.query);
   const { search, role, sort, order } = query;
   const where = {
@@ -56,8 +72,9 @@ usersRouter.get("/", async (req, res) => {
 });
 
 // Create
-usersRouter.post("/", async (req, res) => {
+usersRouter.post("/", requirePermission("user.create"), async (req, res) => {
   const { password, roles = [], ...data } = createUserSchema.parse(req.body);
+  if (roles.length) assertCanAssign((res.locals.auth as AuthContext).user, toRoleLinks(roles));
   const user = await prisma.user.create({
     data: {
       ...data,
@@ -70,7 +87,7 @@ usersRouter.post("/", async (req, res) => {
 });
 
 // Read one
-usersRouter.get("/:id", async (req, res) => {
+usersRouter.get("/:id", requirePermission("user.read"), async (req, res) => {
   const { id } = userIdParamSchema.parse(req.params);
   const user = await prisma.user.findUnique({ where: { id }, include: userInclude });
   if (!user) {
@@ -81,7 +98,7 @@ usersRouter.get("/:id", async (req, res) => {
 });
 
 // Effective permissions (union of all the user's roles)
-usersRouter.get("/:id/permissions", async (req, res) => {
+usersRouter.get("/:id/permissions", requirePermission("user.read"), async (req, res) => {
   const { id } = userIdParamSchema.parse(req.params);
   const user = await prisma.user.findUnique({ where: { id }, select: userInclude });
   if (!user) {
@@ -92,9 +109,17 @@ usersRouter.get("/:id/permissions", async (req, res) => {
 });
 
 // Update (partial)
-usersRouter.patch("/:id", async (req, res) => {
+usersRouter.patch("/:id", requirePermission("user.update"), async (req, res) => {
   const { id } = userIdParamSchema.parse(req.params);
   const { password, roles, ...data } = updateUserSchema.parse(req.body);
+  const actor = (res.locals.auth as AuthContext).user;
+  const target = await findManageable(actor, id);
+  if (roles) {
+    const links = toRoleLinks(roles);
+    const current = new Set(target.roles.map((r) => r.roleId));
+    // Sending the roles the user already has is not an assignment.
+    if (links.length !== current.size || links.some((l) => !current.has(l.roleId))) assertCanAssign(actor, links);
+  }
   const user = await prisma.user.update({
     where: { id },
     data: {
@@ -108,8 +133,11 @@ usersRouter.patch("/:id", async (req, res) => {
 });
 
 // Delete
-usersRouter.delete("/:id", async (req, res) => {
+usersRouter.delete("/:id", requirePermission("user.delete"), async (req, res) => {
   const { id } = userIdParamSchema.parse(req.params);
+  const actor = (res.locals.auth as AuthContext).user;
+  if (actor.id === id) throw forbidden("You cannot delete your own account");
+  await findManageable(actor, id);
   await prisma.user.delete({ where: { id } });
   res.status(204).end();
 });

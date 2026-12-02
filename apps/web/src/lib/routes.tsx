@@ -1,3 +1,4 @@
+import type { PermissionCode } from "@/lib/permissions";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, LanguageSquareIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -15,7 +16,15 @@ import { LanguagePage } from "@/pages/language";
 import { subscribeHash } from "@/lib/table-query";
 import { t } from "@/lib/i18n";
 
-export type Route = { path: string; title: string; icon: ReactNode; page: ReactNode; group?: string };
+export type Route = {
+  path: string;
+  title: string;
+  icon: ReactNode;
+  page: ReactNode;
+  group?: string;
+  /** Needed to see the menu and open the page. Without it every user may. */
+  permission?: PermissionCode;
+};
 
 const MASTER_KANDANG = t.nav.masterKandang;
 const SETTING = t.nav.setting;
@@ -29,24 +38,28 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/pemberian-pakan",
+    permission: "pakan.read",
     title: t.nav.feeding,
     icon: <HugeiconsIcon icon={PackageIcon} strokeWidth={2} />,
     page: <PemberianPakanPage />,
   },
   {
     path: "#/produksi-telur",
+    permission: "telur.read",
     title: t.nav.eggs,
     icon: <HugeiconsIcon icon={EggsIcon} strokeWidth={2} />,
     page: <ProduksiTelurPage />,
   },
   {
     path: "#/treatment",
+    permission: "treatment.read",
     title: t.nav.treatment,
     icon: <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />,
     page: <TreatmentPage />,
   },
   {
     path: "#/master-kandang/strains",
+    permission: "master.read",
     title: t.nav.strain,
     group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={DnaIcon} strokeWidth={2} />,
@@ -54,6 +67,7 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/master-kandang/kandang",
+    permission: "kandang.read",
     title: t.nav.kandang,
     group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={WarehouseIcon} strokeWidth={2} />,
@@ -61,6 +75,7 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/master-kandang/jenis-pakan",
+    permission: "master.read",
     title: t.nav.feedType,
     group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={Leaf01Icon} strokeWidth={2} />,
@@ -68,6 +83,7 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/master-kandang/jenis-treatment",
+    permission: "master.read",
     title: t.nav.treatmentType,
     group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={MedicineBottle01Icon} strokeWidth={2} />,
@@ -75,6 +91,7 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/master-kandang/metode-treatment",
+    permission: "master.read",
     title: t.nav.treatmentMethod,
     group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={InjectionIcon} strokeWidth={2} />,
@@ -82,6 +99,7 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/master-kandang/customer-ayam-afkir",
+    permission: "master.read",
     title: t.nav.customer,
     group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={UserGroupIcon} strokeWidth={2} />,
@@ -89,6 +107,7 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/users",
+    permission: "user.read",
     title: t.nav.users,
     group: SETTING,
     icon: <HugeiconsIcon icon={UserMultipleIcon} strokeWidth={2} />,
@@ -96,6 +115,7 @@ export const routes: [Route, ...Route[]] = [
   },
   {
     path: "#/roles",
+    permission: "role.read",
     title: t.nav.roles,
     group: SETTING,
     icon: <HugeiconsIcon icon={UserShield01Icon} strokeWidth={2} />,

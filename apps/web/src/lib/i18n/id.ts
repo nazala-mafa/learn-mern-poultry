@@ -2,6 +2,7 @@
 export const id = {
   locale: "id-ID",
   common: {
+    forbidden: "Anda tidak memiliki akses ke halaman ini.",
     add: (name: string) => `Tambah ${name}`,
     edit: "Edit",
     editName: (name: string) => `Edit ${name}`,

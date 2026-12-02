@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useState } from "react";
 import { Delete02Icon, PencilEdit02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -54,6 +55,8 @@ function FlockName({ url, current, onClose }: { url: string; current: string; on
 
 export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flockId: number }) {
   const { data: flock, isError } = useFlock(kandangId, flockId);
+  const can = useCan();
+  const canUpdate = can("kandang.update");
   const rename = useModal<never>();
   const form = useModal<Pipa>();
   const remove = useModal<Pipa>();
@@ -69,10 +72,14 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
         <Button variant="outline" asChild>
           <a href={`#/master-kandang/kandang/${kandangId}`}>{t.common.back}</a>
         </Button>
-        <Button variant="outline" className="ml-auto" onClick={() => rename.open()}>
-          {t.common.edit}
-        </Button>
-        <Button onClick={() => form.open()}>{t.common.add(t.pipe.label)}</Button>
+        {canUpdate && (
+          <>
+            <Button variant="outline" className="ml-auto" onClick={() => rename.open()}>
+              {t.common.edit}
+            </Button>
+            <Button onClick={() => form.open()}>{t.common.add(t.pipe.label)}</Button>
+          </>
+        )}
       </div>
       <InfoCard kandang={flock.kandang} extra={[t.flock.name, flock.nama]} />
       <Card>
@@ -96,12 +103,12 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
                   <TableCell>{pipa.nama}</TableCell>
                   <TableCell>{formatNumber(pipa.kapasitas)}</TableCell>
                   <TableCell className="flex justify-end gap-1">
-                    <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(pipa.nama)} title={t.common.edit} onClick={() => form.open(pipa)}>
+                    {canUpdate && <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(pipa.nama)} title={t.common.edit} onClick={() => form.open(pipa)}>
                       <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
-                    </Button>
-                    <Button size="icon-sm" variant="destructive" aria-label={t.common.deleteName(pipa.nama)} title={t.common.delete} onClick={() => remove.open(pipa)}>
+                    </Button>}
+                    {can("kandang.delete") && <Button size="icon-sm" variant="destructive" aria-label={t.common.deleteName(pipa.nama)} title={t.common.delete} onClick={() => remove.open(pipa)}>
                       <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
-                    </Button>
+                    </Button>}
                   </TableCell>
                 </TableRow>
               ))}

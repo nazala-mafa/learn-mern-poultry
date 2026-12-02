@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -20,6 +21,7 @@ export function SisaPage({ id }: { id: number }) {
 
 function SisaForm({ data }: { data: PakanDetail }) {
   const queryClient = useQueryClient();
+  const can = useCan();
   const flocks = [...new Map(data.items.map((i) => [i.flockId, i.flock]))].map(([flockId, nama]) => {
     const items = data.items.filter((i) => i.flockId === flockId);
     return {
@@ -146,7 +148,7 @@ function SisaForm({ data }: { data: PakanDetail }) {
       </Card>
 
       <div className="flex flex-wrap justify-end gap-2">
-        {data.sisa.length > 0 && (
+        {data.sisa.length > 0 && can("pakan.delete") && (
           <Button type="button" variant="destructive" className="mr-auto" onClick={() => setResetting(true)}>
             {t.feeding.deleteLeftover}
           </Button>

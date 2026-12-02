@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -12,6 +13,7 @@ import { t } from "@/lib/i18n";
 export default function App() {
   const route = useRoute();
   const auth = useAuth();
+  const can = useCan();
 
   if (auth.isPending) return <p className="text-muted-foreground p-4 text-sm">{t.common.loading}</p>;
   if (!auth.data) return <LoginPage />;
@@ -33,7 +35,9 @@ export default function App() {
           <ModeToggle className="ml-auto" />
         </header>
         <ImpersonationBanner />
-        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">{route.page}</div>
+        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+          {!route.permission || can(route.permission) ? route.page : <p className="text-muted-foreground text-sm">{t.common.forbidden}</p>}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );

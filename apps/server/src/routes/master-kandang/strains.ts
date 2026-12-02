@@ -1,3 +1,4 @@
+import { requirePermission } from "../../middlewares/auth.js";
 import { Router } from "express";
 import { env } from "../../config/env.js";
 import { Prisma } from "../../generated/prisma/client.js";
@@ -36,7 +37,7 @@ const toMetricDto = (row: MetricRow): StrainMetric => ({
 export const strainsRouter = Router();
 
 // List (soft-deleted strains are hidden)
-strainsRouter.get("/", async (req, res) => {
+strainsRouter.get("/", requirePermission("master.read", "kandang.read"), async (req, res) => {
   const query = strainListQuerySchema.parse(req.query);
   const pattern = query.search && `%${query.search.replace(/[\\%_]/g, "\\$&")}%`;
   const where = Prisma.sql`WHERE deleted_at IS NULL ${pattern ? Prisma.sql`AND nama LIKE ${pattern}` : Prisma.empty}`;
@@ -56,7 +57,7 @@ strainsRouter.get("/", async (req, res) => {
 });
 
 // Standard metrics of one strain, ordered by age
-strainsRouter.get("/:id/metrics", async (req, res) => {
+strainsRouter.get("/:id/metrics", requirePermission("master.read", "kandang.read"), async (req, res) => {
   const { id } = strainIdParamSchema.parse(req.params);
   const [strain] = await prisma.$queryRaw<unknown[]>`
     SELECT id FROM ${strainTable} WHERE id = ${id} AND deleted_at IS NULL`;

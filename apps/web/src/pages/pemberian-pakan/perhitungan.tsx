@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -28,6 +29,7 @@ const toValues = (items: PakanItem[]): Values =>
 
 function PerhitunganForm({ data }: { data?: PakanDetail }) {
   const queryClient = useQueryClient();
+  const can = useCan();
   const kandang = useKandangList({});
   const jenisPakan = useMasterList<Master>("jenis-pakan", {});
 
@@ -225,7 +227,7 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
         </Card>
 
         <div className="flex flex-wrap justify-end gap-2">
-          {data && (
+          {data && can("pakan.create") && (
             <Button type="button" variant="outline" className="mr-auto" onClick={() => setDuplicating(true)}>
               {t.feeding.duplicate}
             </Button>

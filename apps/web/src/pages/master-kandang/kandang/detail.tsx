@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useState } from "react";
 import { PencilEdit02Icon, ViewIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -33,6 +34,8 @@ function FlockForm({ kandangId, flock, onClose }: { kandangId: number; flock: Fl
 
 export function KandangDetailPage({ id }: { id: number }) {
   const { data: kandang, isError } = useKandang(id);
+  const can = useCan();
+  const canUpdate = can("kandang.update");
   const [search, setSearch] = useState("");
   const edit = useModal<never>();
   const form = useModal<Flock>();
@@ -47,10 +50,14 @@ export function KandangDetailPage({ id }: { id: number }) {
         <Button variant="outline" asChild>
           <a href="#/master-kandang/kandang">{t.common.back}</a>
         </Button>
-        <Button variant="outline" className="ml-auto" onClick={() => edit.open()}>
-          {t.common.edit}
-        </Button>
-        <Button onClick={() => form.open()}>{t.common.add(t.flock.label)}</Button>
+        {canUpdate && (
+          <>
+            <Button variant="outline" className="ml-auto" onClick={() => edit.open()}>
+              {t.common.edit}
+            </Button>
+            <Button onClick={() => form.open()}>{t.common.add(t.flock.label)}</Button>
+          </>
+        )}
       </div>
       <InfoCard
         kandang={kandang}
@@ -88,9 +95,9 @@ export function KandangDetailPage({ id }: { id: number }) {
                         <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
                       </a>
                     </Button>
-                    <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(flock.nama)} title={t.common.edit} onClick={() => form.open(flock)}>
+                    {canUpdate && <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(flock.nama)} title={t.common.edit} onClick={() => form.open(flock)}>
                       <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
-                    </Button>
+                    </Button>}
                   </TableCell>
                 </TableRow>
               ))}

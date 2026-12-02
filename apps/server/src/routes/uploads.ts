@@ -1,3 +1,4 @@
+import { requirePermission } from "../middlewares/auth.js";
 import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -34,7 +35,7 @@ const upload = multer({
 export const uploadsRouter = Router();
 
 // Single upload endpoint for every feature (avatars, documents, ...).
-uploadsRouter.post("/", upload.single("file"), (req, res) => {
+uploadsRouter.post("/", requirePermission("upload.create"), upload.single("file"), (req, res) => {
   if (!req.file) {
     res.status(400).json({ message: 'Missing file (multipart field "file")' });
     return;
@@ -49,11 +50,17 @@ uploadsRouter.post("/", upload.single("file"), (req, res) => {
   });
 });
 
-// Serve stored files. Cross-origin so the web app on another port can embed them.
+// Serve stored files to logged in users. Cross-origin so the web app on another port can embed them.
 uploadsRouter.use(
   (_req, res, next) => {
     res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
     next();
   },
-  express.static(UPLOAD_DIR, { index: false, dotfiles: "deny", fallthrough: false }),
+  express.static(UPLOAD_DIR, {
+    index: false,
+    dotfiles: "deny",
+    fallthrough: false,
+    // Files need a session, so shared caches must not keep them.
+    setHeaders: (res) => res.setHeader("Cache-Control", "private, max-age=0"),
+  }),
 );

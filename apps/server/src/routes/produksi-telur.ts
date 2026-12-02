@@ -1,3 +1,4 @@
+import { requirePermission } from "../middlewares/auth.js";
 import { Router } from "express";
 import { Prisma } from "../generated/prisma/client.js";
 import { toListResponse, toPageArgs } from "../lib/list.js";
@@ -156,7 +157,7 @@ async function draft(kandangId: number, tanggal: Date) {
 
 export const produksiTelurRouter = Router();
 
-produksiTelurRouter.get("/", async (req, res) => {
+produksiTelurRouter.get("/", requirePermission("telur.read"), async (req, res) => {
   const query = telurListQuerySchema.parse(req.query);
   const { search, sort, order, kandangId, dateStart, dateEnd } = query;
   const where: Prisma.ProduksiTelurWhereInput = {
@@ -178,17 +179,17 @@ produksiTelurRouter.get("/", async (req, res) => {
   res.json(toListResponse(rows.map((r) => toRow(r, feed)), filtered, query, { total }));
 });
 
-produksiTelurRouter.get("/draft", async (req, res) => {
+produksiTelurRouter.get("/draft", requirePermission("telur.create"), async (req, res) => {
   const { kandangId, tanggal } = telurDraftQuerySchema.parse(req.query);
   res.json(await draft(kandangId, new Date(tanggal)));
 });
 
-produksiTelurRouter.get("/:id", async (req, res) => {
+produksiTelurRouter.get("/:id", requirePermission("telur.read"), async (req, res) => {
   const { id } = telurIdParamSchema.parse(req.params);
   res.json(await findDetail(id));
 });
 
-produksiTelurRouter.post("/", async (req, res) => {
+produksiTelurRouter.post("/", requirePermission("telur.create"), async (req, res) => {
   const input = telurInputSchema.parse(req.body);
   await check(input);
   const { items, tanggal, ...data } = input;
@@ -199,7 +200,7 @@ produksiTelurRouter.post("/", async (req, res) => {
 });
 
 // The kandang is fixed once created.
-produksiTelurRouter.put("/:id", async (req, res) => {
+produksiTelurRouter.put("/:id", requirePermission("telur.update"), async (req, res) => {
   const { id } = telurIdParamSchema.parse(req.params);
   const input = telurInputSchema.parse(req.body);
   const current = await prisma.produksiTelur.findUniqueOrThrow({ where: { id } });
@@ -213,7 +214,7 @@ produksiTelurRouter.put("/:id", async (req, res) => {
   res.json(await findDetail(id));
 });
 
-produksiTelurRouter.delete("/:id", async (req, res) => {
+produksiTelurRouter.delete("/:id", requirePermission("telur.delete"), async (req, res) => {
   const { id } = telurIdParamSchema.parse(req.params);
   // Items cascade.
   await prisma.produksiTelur.delete({ where: { id } });

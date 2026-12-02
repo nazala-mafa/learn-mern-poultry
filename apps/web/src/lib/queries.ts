@@ -18,8 +18,9 @@ export const useAuth = () =>
     retry: false,
   });
 
-export const useUsers = (params: Record<string, string | number>) =>
+export const useUsers = (params: Record<string, string | number>, enabled = true) =>
   useQuery({
+    enabled,
     queryKey: ["users", params],
     queryFn: async () => (await api.get<ListResponse<User, UserSummary>>("/users", { params })).data,
     // Keep showing the current rows while the next page or search result loads.
@@ -27,8 +28,9 @@ export const useUsers = (params: Record<string, string | number>) =>
   });
 
 /** Without params every role is returned. */
-export const useRoles = (params: Record<string, string | number> = {}) =>
+export const useRoles = (params: Record<string, string | number> = {}, enabled = true) =>
   useQuery({
+    enabled,
     queryKey: ["roles", params],
     queryFn: async () => (await api.get<ListResponse<Role, RoleListSummary>>("/roles", { params })).data,
     placeholderData: keepPreviousData,

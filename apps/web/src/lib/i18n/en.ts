@@ -3,6 +3,7 @@ import type { Dictionary } from ".";
 export const en: Dictionary = {
   locale: "en-GB",
   common: {
+    forbidden: "You do not have access to this page.",
     add: (name) => `Add ${name}`,
     edit: "Edit",
     editName: (name) => `Edit ${name}`,

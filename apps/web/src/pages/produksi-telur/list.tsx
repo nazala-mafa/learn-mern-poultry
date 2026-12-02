@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Add01Icon, Delete02Icon, PencilEdit02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -38,6 +39,9 @@ const numberColumn = (key: NumberKey, label: string, suffix = ""): ColumnDef<Tel
 });
 
 export function TelurListPage() {
+  const can = useCan();
+  const canUpdate = can("telur.update");
+  const canDelete = can("telur.delete");
   const [query, setQuery] = useTableQuery(tableOptions);
   const list = useTelurList({ ...toParams(query), page: query.page, perPage: query.perPage });
   const kandang = useKandangList({});
@@ -105,12 +109,14 @@ export function TelurListPage() {
           <CardTitle>{t.nav.eggs}</CardTitle>
           <CardDescription>{t.eggs.description}</CardDescription>
         </div>
-        <Button asChild>
-          <a href={`${LIST_HREF}/baru`}>
-            <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-            {t.eggs.add}
-          </a>
-        </Button>
+        {can("telur.create") && (
+          <Button asChild>
+            <a href={`${LIST_HREF}/baru`}>
+              <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
+              {t.eggs.add}
+            </a>
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="grid min-w-0 gap-3">
         <div className="flex flex-wrap gap-3">
@@ -126,21 +132,21 @@ export function TelurListPage() {
           frozenColumns={["tanggal", "kandang"]}
           isLoading={list.isLoading}
           emptyMessage={list.isError ? t.common.loadFailed : t.common.noData}
-          actions={(row) => {
+          actions={canUpdate || canDelete ? (row) => {
             const name = `${row.kandang} ${dateLabel(row.tanggal)}`;
             return (
               <>
-                <Button size="icon-sm" variant="ghost" asChild>
+                {canUpdate && <Button size="icon-sm" variant="ghost" asChild>
                   <a href={`${LIST_HREF}/${row.id}`} aria-label={t.common.editName(name)} title={t.common.edit}>
                     <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
                   </a>
-                </Button>
-                <Button size="icon-sm" variant="ghost" aria-label={t.common.deleteName(name)} title={t.common.delete} onClick={() => removing.open(row)}>
+                </Button>}
+                {canDelete && <Button size="icon-sm" variant="ghost" aria-label={t.common.deleteName(name)} title={t.common.delete} onClick={() => removing.open(row)}>
                   <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
-                </Button>
+                </Button>}
               </>
             );
-          }}
+          } : undefined}
         />
       </CardContent>
       {removing.state?.item && (

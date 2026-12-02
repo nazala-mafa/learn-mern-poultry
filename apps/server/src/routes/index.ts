@@ -1,3 +1,4 @@
+import { requireAuth } from "../middlewares/auth.js";
 import { Router } from "express";
 import { authRouter } from "./auth.js";
 import { healthRouter } from "./health.js";
@@ -13,6 +14,8 @@ export const router = Router();
 
 router.use("/health", healthRouter);
 router.use("/auth", authRouter);
+// Everything below needs a session; each route then checks its own permission.
+router.use(requireAuth);
 router.use("/users", usersRouter);
 router.use("/uploads", uploadsRouter);
 router.use("/roles", rolesRouter);

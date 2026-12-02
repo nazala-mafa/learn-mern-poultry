@@ -1,15 +1,17 @@
+import { useCan } from "@/lib/permissions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useHealth, useRoles, useUsers } from "@/lib/queries";
 import { t } from "@/lib/i18n";
 
 export function DashboardPage() {
+  const can = useCan();
   const health = useHealth();
-  const users = useUsers({ perPage: 1 }); // only the summary is needed
-  const roles = useRoles();
+  const users = useUsers({ perPage: 1 }, can("user.read")); // only the summary is needed
+  const roles = useRoles({}, can("role.read"));
 
   const stats = [
-    { label: t.nav.users, value: users.data?.summary.total ?? "—", href: "#/users" },
-    { label: t.nav.roles, value: roles.data?.meta.total ?? "—", href: "#/roles" },
+    ...(can("user.read") ? [{ label: t.nav.users, value: users.data?.summary.total ?? "—", href: "#/users" }] : []),
+    ...(can("role.read") ? [{ label: t.nav.roles, value: roles.data?.meta.total ?? "—", href: "#/roles" }] : []),
     {
       label: "API",
       value: health.isLoading ? t.dashboard.checking : health.isError ? t.dashboard.offline : (health.data?.status ?? "—"),

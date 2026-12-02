@@ -1,3 +1,4 @@
+import { requirePermission } from "../../middlewares/auth.js";
 import { Router } from "express";
 import { prisma } from "../../lib/prisma.js";
 import { generateFlocks } from "../../lib/generate-flocks.js";
@@ -55,7 +56,7 @@ async function checkReferences(strainId: number, userIds: number[], currentStrai
 export const kandangRouter = Router();
 
 // List. Sorted and paged in memory because `kapasitas` is computed from the pipa.
-kandangRouter.get("/", async (req, res) => {
+kandangRouter.get("/", requirePermission("kandang.read", "treatment.read", "pakan.read", "telur.read"), async (req, res) => {
   const query = kandangListQuerySchema.parse(req.query);
   const { search, strainId, sort, order } = query;
   const [rows, total, strains] = await Promise.all([
@@ -88,7 +89,7 @@ kandangRouter.get("/", async (req, res) => {
 });
 
 // Create, optionally with generated flocks and pipa (one nested write, so all or nothing)
-kandangRouter.post("/", async (req, res) => {
+kandangRouter.post("/", requirePermission("kandang.create"), async (req, res) => {
   const { userIds, generateFlock, ...data } = createKandangSchema.parse(req.body);
   await checkReferences(data.strainId, userIds);
   const kandang = await prisma.kandang.create({
@@ -106,12 +107,12 @@ kandangRouter.post("/", async (req, res) => {
   res.status(201).json(await toKandangDetailDto(kandang));
 });
 
-kandangRouter.get("/:id", async (req, res) => {
+kandangRouter.get("/:id", requirePermission("kandang.read"), async (req, res) => {
   const { id } = idParamSchema.parse(req.params);
   res.json(await toKandangDetailDto(await findKandang(id)));
 });
 
-kandangRouter.patch("/:id", async (req, res) => {
+kandangRouter.patch("/:id", requirePermission("kandang.update"), async (req, res) => {
   const { id } = idParamSchema.parse(req.params);
   const { userIds, ...data } = updateKandangSchema.parse(req.body);
   const current = await prisma.kandang.findUniqueOrThrow({ where: { id }, select: { strainId: true } });
@@ -125,14 +126,14 @@ kandangRouter.patch("/:id", async (req, res) => {
 });
 
 // Flocks. Every `where` includes the parent ids so a child of another kandang is a 404.
-kandangRouter.post("/:id/flocks", async (req, res) => {
+kandangRouter.post("/:id/flocks", requirePermission("kandang.update"), async (req, res) => {
   const { id } = idParamSchema.parse(req.params);
   const data = flockInputSchema.parse(req.body);
   await prisma.kandang.update({ where: { id }, data: { flocks: { create: data } } });
   res.status(201).end();
 });
 
-kandangRouter.get("/:id/flocks/:flockId", async (req, res) => {
+kandangRouter.get("/:id/flocks/:flockId", requirePermission("kandang.read"), async (req, res) => {
   const { id, flockId } = flockParamSchema.parse(req.params);
   const { nama, pipas } = await prisma.flock.findUniqueOrThrow({
     where: { id: flockId, kandangId: id },
@@ -141,7 +142,7 @@ kandangRouter.get("/:id/flocks/:flockId", async (req, res) => {
   res.json({ id: flockId, nama, pipas, kandang: toKandangDto(await findKandang(id), await strainsById()) });
 });
 
-kandangRouter.patch("/:id/flocks/:flockId", async (req, res) => {
+kandangRouter.patch("/:id/flocks/:flockId", requirePermission("kandang.update"), async (req, res) => {
   const { id, flockId } = flockParamSchema.parse(req.params);
   const data = flockInputSchema.parse(req.body);
   await prisma.flock.update({ where: { id: flockId, kandangId: id }, data });
@@ -149,21 +150,21 @@ kandangRouter.patch("/:id/flocks/:flockId", async (req, res) => {
 });
 
 // Pipa
-kandangRouter.post("/:id/flocks/:flockId/pipas", async (req, res) => {
+kandangRouter.post("/:id/flocks/:flockId/pipas", requirePermission("kandang.update"), async (req, res) => {
   const { id, flockId } = flockParamSchema.parse(req.params);
   const data = pipaInputSchema.parse(req.body);
   await prisma.flock.update({ where: { id: flockId, kandangId: id }, data: { pipas: { create: data } } });
   res.status(201).end();
 });
 
-kandangRouter.patch("/:id/flocks/:flockId/pipas/:pipaId", async (req, res) => {
+kandangRouter.patch("/:id/flocks/:flockId/pipas/:pipaId", requirePermission("kandang.update"), async (req, res) => {
   const { id, flockId, pipaId } = pipaParamSchema.parse(req.params);
   const data = pipaInputSchema.parse(req.body);
   await prisma.pipa.update({ where: { id: pipaId, flockId, flock: { kandangId: id } }, data });
   res.status(204).end();
 });
 
-kandangRouter.delete("/:id/flocks/:flockId/pipas/:pipaId", async (req, res) => {
+kandangRouter.delete("/:id/flocks/:flockId/pipas/:pipaId", requirePermission("kandang.delete"), async (req, res) => {
   const { id, flockId, pipaId } = pipaParamSchema.parse(req.params);
   await prisma.pipa.delete({ where: { id: pipaId, flockId, flock: { kandangId: id } } });
   res.status(204).end();

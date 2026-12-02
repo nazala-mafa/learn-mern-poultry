@@ -1,3 +1,4 @@
+import { requirePermission } from "../../middlewares/auth.js";
 import { Router } from "express";
 import { toListResponse, toPageArgs } from "../../lib/list.js";
 import { prisma } from "../../lib/prisma.js";
@@ -20,10 +21,15 @@ type NameDelegate = {
 };
 
 /** CRUD router for a master table that is identified by its name. */
-const nameRouter = (model: NameDelegate, inputSchema: { parse(body: unknown): object } = masterInputSchema) => {
+const nameRouter = (
+  model: NameDelegate,
+  /** Feature whose forms list this table, so it can read it without `master.read`. */
+  usedBy: "pakan.read" | "treatment.read",
+  inputSchema: { parse(body: unknown): object } = masterInputSchema,
+) => {
   const router = Router();
 
-  router.get("/", async (req, res) => {
+  router.get("/", requirePermission("master.read", usedBy), async (req, res) => {
     const query = masterListQuerySchema.parse(req.query);
     const where = query.search ? { nama: { contains: query.search } } : {};
     const [rows, filtered, total] = await Promise.all([
@@ -34,16 +40,16 @@ const nameRouter = (model: NameDelegate, inputSchema: { parse(body: unknown): ob
     res.json(toListResponse(rows, filtered, query, { total }));
   });
 
-  router.post("/", async (req, res) => {
+  router.post("/", requirePermission("master.create"), async (req, res) => {
     res.status(201).json(await model.create({ data: inputSchema.parse(req.body) }));
   });
 
-  router.patch("/:id", async (req, res) => {
+  router.patch("/:id", requirePermission("master.update"), async (req, res) => {
     const { id } = masterIdParamSchema.parse(req.params);
     res.json(await model.update({ where: { id }, data: inputSchema.parse(req.body) }));
   });
 
-  router.delete("/:id", async (req, res) => {
+  router.delete("/:id", requirePermission("master.delete"), async (req, res) => {
     const { id } = masterIdParamSchema.parse(req.params);
     await model.delete({ where: { id } });
     res.status(204).end();
@@ -52,13 +58,13 @@ const nameRouter = (model: NameDelegate, inputSchema: { parse(body: unknown): ob
   return router;
 };
 
-export const jenisPakanRouter = nameRouter(prisma.jenisPakan as unknown as NameDelegate);
-export const jenisTreatmentRouter = nameRouter(prisma.jenisTreatment as unknown as NameDelegate, jenisTreatmentInputSchema);
-export const metodeTreatmentRouter = nameRouter(prisma.metodeTreatment as unknown as NameDelegate);
+export const jenisPakanRouter = nameRouter(prisma.jenisPakan as unknown as NameDelegate, "pakan.read");
+export const jenisTreatmentRouter = nameRouter(prisma.jenisTreatment as unknown as NameDelegate, "treatment.read", jenisTreatmentInputSchema);
+export const metodeTreatmentRouter = nameRouter(prisma.metodeTreatment as unknown as NameDelegate, "treatment.read");
 
 export const customerAyamAfkirRouter = Router();
 
-customerAyamAfkirRouter.get("/", async (req, res) => {
+customerAyamAfkirRouter.get("/", requirePermission("master.read"), async (req, res) => {
   const query = customerListQuerySchema.parse(req.query);
   const { search, aktif, sort, order } = query;
   const where = {
@@ -76,18 +82,18 @@ customerAyamAfkirRouter.get("/", async (req, res) => {
   res.json(toListResponse(rows, filtered, query, { total, aktif: totalAktif }));
 });
 
-customerAyamAfkirRouter.post("/", async (req, res) => {
+customerAyamAfkirRouter.post("/", requirePermission("master.create"), async (req, res) => {
   const data = customerInputSchema.parse(req.body);
   res.status(201).json(await prisma.customerAyamAfkir.create({ data }));
 });
 
-customerAyamAfkirRouter.patch("/:id", async (req, res) => {
+customerAyamAfkirRouter.patch("/:id", requirePermission("master.update"), async (req, res) => {
   const { id } = masterIdParamSchema.parse(req.params);
   const data = customerInputSchema.partial().parse(req.body);
   res.json(await prisma.customerAyamAfkir.update({ where: { id }, data }));
 });
 
-customerAyamAfkirRouter.delete("/:id", async (req, res) => {
+customerAyamAfkirRouter.delete("/:id", requirePermission("master.delete"), async (req, res) => {
   const { id } = masterIdParamSchema.parse(req.params);
   await prisma.customerAyamAfkir.delete({ where: { id } });
   res.status(204).end();

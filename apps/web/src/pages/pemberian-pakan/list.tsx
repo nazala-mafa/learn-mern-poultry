@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Add01Icon, CalculateIcon, Delete02Icon, PackageIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -28,6 +29,9 @@ const numberColumn = (key: NumberKey, label: string): ColumnDef<PakanRow> => ({
 });
 
 export function PakanListPage() {
+  const can = useCan();
+  const canUpdate = can("pakan.update");
+  const canDelete = can("pakan.delete");
   const [query, setQuery] = useTableQuery(tableOptions);
   const list = usePakanList({ ...toParams(query), page: query.page, perPage: query.perPage });
   const kandang = useKandangList({});
@@ -94,12 +98,14 @@ export function PakanListPage() {
           <CardTitle>{t.nav.feeding}</CardTitle>
           <CardDescription>{t.feeding.description}</CardDescription>
         </div>
-        <Button asChild>
-          <a href={`${LIST_HREF}/baru`}>
-            <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-            {t.feeding.addCalculation}
-          </a>
-        </Button>
+        {can("pakan.create") && (
+          <Button asChild>
+            <a href={`${LIST_HREF}/baru`}>
+              <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
+              {t.feeding.addCalculation}
+            </a>
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="grid min-w-0 gap-3">
         <div className="flex flex-wrap gap-3">
@@ -115,10 +121,11 @@ export function PakanListPage() {
           frozenColumns={["tanggal", "kandang"]}
           isLoading={list.isLoading}
           emptyMessage={list.isError ? t.feeding.loadFailed : t.feeding.empty}
-          actions={(row) => {
+          actions={canUpdate || canDelete ? (row) => {
             const name = `${row.kandang} ${dateLabel(row.tanggal)}`;
             return (
               <>
+                {canUpdate && <>
                 <Button size="icon-sm" variant="ghost" asChild>
                   <a href={`${LIST_HREF}/${row.id}/perhitungan`} aria-label={t.feeding.editCalculationName(name)} title={t.feeding.editCalculation}>
                     <HugeiconsIcon icon={CalculateIcon} strokeWidth={2} />
@@ -129,12 +136,13 @@ export function PakanListPage() {
                     <HugeiconsIcon icon={PackageIcon} strokeWidth={2} />
                   </a>
                 </Button>
-                <Button size="icon-sm" variant="ghost" aria-label={t.common.deleteName(name)} title={t.common.delete} onClick={() => removing.open(row)}>
+                </>}
+                {canDelete && <Button size="icon-sm" variant="ghost" aria-label={t.common.deleteName(name)} title={t.common.delete} onClick={() => removing.open(row)}>
                   <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
-                </Button>
+                </Button>}
               </>
             );
-          }}
+          } : undefined}
         />
       </CardContent>
       {removing.state?.item && (

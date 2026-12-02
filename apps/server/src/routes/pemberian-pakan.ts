@@ -1,3 +1,4 @@
+import { requirePermission } from "../middlewares/auth.js";
 import { Router } from "express";
 import { env } from "../config/env.js";
 import { Prisma } from "../generated/prisma/client.js";
@@ -175,7 +176,7 @@ async function draft(kandangId: number, tanggal: Date) {
 
 export const pemberianPakanRouter = Router();
 
-pemberianPakanRouter.get("/", async (req, res) => {
+pemberianPakanRouter.get("/", requirePermission("pakan.read"), async (req, res) => {
   const query = pakanListQuerySchema.parse(req.query);
   const { search, sort, order, kandangId, jenisPakanId, dateStart, dateEnd } = query;
   const where: Prisma.PerhitunganPakanWhereInput = {
@@ -202,17 +203,17 @@ pemberianPakanRouter.get("/", async (req, res) => {
   res.json(toListResponse(rows.map((r) => toRow(r, standard)), filtered, query, { total }));
 });
 
-pemberianPakanRouter.get("/draft", async (req, res) => {
+pemberianPakanRouter.get("/draft", requirePermission("pakan.create", "pakan.update"), async (req, res) => {
   const { kandangId, tanggal } = pakanDraftQuerySchema.parse(req.query);
   res.json(await draft(kandangId, new Date(tanggal)));
 });
 
-pemberianPakanRouter.get("/:id", async (req, res) => {
+pemberianPakanRouter.get("/:id", requirePermission("pakan.read"), async (req, res) => {
   const { id } = pakanIdParamSchema.parse(req.params);
   res.json(await findDetail(id));
 });
 
-pemberianPakanRouter.post("/", async (req, res) => {
+pemberianPakanRouter.post("/", requirePermission("pakan.create"), async (req, res) => {
   const input = perhitunganInputSchema.parse(req.body);
   const { data, items } = await toData(input);
   await assertDateFree(input.kandangId, input.tanggal);
@@ -223,7 +224,7 @@ pemberianPakanRouter.post("/", async (req, res) => {
 });
 
 // Edits the calculation. The kandang is fixed once created.
-pemberianPakanRouter.put("/:id/perhitungan", async (req, res) => {
+pemberianPakanRouter.put("/:id/perhitungan", requirePermission("pakan.update"), async (req, res) => {
   const { id } = pakanIdParamSchema.parse(req.params);
   const input = perhitunganInputSchema.parse(req.body);
   const current = await prisma.perhitunganPakan.findUniqueOrThrow({ where: { id } });
@@ -241,7 +242,7 @@ pemberianPakanRouter.put("/:id/perhitungan", async (req, res) => {
 });
 
 // Records the feeding: leftover per flock and who did it.
-pemberianPakanRouter.put("/:id/sisa", async (req, res) => {
+pemberianPakanRouter.put("/:id/sisa", requirePermission("pakan.update"), async (req, res) => {
   const { id } = pakanIdParamSchema.parse(req.params);
   const { userExecutorId, items } = sisaPakanInputSchema.parse(req.body);
   const row = await prisma.perhitunganPakan.findUniqueOrThrow({ where: { id }, include: { items: true } });
@@ -262,14 +263,14 @@ pemberianPakanRouter.put("/:id/sisa", async (req, res) => {
   res.json(await findDetail(id));
 });
 
-pemberianPakanRouter.delete("/:id/sisa", async (req, res) => {
+pemberianPakanRouter.delete("/:id/sisa", requirePermission("pakan.delete"), async (req, res) => {
   const { id } = pakanIdParamSchema.parse(req.params);
   await prisma.perhitunganPakan.update({ where: { id }, data: { userExecutorId: null, sisaPakan: { deleteMany: {} } } });
   res.status(204).end();
 });
 
 // Copies a calculation to another date. Per-pipa amounts are only copied within the same kandang.
-pemberianPakanRouter.post("/:id/duplicate", async (req, res) => {
+pemberianPakanRouter.post("/:id/duplicate", requirePermission("pakan.create"), async (req, res) => {
   const { id } = pakanIdParamSchema.parse(req.params);
   const { tanggal, kandangId } = duplicatePakanSchema.parse(req.body);
   const source = await prisma.perhitunganPakan.findUniqueOrThrow({ where: { id }, include: { items: true } });
@@ -299,7 +300,7 @@ pemberianPakanRouter.post("/:id/duplicate", async (req, res) => {
   res.status(201).json(await findDetail(created.id));
 });
 
-pemberianPakanRouter.delete("/:id", async (req, res) => {
+pemberianPakanRouter.delete("/:id", requirePermission("pakan.delete"), async (req, res) => {
   const { id } = pakanIdParamSchema.parse(req.params);
   // Items and leftovers cascade.
   await prisma.perhitunganPakan.delete({ where: { id } });

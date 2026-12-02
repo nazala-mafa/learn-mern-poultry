@@ -1,3 +1,4 @@
+import { requirePermission } from "../middlewares/auth.js";
 import { Router } from "express";
 import { toListResponse, toPageArgs } from "../lib/list.js";
 import { prisma } from "../lib/prisma.js";
@@ -85,7 +86,7 @@ const toJadwalData = ({ jenisId, metodeId, merkOvk, area, dosis, waktu }: Input)
 export const treatmentsRouter = Router();
 
 // One row per kandang and month. Grouped in memory: Prisma cannot group by the month of a date.
-treatmentsRouter.get("/", async (req, res) => {
+treatmentsRouter.get("/", requirePermission("treatment.read"), async (req, res) => {
   const query = treatmentListQuerySchema.parse(req.query);
   const { search, kandangId, sort, order } = query;
   const rows = await prisma.treatmentJadwal.findMany({
@@ -122,7 +123,7 @@ treatmentsRouter.get("/", async (req, res) => {
   res.json(toListResponse(page, matches.length, query, { total: groups.size }));
 });
 
-treatmentsRouter.get("/calendar/:kandangId/:bulan", async (req, res) => {
+treatmentsRouter.get("/calendar/:kandangId/:bulan", requirePermission("treatment.read"), async (req, res) => {
   const { kandangId, bulan } = treatmentMonthParamSchema.parse(req.params);
   const start = new Date(`${bulan}-01T00:00:00Z`);
   const end = new Date(start);
@@ -142,7 +143,7 @@ treatmentsRouter.get("/calendar/:kandangId/:bulan", async (req, res) => {
   res.json({ kandang, bulan, flocks, items: items.map(toDto) });
 });
 
-treatmentsRouter.post("/", async (req, res) => {
+treatmentsRouter.post("/", requirePermission("treatment.create"), async (req, res) => {
   const input = treatmentInputSchema.parse(req.body);
   await checkReferences(input);
   const row = await prisma.$transaction(async (tx) =>
@@ -158,7 +159,7 @@ treatmentsRouter.post("/", async (req, res) => {
   res.status(201).json(toDto(row));
 });
 
-treatmentsRouter.patch("/:id", async (req, res) => {
+treatmentsRouter.patch("/:id", requirePermission("treatment.update"), async (req, res) => {
   const { id } = treatmentIdParamSchema.parse(req.params);
   const input = treatmentInputSchema.parse(req.body);
   await checkReferences(input);
@@ -188,7 +189,7 @@ treatmentsRouter.patch("/:id", async (req, res) => {
   res.json(toDto(row));
 });
 
-treatmentsRouter.patch("/:id/status", async (req, res) => {
+treatmentsRouter.patch("/:id/status", requirePermission("treatment.update"), async (req, res) => {
   const { id } = treatmentIdParamSchema.parse(req.params);
   const { selesai } = treatmentStatusSchema.parse(req.body);
   // SPMS keeps only the time of day, in the farm's (server's) timezone.
@@ -206,7 +207,7 @@ treatmentsRouter.patch("/:id/status", async (req, res) => {
   res.json(toDto(row));
 });
 
-treatmentsRouter.delete("/:id", async (req, res) => {
+treatmentsRouter.delete("/:id", requirePermission("treatment.delete"), async (req, res) => {
   const { id } = treatmentIdParamSchema.parse(req.params);
   await prisma.$transaction(async (tx) => {
     const { treatmentId } = await tx.treatmentJadwal.delete({ where: { id } });

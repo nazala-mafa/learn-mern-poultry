@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -49,6 +50,7 @@ export function TreatmentForm({ kandangId, flocks, tanggal, item, onClose }: {
   const jenis = useMasterList<Master>("jenis-treatment", {});
   const metode = useMasterList<Master>("metode-treatment", {});
   const queryClient = useQueryClient();
+  const can = useCan();
 
   const [form, setForm] = useState({
     tanggal,
@@ -123,7 +125,7 @@ export function TreatmentForm({ kandangId, flocks, tanggal, item, onClose }: {
           {flocks.length === 0 && <span className="text-muted-foreground text-sm">{t.treatment.noFlock}</span>}
         </div>
       </FormField>
-      {item && (
+      {item && can("treatment.delete") && (
         <Button
           type="button"
           variant="destructive"

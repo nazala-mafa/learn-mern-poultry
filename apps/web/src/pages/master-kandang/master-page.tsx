@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import type { ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Add01Icon, Delete02Icon, PencilEdit02Icon } from "@hugeicons/core-free-icons";
@@ -33,6 +34,9 @@ export function MasterPage<TItem extends Master>({
   rowActions,
   form,
 }: MasterPageProps<TItem>) {
+  const can = useCan();
+  const canUpdate = can("master.update");
+  const canDelete = can("master.delete");
   const [query, setQuery] = useTableQuery(tableOptions);
   const list = useMasterList<TItem>(resource, { ...toParams(query), page: query.page, perPage: query.perPage });
   const editor = useModal<TItem>();
@@ -48,10 +52,12 @@ export function MasterPage<TItem extends Master>({
           <CardTitle>{title}</CardTitle>
           <CardDescription>{description}</CardDescription>
         </div>
-        <Button onClick={() => editor.open()}>
-          <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          {t.common.add(title)}
-        </Button>
+        {can("master.create") && (
+          <Button onClick={() => editor.open()}>
+            <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
+            {t.common.add(title)}
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="min-w-0">
         <DataTable
@@ -63,17 +69,17 @@ export function MasterPage<TItem extends Master>({
           frozenColumns={["nama"]}
           isLoading={list.isLoading}
           emptyMessage={list.isError ? t.common.loadFailed : t.common.noData}
-          actions={(item) => (
+          actions={canUpdate || canDelete || rowActions ? (item) => (
             <>
               {rowActions?.(item)}
-              <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(item.nama)} title={t.common.edit} onClick={() => editor.open(item)}>
+              {canUpdate && <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(item.nama)} title={t.common.edit} onClick={() => editor.open(item)}>
                 <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
-              </Button>
-              <Button size="icon-sm" variant="destructive" aria-label={t.common.deleteName(item.nama)} title={t.common.delete} onClick={() => remover.open(item)}>
+              </Button>}
+              {canDelete && <Button size="icon-sm" variant="destructive" aria-label={t.common.deleteName(item.nama)} title={t.common.delete} onClick={() => remover.open(item)}>
                 <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
-              </Button>
+              </Button>}
             </>
-          )}
+          ) : undefined}
         />
       </CardContent>
       {editor.state && form(editor.state.item, editor.close)}

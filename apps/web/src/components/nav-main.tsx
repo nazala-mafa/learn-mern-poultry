@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -13,14 +14,17 @@ export function NavMain() {
   const current = useRoute();
   const { setOpenMobile } = useSidebar();
 
+  const can = useCan();
+  const allowed = routes.filter((r) => !r.permission || can(r.permission));
+
   // Ungrouped routes share the menu group; groups appear in the order of their first route.
-  const groups = [...new Set(routes.map((r) => r.group ?? t.nav.menu))];
+  const groups = [...new Set(allowed.map((r) => r.group ?? t.nav.menu))];
 
   return groups.map((group) => (
     <SidebarGroup key={group}>
       <SidebarGroupLabel>{group}</SidebarGroupLabel>
       <SidebarMenu>
-        {routes
+        {allowed
           .filter((route) => (route.group ?? t.nav.menu) === group)
           .map((route) => (
             <SidebarMenuItem key={route.path}>

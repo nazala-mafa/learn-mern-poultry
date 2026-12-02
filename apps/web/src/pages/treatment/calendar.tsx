@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Add01Icon, ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
@@ -13,6 +14,8 @@ import { t } from "@/lib/i18n";
 
 /** Month calendar of one kandang. Tasks are added, edited, and ticked off inside their day. */
 export function TreatmentCalendarPage({ kandangId, bulan }: { kandangId: number; bulan: string }) {
+  const can = useCan();
+  const canUpdate = can("treatment.update");
   const month = useTreatmentMonth(kandangId, bulan);
   const queryClient = useQueryClient();
   /** `item` is the task being edited; a new task only has its date. */
@@ -83,15 +86,17 @@ export function TreatmentCalendarPage({ kandangId, bulan }: { kandangId: number;
                   <span className="md:hidden">{dayLabel(tanggal)}</span>
                   <span className="hidden md:inline">{Number(tanggal.slice(8))}</span>
                 </h3>
-                <Button
-                  size="icon-xs"
-                  variant="ghost"
-                  aria-label={t.treatment.addOn(dayLabel(tanggal))}
-                  title={t.treatment.add}
-                  onClick={() => editor.open({ tanggal })}
-                >
-                  <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-                </Button>
+                {can("treatment.create") && (
+                  <Button
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label={t.treatment.addOn(dayLabel(tanggal))}
+                    title={t.treatment.add}
+                    onClick={() => editor.open({ tanggal })}
+                  >
+                    <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
+                  </Button>
+                )}
               </div>
               {items
                 .filter((task) => task.tanggal === tanggal)
@@ -106,14 +111,15 @@ export function TreatmentCalendarPage({ kandangId, bulan }: { kandangId: number;
                       type="checkbox"
                       className="mt-0.5"
                       checked={item.executedAt !== null}
-                      disabled={status.isPending}
+                      disabled={!canUpdate || status.isPending}
                       aria-label={t.treatment.doneTask(`${item.waktu} ${item.merkOvk}`)}
                       title={item.executedAt ? t.treatment.doneAt(item.executedAt) : t.treatment.markDone}
                       onChange={(e) => status.mutate({ id: item.id, selesai: e.target.checked })}
                     />
                     <button
                       type="button"
-                      className="min-w-0 flex-1 cursor-pointer text-left break-words hover:underline"
+                      className="min-w-0 flex-1 cursor-pointer text-left break-words hover:underline disabled:cursor-default disabled:no-underline"
+                      disabled={!canUpdate}
                       title={[item.jenis, item.metode, item.dosis, item.area, flockNames(item.flockIds)].filter(Boolean).join(" · ")}
                       onClick={() => editor.open({ tanggal, item })}
                     >

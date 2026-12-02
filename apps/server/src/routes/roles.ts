@@ -1,3 +1,4 @@
+import { requirePermission } from "../middlewares/auth.js";
 import { Router } from "express";
 import { PERMISSION_LIST } from "../constants/permissions.js";
 import { ROLE_LIST, roleByCode, type RoleDef } from "../constants/roles.js";
@@ -16,7 +17,7 @@ const sortValue = {
 export const rolesRouter = Router();
 
 // List (searched, filtered, sorted and paged in memory)
-rolesRouter.get("/", (req, res) => {
+rolesRouter.get("/", requirePermission("role.read"), (req, res) => {
   const query = roleListQuerySchema.parse(req.query);
   const { permission, sort, order } = query;
   const search = query.search?.toLowerCase();
@@ -42,13 +43,13 @@ rolesRouter.get("/", (req, res) => {
   res.json(toListResponse(page.map(toRoleDto), roles.length, query, summary));
 });
 
-rolesRouter.get("/:code", (req, res) => {
+rolesRouter.get("/:code", requirePermission("role.read"), (req, res) => {
   const { code } = roleCodeParamSchema.parse(req.params);
   res.json(toRoleDto(roleByCode(code)!));
 });
 
 export const permissionsRouter = Router();
 
-permissionsRouter.get("/", (_req, res) => {
+permissionsRouter.get("/", requirePermission("role.read"), (_req, res) => {
   res.json(PERMISSION_LIST.map(toPermissionDto));
 });

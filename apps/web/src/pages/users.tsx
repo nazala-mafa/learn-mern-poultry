@@ -1,3 +1,4 @@
+import { useCan } from "@/lib/permissions";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -78,9 +79,14 @@ export function UsersPage() {
 
   const [query, setQuery] = useTableQuery(tableOptions);
   const users = useUsers({ ...toParams(query), page: query.page, perPage: query.perPage });
-  const roles = useRoles();
+  const can = useCan();
   const auth = useAuth().data;
-  const canImpersonate = auth?.permissions.includes("user.impersonate") && !auth.impersonator;
+  const roles = useRoles({}, can("role.read"));
+  const canAssign = can("user.assign_role");
+  /** The server refuses to change or impersonate an account with access you do not have. */
+  const covers = (u: User) =>
+    u.roles.every((r) => roles.data?.data.find((role) => role.code === r.code)?.permissions.every((p) => auth?.permissions.includes(p)) ?? true);
+  const canImpersonate = can("user.impersonate") && !auth?.impersonator;
 
   useClampPage(users.isPlaceholderData ? undefined : users.data?.meta.totalPages, query.page, setQuery);
 
@@ -113,7 +119,7 @@ export function UsersPage() {
             name: name || null,
             password: password || undefined, // blank keeps the current password
             avatarUri: avatarUri ?? (removeAvatar ? null : undefined),
-            roles: selectedRoles,
+            roles: canAssign ? selectedRoles : undefined,
           })
         ).data;
       }
@@ -123,7 +129,7 @@ export function UsersPage() {
           name: name || undefined,
           password,
           avatarUri,
-          roles: selectedRoles,
+          roles: canAssign ? selectedRoles : undefined,
         })
       ).data;
     },
@@ -164,10 +170,12 @@ export function UsersPage() {
           <CardTitle>{t.nav.users}</CardTitle>
           <CardDescription>{t.users.description}</CardDescription>
         </div>
-        <Button onClick={() => openForm(null)}>
-          <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          {t.users.add}
-        </Button>
+        {can("user.create") && (
+          <Button onClick={() => openForm(null)}>
+            <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
+            {t.users.add}
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="min-w-0">
         <DataTable
@@ -191,7 +199,7 @@ export function UsersPage() {
           emptyMessage={users.isError ? t.users.loadFailed : t.users.empty}
           actions={(u) => (
             <>
-              {canImpersonate && u.id !== auth?.user.id ? (
+              {canImpersonate && covers(u) && u.id !== auth?.user.id ? (
                 <Button
                   size="icon-sm"
                   variant="ghost"
@@ -203,24 +211,28 @@ export function UsersPage() {
                   <HugeiconsIcon icon={UserSwitchIcon} strokeWidth={2} />
                 </Button>
               ) : null}
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                aria-label={t.common.editName(u.email)}
-                title={t.common.edit}
-                onClick={() => openForm(u)}
-              >
-                <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
-              </Button>
-              <Button
-                size="icon-sm"
-                variant="destructive"
-                aria-label={t.common.deleteName(u.email)}
-                title={t.common.delete}
-                onClick={() => setDeleting(u)}
-              >
-                <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
-              </Button>
+              {can("user.update") && covers(u) && (
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t.common.editName(u.email)}
+                  title={t.common.edit}
+                  onClick={() => openForm(u)}
+                >
+                  <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
+                </Button>
+              )}
+              {can("user.delete") && covers(u) && u.id !== auth?.user.id && (
+                <Button
+                  size="icon-sm"
+                  variant="destructive"
+                  aria-label={t.common.deleteName(u.email)}
+                  title={t.common.delete}
+                  onClick={() => setDeleting(u)}
+                >
+                  <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
+                </Button>
+              )}
             </>
           )}
         />
@@ -251,21 +263,23 @@ export function UsersPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </FormField>
-        <FormField label={t.users.avatar} htmlFor="avatar">
-          <Input
-            id="avatar"
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            onChange={(e) => setAvatar(e.target.files?.[0] ?? null)}
-          />
-          {editing?.avatarUri && !avatar ? (
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={removeAvatar} onChange={(e) => setRemoveAvatar(e.target.checked)} />
-              {t.users.removeAvatar}
-            </label>
-          ) : null}
-        </FormField>
-        {roles.data?.data.length ? (
+        {can("upload.create") && (
+          <FormField label={t.users.avatar} htmlFor="avatar">
+            <Input
+              id="avatar"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              onChange={(e) => setAvatar(e.target.files?.[0] ?? null)}
+            />
+            {editing?.avatarUri && !avatar ? (
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={removeAvatar} onChange={(e) => setRemoveAvatar(e.target.checked)} />
+                {t.users.removeAvatar}
+              </label>
+            ) : null}
+          </FormField>
+        )}
+        {canAssign && roles.data?.data.length ? (
           <FormField label={t.nav.roles}>
             <div className="flex flex-wrap gap-2">
               {roles.data.data.map((role) => {
