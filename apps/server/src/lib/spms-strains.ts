@@ -31,3 +31,26 @@ export const standarBobot = async (strainIds: number[]) => {
       ]),
   );
 };
+
+/** Standard (mean) production metrics of one strain, keyed by week. */
+export const standarProduksi = async (strainId: number) => {
+  const rows = await prisma.$queryRaw<Record<string, unknown>[]>`
+    SELECT umur, hdp_mean AS hdp, hhp_mean AS hhp, egg_weight_mean AS eggWeight, egg_mass_mean AS eggMass,
+      fcr_mean AS fcr, feed_in_take_mean AS feed, mortalitas_mean AS mortality
+    FROM ${metricTable} WHERE strain_id = ${strainId}`;
+  const num = (v: unknown) => (v === null ? null : Number(v));
+  return new Map(
+    rows.map((r) => [
+      Number(r.umur),
+      {
+        hdp: num(r.hdp),
+        hhp: num(r.hhp),
+        eggWeight: num(r.eggWeight),
+        eggMass: num(r.eggMass),
+        fcr: num(r.fcr),
+        feed: num(r.feed),
+        mortality: num(r.mortality),
+      },
+    ]),
+  );
+};

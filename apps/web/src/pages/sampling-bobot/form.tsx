@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Add01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
@@ -8,7 +8,6 @@ import { useKandangList, useSampling, useSamplingDraft } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { FormField } from "@/components/form-modal";
 import { today } from "../treatment/month";
 import { errorMessage, Message, OptionSelect } from "../pemberian-pakan/shared";
@@ -41,6 +40,16 @@ function SamplingForm({ data }: { data?: SamplingDetail }) {
   const nextKey = useRef(data?.bobot.length ?? 1);
   const [birds, setBirds] = useState(() => (data?.bobot.map(String) ?? [""]).map((value, key) => ({ key, value })));
   const addBird = () => setBirds((list) => [...list, { key: nextKey.current++, value: "" }]);
+  // Alt+N adds a bird from anywhere on the form. `code` is used because Alt changes `key` on macOS.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.code !== "KeyN" || e.repeat) return;
+      e.preventDefault();
+      addBird();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
   const filled = birds.filter((b) => b.value !== "");
 
   const save = useMutation({
@@ -121,59 +130,49 @@ function SamplingForm({ data }: { data?: SamplingDetail }) {
           <CardTitle>
             {t.sampling.weights} ({filled.length})
           </CardTitle>
-          <Button type="button" variant="outline" onClick={addBird}>
+          <Button type="button" variant="outline" onClick={addBird} aria-keyshortcuts="Alt+N" title="Alt+N">
             <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
             {t.sampling.addBird}
+            <kbd className="text-muted-foreground text-xs">Alt+N</kbd>
           </Button>
         </CardHeader>
         <CardContent className="min-w-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-16">No</TableHead>
-                <TableHead>{t.sampling.weight}</TableHead>
-                <TableHead className="w-12" />
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {birds.map((bird, index) => (
-                <TableRow key={bird.key}>
-                  <TableCell>{index + 1}</TableCell>
-                  <TableCell>
-                    <NumberInput
-                      min={0.001}
-                      max={20}
-                      decimals={3}
-                      className="w-40"
-                      aria-label={`${t.sampling.weight} ${index + 1}`}
-                      // A row just added takes the cursor, so weights can be typed one after another.
-                      autoFocus={bird.key > 0 && bird.value === ""}
-                      value={bird.value}
-                      onValueChange={(value) => setBirds((list) => list.map((b) => (b.key === bird.key ? { ...b, value } : b)))}
-                      onKeyDown={(e) => {
-                        if (e.key !== "Enter") return;
-                        e.preventDefault();
-                        addBird();
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <Button
-                      type="button"
-                      size="icon-sm"
-                      variant="ghost"
-                      aria-label={t.sampling.removeBird(index + 1)}
-                      title={t.common.delete}
-                      disabled={birds.length === 1}
-                      onClick={() => setBirds((list) => list.filter((b) => b.key !== bird.key))}
-                    >
-                      <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          {/* A grid drawn as a table: four birds per row, read left to right like the detail popup. */}
+          <ol className="grid grid-cols-1 border-t border-l text-sm sm:grid-cols-2 lg:grid-cols-4">
+            {birds.map((bird, index) => (
+              <li key={bird.key} className="flex min-w-0 items-center gap-2 border-r border-b p-2">
+                <span className="text-muted-foreground w-8 shrink-0 text-right tabular-nums">{index + 1}.</span>
+                <NumberInput
+                  min={0.001}
+                  max={20}
+                  decimals={3}
+                  className="min-w-0 flex-1"
+                  aria-label={`${t.sampling.weight} ${index + 1}`}
+                  // A row just added takes the cursor, so weights can be typed one after another.
+                  autoFocus={bird.key > 0 && bird.value === ""}
+                  value={bird.value}
+                  onValueChange={(value) => setBirds((list) => list.map((b) => (b.key === bird.key ? { ...b, value } : b)))}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Enter") return;
+                    e.preventDefault();
+                    addBird();
+                  }}
+                />
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t.sampling.removeBird(index + 1)}
+                  title={t.common.delete}
+                  disabled={birds.length === 1}
+                  onClick={() => setBirds((list) => list.filter((b) => b.key !== bird.key))}
+                >
+                  <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
+                </Button>
+              </li>
+            ))}
+          </ol>
+          <p className="text-muted-foreground mt-2 text-sm">{t.sampling.addBirdHint}</p>
         </CardContent>
       </Card>
 

@@ -1,11 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type TelurDetail, type SamplingDetail, type SamplingDraft, type SamplingRow, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Auth, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
-
-export const useHealth = () =>
-  useQuery({
-    queryKey: ["health"],
-    queryFn: async () => (await api.get<{ status: string; db: string }>("/health")).data,
-  });
+import { api, type DashboardKandang, type TelurDetail, type SamplingDetail, type SamplingDraft, type SamplingRow, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Auth, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
 
 /** The logged in account; `null` when logged out. */
 export const useAuth = () =>
@@ -169,4 +163,12 @@ export const useSamplingDraft = (kandangId: number | undefined, tanggal: string)
     queryKey: ["sampling", "draft", kandangId, tanggal],
     queryFn: async () => (await api.get<SamplingDraft>("/sampling-bobot-ayam/draft", { params: { kandangId, tanggal } })).data,
     enabled: kandangId !== undefined && tanggal !== "",
+  });
+
+export const useDashboardKandang = (params: { kandangId?: number; dateStart?: string; dateEnd?: string }) =>
+  useQuery({
+    enabled: params.kandangId !== undefined,
+    queryKey: ["dashboard-kandang", params],
+    queryFn: async () => (await api.get<DashboardKandang>("/dashboard/kandang", { params })).data,
+    placeholderData: keepPreviousData,
   });

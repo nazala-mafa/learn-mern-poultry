@@ -23,6 +23,7 @@ import {
   pipaParamSchema,
   updateKandangSchema,
 } from "../schemas/master-kandang/kandang.js";
+import { dashboardKandangQuerySchema, dashboardKandangSchema } from "../schemas/dashboard.js";
 import { authSchema, loginSchema, updateProfileSchema } from "../schemas/auth.js";
 import { listResponseSchema } from "../schemas/list.js";
 import {
@@ -492,6 +493,19 @@ const sampling = (method: "get" | "post" | "put" | "delete", path: string, summa
       409: json(errorSchema, "Kandang and date already used"),
     },
   });
+registry.registerPath({
+  method: "get",
+  path: "/dashboard/kandang",
+  tags: ["Dashboard"],
+  summary: "Weekly KPI, losses and summary of one kandang",
+  request: { query: dashboardKandangQuerySchema },
+  responses: {
+    200: json(dashboardKandangSchema, "Success"),
+    400: json(errorSchema, "Validation error"),
+    404: json(errorSchema, "Not found"),
+  },
+});
+
 const samplingBody = { required: true, content: { "application/json": { schema: samplingInputSchema } } };
 
 sampling("get", "", "List body weight samplings with uniformity", { query: samplingListQuerySchema }, 200, listResponseSchema(samplingRowSchema, samplingListSummarySchema));

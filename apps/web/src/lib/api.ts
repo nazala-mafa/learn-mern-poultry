@@ -236,3 +236,21 @@ export type SamplingRow = {
 export type SamplingDetail = SamplingRow & { bobot: number[] };
 
 export type SamplingDraft = { umurAyam: number | null; jumlahAyam: number | null };
+
+type KpiMetrics = Record<"hdp" | "hhp" | "eggWeight" | "eggMass" | "fcr" | "feed", number | null>;
+
+export type KandangWeek = KpiMetrics & { umur: number; mulai: string; mati: number; afkir: number; standar: KpiMetrics };
+
+export type DashboardKandang = {
+  weeks: KandangWeek[];
+  summary: {
+    kandang: string;
+    ayamAwal: number;
+    mati: number;
+    afkir: number;
+    hidup: number;
+    standarMati: number | null;
+    standarUmur: number | null;
+    dataTerakhir: string | null;
+  };
+};
