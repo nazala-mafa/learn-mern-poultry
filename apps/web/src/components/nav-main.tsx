@@ -7,20 +7,21 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { routes, useRoute } from "@/lib/routes";
+import { t } from "@/lib/i18n";
 
 export function NavMain() {
   const current = useRoute();
   const { setOpenMobile } = useSidebar();
 
-  // Ungrouped routes share the "Menu" group; groups appear in the order of their first route.
-  const groups = [...new Set(routes.map((r) => r.group ?? "Menu"))];
+  // Ungrouped routes share the menu group; groups appear in the order of their first route.
+  const groups = [...new Set(routes.map((r) => r.group ?? t.nav.menu))];
 
   return groups.map((group) => (
     <SidebarGroup key={group}>
       <SidebarGroupLabel>{group}</SidebarGroupLabel>
       <SidebarMenu>
         {routes
-          .filter((route) => (route.group ?? "Menu") === group)
+          .filter((route) => (route.group ?? t.nav.menu) === group)
           .map((route) => (
             <SidebarMenuItem key={route.path}>
               <SidebarMenuButton asChild isActive={route.path === current.path} tooltip={route.title}>

@@ -4,16 +4,17 @@ import { useStrainMetrics, useStrains } from "@/lib/queries";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { t } from "@/lib/i18n";
 
 const groups = [
   ["hdp", "HDP"],
   ["hhp", "HHP"],
-  ["eggWeight", "Berat Telur"],
+  ["eggWeight", t.strain.eggWeight],
   ["eggMass", "Egg Mass"],
   ["feedIntake", "Feed Intake"],
   ["fcr", "FCR"],
-  ["bodyWeight", "Berat Badan"],
-  ["mortality", "Mortalitas"],
+  ["bodyWeight", t.strain.bodyWeight],
+  ["mortality", t.strain.mortality],
 ] as const;
 
 const stats = [
@@ -22,7 +23,7 @@ const stats = [
   ["mean", "Mean"],
 ] as const;
 
-const numberFormat = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
+const numberFormat = new Intl.NumberFormat(t.locale, { maximumFractionDigits: 2 });
 
 // The first two columns stay in place while the table scrolls sideways.
 const frozenNo = "bg-card sticky left-0 z-10 w-14 min-w-14 text-center";
@@ -35,7 +36,7 @@ function MetricTable({ metrics, message }: { metrics: StrainMetric[]; message: s
         <TableHeader className="bg-card sticky top-0 z-20">
           <TableRow>
             <TableHead rowSpan={2} className={frozenNo}>#</TableHead>
-            <TableHead rowSpan={2} className={frozenAge}>Umur Minggu</TableHead>
+            <TableHead rowSpan={2} className={frozenAge}>{t.strain.ageWeek}</TableHead>
             {groups.map(([key, label]) => (
               <TableHead key={key} colSpan={stats.length} className="border-r text-center">
                 {label}
@@ -93,13 +94,13 @@ export function StrainsPage() {
   return (
     <Card className="min-w-0">
       <CardHeader>
-        <CardTitle>Strain Ayam</CardTitle>
-        <CardDescription>Standar performa tiap strain ayam per umur (minggu).</CardDescription>
+        <CardTitle>{t.nav.strain}</CardTitle>
+        <CardDescription>{t.strain.description}</CardDescription>
       </CardHeader>
       <CardContent className="min-w-0">
         {activeId === undefined ? (
           <p className="text-muted-foreground text-sm">
-            {strains.isLoading ? "Loading…" : strains.isError ? "Failed to load strains." : "No strains found."}
+            {strains.isLoading ? t.common.loading : strains.isError ? t.strain.loadFailed : t.strain.empty}
           </p>
         ) : (
           <Tabs value={String(activeId)} onValueChange={(value) => setSelected(Number(value))} className="min-w-0">
@@ -113,7 +114,7 @@ export function StrainsPage() {
             <TabsContent value={String(activeId)} className="min-w-0">
               <MetricTable
                 metrics={metrics.data ?? []}
-                message={metrics.isLoading ? "Loading…" : metrics.isError ? "Failed to load metrics." : "No data."}
+                message={metrics.isLoading ? t.common.loading : metrics.isError ? t.strain.metricsFailed : t.common.noData}
               />
             </TabsContent>
           </Tabs>

@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useHealth, useRoles, useUsers } from "@/lib/queries";
+import { t } from "@/lib/i18n";
 
 export function DashboardPage() {
   const health = useHealth();
@@ -7,13 +8,13 @@ export function DashboardPage() {
   const roles = useRoles();
 
   const stats = [
-    { label: "Users", value: users.data?.summary.total ?? "—", href: "#/users" },
-    { label: "Roles", value: roles.data?.meta.total ?? "—", href: "#/roles" },
+    { label: t.nav.users, value: users.data?.summary.total ?? "—", href: "#/users" },
+    { label: t.nav.roles, value: roles.data?.meta.total ?? "—", href: "#/roles" },
     {
       label: "API",
-      value: health.isLoading ? "Checking…" : health.isError ? "Offline" : (health.data?.status ?? "—"),
+      value: health.isLoading ? t.dashboard.checking : health.isError ? t.dashboard.offline : (health.data?.status ?? "—"),
     },
-    { label: "Database", value: health.data?.db ?? "—" },
+    { label: t.dashboard.database, value: health.data?.db ?? "—" },
   ];
 
   return (
@@ -25,7 +26,7 @@ export function DashboardPage() {
               <CardDescription>{stat.label}</CardDescription>
               <CardTitle className="text-3xl tabular-nums">{stat.value}</CardTitle>
             </CardHeader>
-            {stat.href ? <CardContent className="text-muted-foreground text-sm">View details →</CardContent> : null}
+            {stat.href ? <CardContent className="text-muted-foreground text-sm">{t.dashboard.viewDetails}</CardContent> : null}
           </Card>
         );
         return stat.href ? (

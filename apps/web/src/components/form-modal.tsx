@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { t } from "@/lib/i18n";
 
 type FormModalProps = {
   open: boolean;
@@ -34,8 +35,8 @@ export function FormModal({
   description,
   onSubmit,
   isPending = false,
-  submitLabel = "Save",
-  pendingLabel = "Saving…",
+  submitLabel = t.common.save,
+  pendingLabel = t.common.saving,
   submitVariant = "default",
   children,
 }: FormModalProps) {
@@ -62,7 +63,7 @@ export function FormModal({
           {children}
           <DialogFooter>
             <Button type="button" variant="outline" disabled={isPending} onClick={() => handleOpenChange(false)}>
-              Cancel
+              {t.common.cancel}
             </Button>
             <Button type="submit" variant={submitVariant} disabled={isPending}>
               {isPending ? pendingLabel : submitLabel}

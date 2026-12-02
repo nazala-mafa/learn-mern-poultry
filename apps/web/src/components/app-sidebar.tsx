@@ -12,10 +12,11 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { api } from "@/lib/api";
+import { t } from "@/lib/i18n";
 
 const secondary = [
   {
-    title: "API Docs",
+    title: t.nav.apiDocs,
     url: `${api.defaults.baseURL}/docs/`,
     icon: <HugeiconsIcon icon={BookOpen02Icon} strokeWidth={2} />,
   },

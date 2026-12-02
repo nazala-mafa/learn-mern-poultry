@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { DataTable } from "@/components/data-table";
 import { FormField, FormModal } from "@/components/form-modal";
 import { monthLabel, today } from "./month";
+import { t } from "@/lib/i18n";
 
 const tableOptions = { sortable: ["bulan", "kandang", "total"], filters: ["kandangId"] };
 
@@ -26,17 +27,17 @@ function NewScheduleModal({ kandang, onClose }: { kandang: { id: number; nama: s
     <FormModal
       open
       onOpenChange={(open) => !open && onClose()}
-      title="Tambah Treatment"
-      description="Pilih kandang dan bulan, lalu isi jadwalnya di kalender."
-      submitLabel="Buka Kalender"
+      title={t.common.add(t.nav.treatment)}
+      description={t.treatment.newDescription}
+      submitLabel={t.treatment.openCalendar}
       onSubmit={() => {
         if (kandangId) window.location.hash = calendarHref(kandangId, bulan);
       }}
     >
-      <FormField label="Kandang" htmlFor="kandang">
+      <FormField label={t.nav.kandang} htmlFor="kandang">
         <Select value={kandangId} onValueChange={setKandangId} required>
           <SelectTrigger id="kandang" className="w-full">
-            <SelectValue placeholder="Pilih kandang" />
+            <SelectValue placeholder={t.common.select(t.nav.kandang)} />
           </SelectTrigger>
           <SelectContent position="popper">
             <SelectGroup>
@@ -49,7 +50,7 @@ function NewScheduleModal({ kandang, onClose }: { kandang: { id: number; nama: s
           </SelectContent>
         </Select>
       </FormField>
-      <FormField label="Bulan" htmlFor="bulan">
+      <FormField label={t.treatment.month} htmlFor="bulan">
         <Input id="bulan" type="month" required pattern="\d{4}-\d{2}" value={bulan} onChange={(e) => setBulan(e.target.value)} />
       </FormField>
     </FormModal>
@@ -67,24 +68,24 @@ export function TreatmentListPage() {
   const columns: ColumnDef<TreatmentBulan>[] = [
     {
       accessorKey: "bulan",
-      header: "Bulan",
-      meta: { label: "Bulan" },
+      header: t.treatment.month,
+      meta: { label: t.treatment.month },
       cell: ({ row }) => monthLabel(row.original.bulan),
     },
     {
       accessorKey: "kandang",
-      header: "Kandang",
+      header: t.nav.kandang,
       meta: {
-        label: "Kandang",
+        label: t.nav.kandang,
         filterKey: "kandangId",
         filterOptions: kandang.data?.data.map((k) => ({ value: String(k.id), label: k.nama })) ?? [],
       },
     },
-    { accessorKey: "total", header: "Treatment Terjadwal", meta: { label: "Treatment Terjadwal" } },
+    { accessorKey: "total", header: t.treatment.scheduled, meta: { label: t.treatment.scheduled } },
     {
       id: "selesai",
-      header: "Selesai",
-      meta: { label: "Selesai" },
+      header: t.treatment.done,
+      meta: { label: t.treatment.done },
       cell: ({ row }) => `${row.original.selesai} / ${row.original.total}`,
     },
   ];
@@ -93,12 +94,12 @@ export function TreatmentListPage() {
     <Card className="min-w-0">
       <CardHeader className="flex flex-wrap items-start justify-between gap-3">
         <div className="grid gap-1">
-          <CardTitle>Treatment</CardTitle>
-          <CardDescription>Jadwal dan pelaksanaan treatment per bulan.</CardDescription>
+          <CardTitle>{t.nav.treatment}</CardTitle>
+          <CardDescription>{t.treatment.description}</CardDescription>
         </div>
         <Button onClick={() => setAdding(true)}>
           <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          Tambah Treatment
+          {t.common.add(t.nav.treatment)}
         </Button>
       </CardHeader>
       <CardContent className="min-w-0">
@@ -109,13 +110,13 @@ export function TreatmentListPage() {
           query={query}
           onQueryChange={setQuery}
           isLoading={list.isLoading}
-          emptyMessage={list.isError ? "Gagal memuat treatment." : "Belum ada treatment."}
+          emptyMessage={list.isError ? t.treatment.loadFailed : t.treatment.empty}
           actions={(row) => (
             <Button size="icon-sm" variant="ghost" asChild>
               <a
                 href={calendarHref(row.kandangId, row.bulan)}
-                aria-label={`Kalender ${row.kandang} ${monthLabel(row.bulan)}`}
-                title="Kalender"
+                aria-label={`${t.treatment.calendar} ${row.kandang} ${monthLabel(row.bulan)}`}
+                title={t.treatment.calendar}
               >
                 <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />
               </a>

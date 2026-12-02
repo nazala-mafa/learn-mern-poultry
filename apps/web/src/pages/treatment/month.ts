@@ -1,11 +1,13 @@
+import { t } from "@/lib/i18n";
+
 /** Helpers for `YYYY-MM` months. Everything is computed in UTC so no timezone can shift a day. */
 const toDate = (bulan: string) => new Date(`${bulan}-01T00:00:00Z`);
 
 export const monthLabel = (bulan: string) =>
-  toDate(bulan).toLocaleDateString("id-ID", { month: "long", year: "numeric", timeZone: "UTC" });
+  toDate(bulan).toLocaleDateString(t.locale, { month: "long", year: "numeric", timeZone: "UTC" });
 
 export const dayLabel = (tanggal: string) =>
-  new Date(`${tanggal}T00:00:00Z`).toLocaleDateString("id-ID", { dateStyle: "full", timeZone: "UTC" });
+  new Date(`${tanggal}T00:00:00Z`).toLocaleDateString(t.locale, { dateStyle: "full", timeZone: "UTC" });
 
 export const addMonths = (bulan: string, amount: number) => {
   const date = toDate(bulan);

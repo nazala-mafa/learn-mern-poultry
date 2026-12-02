@@ -9,29 +9,30 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DataTable } from "@/components/data-table";
+import { t } from "@/lib/i18n";
 
 const columns: ColumnDef<Role>[] = [
   {
     accessorKey: "name",
-    header: "Name",
-    meta: { label: "Name" },
+    header: t.common.name,
+    meta: { label: t.common.name },
     size: 200,
     cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
   },
-  { accessorKey: "code", header: "Code", meta: { label: "Code" } },
+  { accessorKey: "code", header: t.roles.code, meta: { label: t.roles.code } },
   {
     id: "description",
     accessorFn: (r) => r.description ?? "",
-    header: "Description",
-    meta: { label: "Description" },
+    header: t.roles.descriptionColumn,
+    meta: { label: t.roles.descriptionColumn },
     enableSorting: false,
     cell: ({ row }) => row.original.description ?? "—",
   },
   {
     id: "permissionCount",
     accessorFn: (r) => r.permissions.length,
-    header: "Permissions",
-    meta: { label: "Permissions" },
+    header: t.roles.permissions,
+    meta: { label: t.roles.permissions },
     cell: ({ row }) => <span className="tabular-nums">{row.original.permissions.length}</span>,
   },
 ];
@@ -43,7 +44,7 @@ function groupPermissions(codes: string[], permissions: Permission[]) {
   const groups = new Map<string, { code: string; name: string }[]>();
   for (const code of codes) {
     const permission = permissions.find((p) => p.code === code);
-    const group = permission?.group ?? "Other";
+    const group = permission?.group ?? t.roles.other;
     groups.set(group, [...(groups.get(group) ?? []), { code, name: permission?.name ?? code }]);
   }
   return [...groups];
@@ -60,8 +61,8 @@ export function RolesPage() {
   return (
     <Card className="min-w-0">
       <CardHeader>
-        <CardTitle>Roles</CardTitle>
-        <CardDescription>View roles and the access each one grants.</CardDescription>
+        <CardTitle>{t.nav.roles}</CardTitle>
+        <CardDescription>{t.roles.description}</CardDescription>
       </CardHeader>
       <CardContent className="min-w-0">
         <DataTable
@@ -82,13 +83,13 @@ export function RolesPage() {
           query={query}
           onQueryChange={setQuery}
           isLoading={roles.isLoading}
-          emptyMessage={roles.isError ? "Failed to load roles." : "No roles found."}
+          emptyMessage={roles.isError ? t.roles.loadFailed : t.roles.empty}
           actions={(role) => (
             <Button
               size="icon-sm"
               variant="ghost"
-              aria-label={`View ${role.name}`}
-              title="View"
+              aria-label={t.roles.viewName(role.name)}
+              title={t.roles.view}
               onClick={() => setViewing(role)}
             >
               <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
@@ -103,15 +104,17 @@ export function RolesPage() {
             <>
               <DialogHeader>
                 <DialogTitle>{viewing.name}</DialogTitle>
-                <DialogDescription>{viewing.description ?? "Role detail"}</DialogDescription>
+                <DialogDescription>{viewing.description ?? t.roles.detail}</DialogDescription>
               </DialogHeader>
               <dl className="grid gap-4 text-sm">
                 <div className="grid gap-1">
-                  <dt className="text-muted-foreground">Code</dt>
+                  <dt className="text-muted-foreground">{t.roles.code}</dt>
                   <dd>{viewing.code}</dd>
                 </div>
                 <div className="grid gap-2">
-                  <dt className="text-muted-foreground">Permissions ({viewing.permissions.length})</dt>
+                  <dt className="text-muted-foreground">
+                    {t.roles.permissions} ({viewing.permissions.length})
+                  </dt>
                   <dd className="grid gap-3">
                     {groupPermissions(viewing.permissions, permissions.data ?? []).map(([group, items]) => (
                       <div key={group} className="grid gap-1">

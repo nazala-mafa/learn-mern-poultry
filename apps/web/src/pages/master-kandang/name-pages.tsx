@@ -5,23 +5,24 @@ import { FormField } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
 import { SaveModal } from "./kandang/shared";
 import { MasterPage } from "./master-page";
+import { t } from "@/lib/i18n";
 
 const tableOptions = { sortable: ["nama", "createdAt"], filters: [] };
 
 const columns: ColumnDef<Master>[] = [
-  { accessorKey: "nama", header: "Nama", meta: { label: "Nama" }, size: 280 },
+  { accessorKey: "nama", header: t.common.name, meta: { label: t.common.name }, size: 280 },
   {
     accessorKey: "createdAt",
-    header: "Dibuat",
-    meta: { label: "Dibuat" },
-    cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString("id-ID"),
+    header: t.master.created,
+    meta: { label: t.master.created },
+    cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString(t.locale),
   },
 ];
 
 const warnaColumn: ColumnDef<JenisTreatment> = {
   accessorKey: "warna",
-  header: "Warna",
-  meta: { label: "Warna" },
+  header: t.master.color,
+  meta: { label: t.master.color },
   cell: ({ row }) => (
     <span className="flex items-center gap-2">
       <span className="size-4 rounded border" style={{ backgroundColor: row.original.warna }} />
@@ -48,15 +49,15 @@ function NameForm({ resource, title, item, onClose, withWarna }: NameFormProps) 
     <SaveModal
       queryKey={resource}
       onClose={onClose}
-      title={`${item ? "Edit" : "Tambah"} ${title}`}
-      successMessage="Data disimpan"
+      title={item ? t.common.editName(title) : t.common.add(title)}
+      successMessage={t.common.saved}
       save={() => (item ? api.patch(`/master-kandang/${resource}/${item.id}`, body) : api.post(`/master-kandang/${resource}`, body))}
     >
-      <FormField label="Nama" htmlFor="nama">
+      <FormField label={t.common.name} htmlFor="nama">
         <Input id="nama" required maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} />
       </FormField>
       {withWarna && (
-        <FormField label="Warna" htmlFor="warna">
+        <FormField label={t.master.color} htmlFor="warna">
           <Input id="warna" type="color" className="w-20 cursor-pointer p-1" value={warna} onChange={(e) => setWarna(e.target.value)} />
         </FormField>
       )}
@@ -80,6 +81,6 @@ const namePage = (resource: string, title: string, description: string, withWarn
     );
   };
 
-export const JenisPakanPage = namePage("jenis-pakan", "Jenis Pakan", "Kelola jenis pakan yang digunakan di peternakan.");
-export const JenisTreatmentPage = namePage("jenis-treatment", "Jenis Treatment", "Kelola jenis treatment, misalnya vaksin atau vitamin.", true);
-export const MetodeTreatmentPage = namePage("metode-treatment", "Metode Treatment", "Kelola cara pemberian treatment.");
+export const JenisPakanPage = namePage("jenis-pakan", t.nav.feedType, t.master.feedTypeDescription);
+export const JenisTreatmentPage = namePage("jenis-treatment", t.nav.treatmentType, t.master.treatmentTypeDescription, true);
+export const MetodeTreatmentPage = namePage("metode-treatment", t.nav.treatmentMethod, t.master.treatmentMethodDescription);

@@ -11,12 +11,13 @@ import { FormField } from "@/components/form-modal";
 import { SaveModal } from "../master-kandang/kandang/shared";
 import { today } from "../treatment/month";
 import { errorMessage, formatKg, LIST_HREF, Message, OptionSelect, UserSelect } from "./shared";
+import { t } from "@/lib/i18n";
 
 /** Add (no `id`) or edit the calculation of one kandang and day. */
 export function PerhitunganPage({ id }: { id?: number }) {
   const detail = usePakan(id);
   if (id === undefined) return <PerhitunganForm />;
-  if (!detail.data) return <Message>{detail.isError ? "Data tidak ditemukan." : "Memuat…"}</Message>;
+  if (!detail.data) return <Message>{detail.isError ? t.common.notFound : t.common.loading}</Message>;
   return <PerhitunganForm data={detail.data} />;
 }
 
@@ -84,17 +85,17 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
       return data ? api.put(`/pemberian-pakan/${data.id}/perhitungan`, body) : api.post("/pemberian-pakan", body);
     },
     onSuccess: async () => {
-      toast.success("Perhitungan pakan disimpan");
+      toast.success(t.feeding.calculationSaved);
       await queryClient.invalidateQueries({ queryKey: ["pakan"] });
       window.location.hash = LIST_HREF;
     },
-    onError: (err) => toast.error(errorMessage(err, "Gagal menyimpan perhitungan")),
+    onError: (err) => toast.error(errorMessage(err, t.feeding.calculationFailed)),
   });
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!items.length) toast.error("Kandang ini belum punya pipa");
-    else if (Math.abs(pagi + sore - 100) > 0.001) toast.error("Proporsi pagi + sore harus 100%");
+    if (!items.length) toast.error(t.feeding.noPipeError);
+    else if (Math.abs(pagi + sore - 100) > 0.001) toast.error(t.feeding.proportionError);
     else save.mutate();
   };
 
@@ -116,13 +117,13 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
       <form onSubmit={submit} className="grid min-w-0 gap-4">
         <Card>
           <CardHeader>
-            <CardTitle>{data ? "Edit Perhitungan Pakan" : "Tambah Perhitungan Pakan"}</CardTitle>
+            <CardTitle>{data ? t.feeding.editTitle : t.feeding.addTitle}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
-            {input("tanggal", "Tanggal Pemberian Pakan", "date")}
+            {input("tanggal", t.feeding.feedingDate, "date")}
             <OptionSelect
               id="kandang"
-              label="Kandang"
+              label={t.nav.kandang}
               disabled={!!data}
               options={kandang.data?.data ?? []}
               value={form.kandangId}
@@ -132,16 +133,16 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
                 setUmurEdit(null);
               }}
             />
-            <OptionSelect id="jenis" label="Jenis Pakan" options={jenisPakan.data?.data ?? []} value={form.jenisPakanId} onChange={set("jenisPakanId")} />
-            <FormField label="Umur Ayam (minggu)" htmlFor="umur">
+            <OptionSelect id="jenis" label={t.nav.feedType} options={jenisPakan.data?.data ?? []} value={form.jenisPakanId} onChange={set("jenisPakanId")} />
+            <FormField label={t.feeding.ageWeeks} htmlFor="umur">
               <Input id="umur" type="number" required min={0} max={1000} value={umurAyam} onChange={(e) => setUmurEdit(e.target.value)} />
             </FormField>
-            {input("proporsiPagi", "Proporsi Pagi (%)", "number")}
-            {input("waktuPagi", "Jam Pemberian Pagi", "time")}
-            {input("proporsiSore", "Proporsi Sore (%)", "number")}
-            {input("waktuSore", "Jam Pemberian Sore", "time")}
-            <UserSelect id="pencatat" label="Pencatat" value={form.userCreatorId} onChange={set("userCreatorId")} />
-            <FormField label="Catatan" htmlFor="catatan">
+            {input("proporsiPagi", t.feeding.morningShare, "number")}
+            {input("waktuPagi", t.feeding.morningTime, "time")}
+            {input("proporsiSore", t.feeding.eveningShare, "number")}
+            {input("waktuSore", t.feeding.eveningTime, "time")}
+            <UserSelect id="pencatat" label={t.feeding.recorder} value={form.userCreatorId} onChange={set("userCreatorId")} />
+            <FormField label={t.feeding.note} htmlFor="catatan">
               <Input id="catatan" maxLength={500} value={form.catatan} onChange={(e) => set("catatan")(e.target.value)} />
             </FormField>
           </CardContent>
@@ -149,35 +150,35 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
 
         <Card className="min-w-0">
           <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle>Pemberian per Pipa</CardTitle>
+            <CardTitle>{t.feeding.perPipe}</CardTitle>
             <div className="flex gap-2">
-              <Input type="number" min={0} aria-label="Gram per ekor untuk semua pipa" placeholder="Gram per ekor" className="w-36" value={bulk} onChange={(e) => setBulk(e.target.value)} />
+              <Input type="number" min={0} aria-label={t.feeding.gramsAll} placeholder={t.feeding.grams} className="w-36" value={bulk} onChange={(e) => setBulk(e.target.value)} />
               <Button
                 type="button"
                 variant="outline"
                 disabled={!bulk || !items.length}
                 onClick={() => setEdits(Object.fromEntries(items.map((i) => [i.pipaId, { ...values[i.pipaId], perEkor: bulk }])))}
               >
-                Isi Massal
+                {t.feeding.bulkFill}
               </Button>
             </div>
           </CardHeader>
           <CardContent className="min-w-0">
             {items.length === 0 ? (
               <Message>
-                {!form.kandangId ? "Pilih kandang dulu." : draft.isLoading ? "Memuat…" : "Kandang ini belum punya pipa."}
+                {!form.kandangId ? t.feeding.pickKandang : draft.isLoading ? t.common.loading : t.feeding.noPipe}
               </Message>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Flock</TableHead>
-                    <TableHead>Pipa</TableHead>
-                    <TableHead>Jumlah Ayam</TableHead>
-                    <TableHead>Per Ekor (gram)</TableHead>
-                    <TableHead className="text-right">Per Pipa (kg)</TableHead>
-                    <TableHead className="text-right">Pagi {pagi}% (kg)</TableHead>
-                    <TableHead className="text-right">Sore {sore}% (kg)</TableHead>
+                    <TableHead>{t.flock.label}</TableHead>
+                    <TableHead>{t.pipe.label}</TableHead>
+                    <TableHead>{t.feeding.chickens}</TableHead>
+                    <TableHead>{t.feeding.perHeadGram}</TableHead>
+                    <TableHead className="text-right">{t.feeding.perPipeKg}</TableHead>
+                    <TableHead className="text-right">{t.feeding.morningPercentKg(pagi)}</TableHead>
+                    <TableHead className="text-right">{t.feeding.eveningPercentKg(sore)}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -197,7 +198,7 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
                             min={0}
                             step={1}
                             className="w-28"
-                            aria-label={`${key === "perEkor" ? "Gram per ekor" : "Jumlah ayam"} ${item.pipa}`}
+                            aria-label={(key === "perEkor" ? t.feeding.gramsFor : t.feeding.chickensFor)(item.pipa)}
                             value={values[item.pipaId][key]}
                             onChange={(e) => setValue(item.pipaId, key, e.target.value)}
                           />
@@ -211,9 +212,9 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
                 </TableBody>
                 <TableFooter>
                   <TableRow>
-                    <TableCell colSpan={2}>Jumlah</TableCell>
+                    <TableCell colSpan={2}>{t.feeding.sum}</TableCell>
                     <TableCell>{formatKg(totalAyam)}</TableCell>
-                    <TableCell>{formatKg(totalAyam ? (totalKg * 1000) / totalAyam : 0)} (rata-rata)</TableCell>
+                    <TableCell>{formatKg(totalAyam ? (totalKg * 1000) / totalAyam : 0)} ({t.feeding.average})</TableCell>
                     <TableCell className="text-right">{formatKg(totalKg)}</TableCell>
                     <TableCell className="text-right">{formatKg((totalKg * pagi) / 100)}</TableCell>
                     <TableCell className="text-right">{formatKg((totalKg * sore) / 100)}</TableCell>
@@ -227,14 +228,14 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
         <div className="flex flex-wrap justify-end gap-2">
           {data && (
             <Button type="button" variant="outline" className="mr-auto" onClick={() => setDuplicating(true)}>
-              Duplicate
+              {t.feeding.duplicate}
             </Button>
           )}
           <Button variant="outline" asChild>
-            <a href={LIST_HREF}>Kembali</a>
+            <a href={LIST_HREF}>{t.common.back}</a>
           </Button>
           <Button type="submit" disabled={save.isPending || (needsDraft && draft.isFetching)}>
-            {save.isPending ? "Saving…" : "Simpan"}
+            {save.isPending ? t.common.saving : t.common.save}
           </Button>
         </div>
       </form>
@@ -251,19 +252,19 @@ function DuplicateModal({ source, onClose }: { source: PakanDetail; onClose: () 
   return (
     <SaveModal
       queryKey="pakan"
-      title="Duplicate Perhitungan Pakan"
-      description="Jumlah pakan per pipa hanya disalin jika kandang tujuan sama. Yang disalin adalah data tersimpan."
-      successMessage="Perhitungan diduplikasi"
+      title={t.feeding.duplicateTitle}
+      description={t.feeding.duplicateDescription}
+      successMessage={t.feeding.duplicated}
       save={async () => {
         const { data } = await api.post<PakanDetail>(`/pemberian-pakan/${source.id}/duplicate`, { tanggal, kandangId: Number(kandangId) });
         window.location.hash = `${LIST_HREF}/${data.id}/perhitungan`;
       }}
       onClose={onClose}
     >
-      <FormField label="Tanggal" htmlFor="duplicate-tanggal">
+      <FormField label={t.common.date} htmlFor="duplicate-tanggal">
         <Input id="duplicate-tanggal" type="date" required value={tanggal} onChange={(e) => setTanggal(e.target.value)} />
       </FormField>
-      <OptionSelect id="duplicate-kandang" label="Kandang" options={kandang.data?.data ?? []} value={kandangId} onChange={setKandangId} />
+      <OptionSelect id="duplicate-kandang" label={t.nav.kandang} options={kandang.data?.data ?? []} value={kandangId} onChange={setKandangId} />
     </SaveModal>
   );
 }

@@ -5,8 +5,9 @@ import { toast } from "sonner";
 import type { Kandang } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormModal } from "@/components/form-modal";
+import { t } from "@/lib/i18n";
 
-export const formatNumber = (value: number) => value.toLocaleString("id-ID");
+export const formatNumber = (value: number) => value.toLocaleString(t.locale);
 
 const errorMessage = (err: unknown, fallback: string) =>
   (axios.isAxiosError<{ message?: string }>(err) ? err.response?.data?.message : undefined) ?? fallback;
@@ -39,7 +40,7 @@ export function SaveModal({
       onClose();
       return queryClient.invalidateQueries({ queryKey: [queryKey] });
     },
-    onError: (err) => toast.error(errorMessage(err, "Gagal menyimpan data")),
+    onError: (err) => toast.error(errorMessage(err, t.common.saveFailed)),
   });
 
   return (
@@ -50,8 +51,8 @@ export function SaveModal({
       description={description}
       onSubmit={() => mutation.mutate()}
       isPending={mutation.isPending}
-      submitLabel={destructive ? "Delete" : "Save"}
-      pendingLabel={destructive ? "Deleting…" : "Saving…"}
+      submitLabel={destructive ? t.common.delete : t.common.save}
+      pendingLabel={destructive ? t.common.deleting : t.common.saving}
       submitVariant={destructive ? "destructive" : "default"}
     >
       {children}
@@ -67,14 +68,14 @@ export function useModal<T>() {
 
 export function InfoCard({ kandang, extra }: { kandang: Kandang; extra: [string, string] }) {
   const rows: [string, string][] = [
-    ["Nama Strain", kandang.strain.name],
-    ["Nama Kandang", kandang.nama],
+    [t.kandang.strainName, kandang.strain.name],
+    [t.kandang.name, kandang.nama],
     extra,
   ];
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Informasi Kandang</CardTitle>
+        <CardTitle>{t.kandang.info}</CardTitle>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-3 sm:grid-cols-2">

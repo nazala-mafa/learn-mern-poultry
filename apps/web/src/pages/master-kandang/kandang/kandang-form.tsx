@@ -5,6 +5,7 @@ import { FormField } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SaveModal } from "./shared";
+import { t } from "@/lib/i18n";
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -23,7 +24,7 @@ function TextField(props: { id: string; label: string; value: string; onChange: 
         id={id}
         required
         {...(max ? { type: "number", min: 1, max, step: 1 } : { maxLength: 100, pattern: ".*\\S.*" })}
-        placeholder={`Masukkan ${label.toLowerCase()}…`}
+        placeholder={t.common.enter(label)}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -67,14 +68,14 @@ export function KandangForm({ kandang, onClose }: { kandang: Kandang | null; onC
   return (
     <SaveModal
       onClose={onClose}
-      title={kandang ? "Edit Kandang" : "Tambah Kandang"}
+      title={kandang ? t.common.editName(t.nav.kandang) : t.common.add(t.nav.kandang)}
       save={save}
-      successMessage={kandang ? "Kandang diperbarui" : "Kandang ditambahkan"}
+      successMessage={kandang ? t.kandang.updated : t.kandang.added}
     >
-      <FormField label="Pilih Strain" htmlFor="strain">
+      <FormField label={t.kandang.selectStrain} htmlFor="strain">
         <Select value={strainId} onValueChange={setStrainId} required>
           <SelectTrigger id="strain" className="w-full">
-            <SelectValue placeholder="Pilih strain" />
+            <SelectValue placeholder={t.common.select(t.kandang.strain)} />
           </SelectTrigger>
           <SelectContent position="popper">
             <SelectGroup>
@@ -87,7 +88,7 @@ export function KandangForm({ kandang, onClose }: { kandang: Kandang | null; onC
           </SelectContent>
         </Select>
       </FormField>
-      <FormField label="User (Anak Kandang)">
+      <FormField label={t.kandang.keeper}>
         <div className="grid max-h-32 gap-1 overflow-y-auto rounded-xl border p-3">
           {users.data?.data.map((u) => (
             <label key={u.id} className="flex items-center gap-2 text-sm">
@@ -101,25 +102,25 @@ export function KandangForm({ kandang, onClose }: { kandang: Kandang | null; onC
               {u.name ?? u.email}
             </label>
           ))}
-          {users.data?.data.length === 0 && <span className="text-muted-foreground">Belum ada user.</span>}
+          {users.data?.data.length === 0 && <span className="text-muted-foreground">{t.kandang.noUser}</span>}
         </div>
       </FormField>
-      <TextField id="nama" label="Nama Kandang" value={nama} onChange={setNama} />
+      <TextField id="nama" label={t.kandang.name} value={nama} onChange={setNama} />
 
       {!kandang && (
         <fieldset className="grid gap-4 border-t pt-4">
-          <legend className="sr-only">Generate Flock dan Pipa (Opsional)</legend>
-          <Toggle label="Generate Flock" checked={generateFlock} onChange={setGenerateFlock} />
+          <legend className="sr-only">{t.kandang.generateLegend}</legend>
+          <Toggle label={t.kandang.generateFlock} checked={generateFlock} onChange={setGenerateFlock} />
           {generateFlock && (
             <>
-              <TextField id="nama-flock" label="Nama Flock" value={namaFlock} onChange={setNamaFlock} />
-              <TextField id="banyak-flock" label="Banyak Flock" value={banyakFlock} onChange={setBanyakFlock} number={50} />
-              <Toggle label="Generate Pipa" checked={generatePipa} onChange={setGeneratePipa} />
+              <TextField id="nama-flock" label={t.flock.name} value={namaFlock} onChange={setNamaFlock} />
+              <TextField id="banyak-flock" label={t.kandang.flockCount} value={banyakFlock} onChange={setBanyakFlock} number={50} />
+              <Toggle label={t.kandang.generatePipe} checked={generatePipa} onChange={setGeneratePipa} />
               {generatePipa && (
                 <>
-                  <TextField id="nama-pipa" label="Nama Pipa" value={namaPipa} onChange={setNamaPipa} />
-                  <TextField id="banyak-pipa" label="Banyak Pipa per Flock" value={banyakPipa} onChange={setBanyakPipa} number={50} />
-                  <TextField id="kapasitas" label="Kapasitas Pipa" value={kapasitas} onChange={setKapasitas} number={100000} />
+                  <TextField id="nama-pipa" label={t.pipe.name} value={namaPipa} onChange={setNamaPipa} />
+                  <TextField id="banyak-pipa" label={t.kandang.pipePerFlock} value={banyakPipa} onChange={setBanyakPipa} number={50} />
+                  <TextField id="kapasitas" label={t.kandang.pipeCapacity} value={kapasitas} onChange={setKapasitas} number={100000} />
                 </>
               )}
             </>

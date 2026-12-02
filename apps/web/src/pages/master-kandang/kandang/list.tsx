@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { DataTable } from "@/components/data-table";
 import { KandangForm } from "./kandang-form";
 import { formatNumber, useModal } from "./shared";
+import { t } from "@/lib/i18n";
 
 const tableOptions = { sortable: ["strain", "nama", "kapasitas"], filters: ["strainId"] };
 
@@ -24,18 +25,18 @@ export function KandangListPage() {
     {
       id: "strain",
       accessorFn: (k) => k.strain.name,
-      header: "Strain",
+      header: t.kandang.strain,
       meta: {
-        label: "Strain",
+        label: t.kandang.strain,
         filterKey: "strainId",
         filterOptions: strains.data?.data.map((s) => ({ value: String(s.id), label: s.name })) ?? [],
       },
     },
-    { accessorKey: "nama", header: "Nama Kandang", meta: { label: "Nama Kandang" } },
+    { accessorKey: "nama", header: t.kandang.name, meta: { label: t.kandang.name } },
     {
       accessorKey: "kapasitas",
-      header: "Kapasitas Kandang",
-      meta: { label: "Kapasitas Kandang" },
+      header: t.kandang.capacity,
+      meta: { label: t.kandang.capacity },
       cell: ({ row }) => formatNumber(row.original.kapasitas),
     },
   ];
@@ -44,12 +45,12 @@ export function KandangListPage() {
     <Card className="min-w-0">
       <CardHeader className="flex flex-wrap items-start justify-between gap-3">
         <div className="grid gap-1">
-          <CardTitle>Kandang</CardTitle>
-          <CardDescription>Kelola kandang beserta flock dan pipanya.</CardDescription>
+          <CardTitle>{t.nav.kandang}</CardTitle>
+          <CardDescription>{t.kandang.description}</CardDescription>
         </div>
         <Button onClick={() => form.open()}>
           <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          Tambah Kandang
+          {t.common.add(t.nav.kandang)}
         </Button>
       </CardHeader>
       <CardContent className="min-w-0">
@@ -60,15 +61,15 @@ export function KandangListPage() {
           query={query}
           onQueryChange={setQuery}
           isLoading={kandang.isLoading}
-          emptyMessage={kandang.isError ? "Gagal memuat kandang." : "Belum ada kandang."}
+          emptyMessage={kandang.isError ? t.kandang.loadFailed : t.kandang.empty}
           actions={(k) => (
             <>
               <Button size="icon-sm" variant="ghost" asChild>
-                <a href={`#/master-kandang/kandang/${k.id}`} aria-label={`Detail ${k.nama}`} title="Detail">
+                <a href={`#/master-kandang/kandang/${k.id}`} aria-label={t.common.detailName(k.nama)} title={t.common.detail}>
                   <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
                 </a>
               </Button>
-              <Button size="icon-sm" variant="ghost" aria-label={`Edit ${k.nama}`} title="Edit" onClick={() => form.open(k)}>
+              <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(k.nama)} title={t.common.edit} onClick={() => form.open(k)}>
                 <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
               </Button>
             </>

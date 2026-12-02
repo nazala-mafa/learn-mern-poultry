@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { DataTable } from "@/components/data-table";
 import { SaveModal, useModal } from "../master-kandang/kandang/shared";
 import { dateLabel, formatKg, LIST_HREF } from "./shared";
+import { t } from "@/lib/i18n";
 
 const tableOptions = {
   sortable: ["tanggal", "kandang", "jenisPakan"],
@@ -40,34 +41,34 @@ export function PakanListPage() {
   const columns: ColumnDef<PakanRow>[] = [
     {
       accessorKey: "tanggal",
-      header: "Tanggal",
+      header: t.common.date,
       size: 160,
-      meta: { label: "Tanggal" },
+      meta: { label: t.common.date },
       cell: ({ row }) => dateLabel(row.original.tanggal),
     },
     {
       accessorKey: "kandang",
-      header: "Kandang",
+      header: t.nav.kandang,
       size: 160,
-      meta: { label: "Kandang", filterKey: "kandangId", filterOptions: options(kandang.data?.data) },
+      meta: { label: t.nav.kandang, filterKey: "kandangId", filterOptions: options(kandang.data?.data) },
     },
     {
       accessorKey: "jenisPakan",
-      header: "Jenis Pakan",
-      meta: { label: "Jenis Pakan", filterKey: "jenisPakanId", filterOptions: options(jenisPakan.data?.data) },
+      header: t.nav.feedType,
+      meta: { label: t.nav.feedType, filterKey: "jenisPakanId", filterOptions: options(jenisPakan.data?.data) },
     },
-    { id: "pencatat", header: "Pencatat", meta: { label: "Pencatat" }, cell: ({ row }) => row.original.pencatat ?? "–" },
-    { id: "pelaksana", header: "Pelaksana", meta: { label: "Pelaksana" }, cell: ({ row }) => row.original.pelaksana ?? "–" },
-    numberColumn("umurAyam", "Umur Ayam"),
-    numberColumn("jumlahAyam", "Jumlah Ayam"),
-    numberColumn("pemberianKg", "Pemberian (Kg)"),
-    numberColumn("sisaKg", "Sisa (Kg)"),
-    numberColumn("konsumsiKg", "Konsumsi (Kg)"),
-    numberColumn("perEkorRealisasi", "Per Ekor Realisasi (g)"),
-    numberColumn("perEkorStandar", "Per Ekor Standar (g)"),
+    { id: "pencatat", header: t.feeding.recorder, meta: { label: t.feeding.recorder }, cell: ({ row }) => row.original.pencatat ?? "–" },
+    { id: "pelaksana", header: t.feeding.executor, meta: { label: t.feeding.executor }, cell: ({ row }) => row.original.pelaksana ?? "–" },
+    numberColumn("umurAyam", t.feeding.age),
+    numberColumn("jumlahAyam", t.feeding.chickens),
+    numberColumn("pemberianKg", t.feeding.givenKg),
+    numberColumn("sisaKg", t.feeding.leftoverKg),
+    numberColumn("konsumsiKg", t.feeding.consumptionKg),
+    numberColumn("perEkorRealisasi", t.feeding.perHeadActual),
+    numberColumn("perEkorStandar", t.feeding.perHeadStandard),
     // Realised consumption per kandang is the consumption itself, shown again beside its standard.
-    { ...numberColumn("konsumsiKg", "Per Kandang Realisasi (Kg)"), id: "perKandangRealisasi" },
-    numberColumn("perKandangStandarKg", "Per Kandang Standar (Kg)"),
+    { ...numberColumn("konsumsiKg", t.feeding.perKandangActual), id: "perKandangRealisasi" },
+    numberColumn("perKandangStandarKg", t.feeding.perKandangStandard),
   ];
 
   const dateFilter = (key: "dateStart" | "dateEnd", label: string) => (
@@ -90,20 +91,20 @@ export function PakanListPage() {
     <Card className="min-w-0">
       <CardHeader className="flex flex-wrap items-start justify-between gap-3">
         <div className="grid gap-1">
-          <CardTitle>Pemberian Pakan</CardTitle>
-          <CardDescription>Perhitungan, pemberian, sisa, dan rekap pakan harian per kandang.</CardDescription>
+          <CardTitle>{t.nav.feeding}</CardTitle>
+          <CardDescription>{t.feeding.description}</CardDescription>
         </div>
         <Button asChild>
           <a href={`${LIST_HREF}/baru`}>
             <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-            Tambah Perhitungan
+            {t.feeding.addCalculation}
           </a>
         </Button>
       </CardHeader>
       <CardContent className="grid min-w-0 gap-3">
         <div className="flex flex-wrap gap-3">
-          {dateFilter("dateStart", "Dari")}
-          {dateFilter("dateEnd", "Sampai")}
+          {dateFilter("dateStart", t.feeding.from)}
+          {dateFilter("dateEnd", t.feeding.to)}
         </div>
         <DataTable
           columns={columns}
@@ -113,22 +114,22 @@ export function PakanListPage() {
           onQueryChange={setQuery}
           frozenColumns={["tanggal", "kandang"]}
           isLoading={list.isLoading}
-          emptyMessage={list.isError ? "Gagal memuat pemberian pakan." : "Belum ada data pakan."}
+          emptyMessage={list.isError ? t.feeding.loadFailed : t.feeding.empty}
           actions={(row) => {
             const name = `${row.kandang} ${dateLabel(row.tanggal)}`;
             return (
               <>
                 <Button size="icon-sm" variant="ghost" asChild>
-                  <a href={`${LIST_HREF}/${row.id}/perhitungan`} aria-label={`Edit perhitungan ${name}`} title="Edit perhitungan">
+                  <a href={`${LIST_HREF}/${row.id}/perhitungan`} aria-label={t.feeding.editCalculationName(name)} title={t.feeding.editCalculation}>
                     <HugeiconsIcon icon={CalculateIcon} strokeWidth={2} />
                   </a>
                 </Button>
                 <Button size="icon-sm" variant="ghost" asChild>
-                  <a href={`${LIST_HREF}/${row.id}/pemberian`} aria-label={`Edit pemberian pakan ${name}`} title="Edit pemberian & sisa pakan">
+                  <a href={`${LIST_HREF}/${row.id}/pemberian`} aria-label={t.feeding.editFeedingName(name)} title={t.feeding.editFeeding}>
                     <HugeiconsIcon icon={PackageIcon} strokeWidth={2} />
                   </a>
                 </Button>
-                <Button size="icon-sm" variant="ghost" aria-label={`Hapus ${name}`} title="Hapus" onClick={() => removing.open(row)}>
+                <Button size="icon-sm" variant="ghost" aria-label={t.common.deleteName(name)} title={t.common.delete} onClick={() => removing.open(row)}>
                   <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
                 </Button>
               </>
@@ -140,9 +141,9 @@ export function PakanListPage() {
         <SaveModal
           queryKey="pakan"
           destructive
-          title="Hapus data pakan?"
-          description={`${removing.state.item.kandang}, ${dateLabel(removing.state.item.tanggal)}. Perhitungan beserta sisa pakannya ikut terhapus.`}
-          successMessage="Data pakan dihapus"
+          title={t.feeding.deleteTitle}
+          description={t.feeding.deleteDescription(removing.state.item.kandang, dateLabel(removing.state.item.tanggal))}
+          successMessage={t.feeding.deleted}
           save={() => api.delete(`/pemberian-pakan/${removing.state?.item?.id}`)}
           onClose={removing.close}
         />

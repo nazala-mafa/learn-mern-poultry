@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { DataTable } from "@/components/data-table";
 import { FormField, FormModal } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
+import { t } from "@/lib/i18n";
 
 const errorMessage = (err: unknown, fallback: string) =>
   (axios.isAxiosError<{ message?: string }>(err) ? err.response?.data?.message : undefined) ?? fallback;
@@ -21,8 +22,8 @@ const columns: ColumnDef<User>[] = [
   {
     id: "name",
     accessorFn: (u) => u.name ?? "",
-    header: "Name",
-    meta: { label: "Name" },
+    header: t.common.name,
+    meta: { label: t.common.name },
     size: 220,
     cell: ({ row: { original: u } }) => (
       <div className="flex items-center gap-3">
@@ -35,12 +36,12 @@ const columns: ColumnDef<User>[] = [
       </div>
     ),
   },
-  { accessorKey: "email", header: "Email", meta: { label: "Email" } },
+  { accessorKey: "email", header: t.users.email, meta: { label: t.users.email } },
   {
     id: "roles",
     accessorFn: (u) => u.roles.map((r) => r.name),
-    header: "Roles",
-    meta: { label: "Roles" },
+    header: t.nav.roles,
+    meta: { label: t.nav.roles },
     enableSorting: false,
     cell: ({ row: { original: u } }) => (
       <div className="flex gap-1">
@@ -54,9 +55,9 @@ const columns: ColumnDef<User>[] = [
   },
   {
     accessorKey: "createdAt",
-    header: "Created",
-    meta: { label: "Created" },
-    cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString(),
+    header: t.users.created,
+    meta: { label: t.users.created },
+    cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString(t.locale),
   },
 ];
 
@@ -124,11 +125,11 @@ export function UsersPage() {
       ).data;
     },
     onSuccess: () => {
-      toast.success(editing ? "User updated" : "User created");
+      toast.success(editing ? t.users.updated : t.users.added);
       setFormOpen(false);
       queryClient.invalidateQueries({ queryKey: ["users"] });
     },
-    onError: (err) => toast.error(errorMessage(err, "Failed to save user")),
+    onError: (err) => toast.error(errorMessage(err, t.users.saveFailed)),
   });
 
   const deleteUser = useMutation({
@@ -136,23 +137,23 @@ export function UsersPage() {
       await api.delete(`/users/${id}`);
     },
     onSuccess: () => {
-      toast.success("User deleted");
+      toast.success(t.users.deleted);
       setDeleting(null);
       queryClient.invalidateQueries({ queryKey: ["users"] });
     },
-    onError: (err) => toast.error(errorMessage(err, "Failed to delete user")),
+    onError: (err) => toast.error(errorMessage(err, t.users.deleteFailed)),
   });
 
   return (
     <Card className="min-w-0">
       <CardHeader className="flex flex-wrap items-start justify-between gap-3">
         <div className="grid gap-1">
-          <CardTitle>Users</CardTitle>
-          <CardDescription>Manage user accounts and their roles.</CardDescription>
+          <CardTitle>{t.nav.users}</CardTitle>
+          <CardDescription>{t.users.description}</CardDescription>
         </div>
         <Button onClick={() => openForm(null)}>
           <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          Add user
+          {t.users.add}
         </Button>
       </CardHeader>
       <CardContent className="min-w-0">
@@ -174,14 +175,14 @@ export function UsersPage() {
           query={query}
           onQueryChange={setQuery}
           isLoading={users.isLoading}
-          emptyMessage={users.isError ? "Failed to load users." : "No users found."}
+          emptyMessage={users.isError ? t.users.loadFailed : t.users.empty}
           actions={(u) => (
             <>
               <Button
                 size="icon-sm"
                 variant="ghost"
-                aria-label={`Edit ${u.email}`}
-                title="Edit"
+                aria-label={t.common.editName(u.email)}
+                title={t.common.edit}
                 onClick={() => openForm(u)}
               >
                 <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
@@ -189,8 +190,8 @@ export function UsersPage() {
               <Button
                 size="icon-sm"
                 variant="destructive"
-                aria-label={`Delete ${u.email}`}
-                title="Delete"
+                aria-label={t.common.deleteName(u.email)}
+                title={t.common.delete}
                 onClick={() => setDeleting(u)}
               >
                 <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
@@ -203,30 +204,30 @@ export function UsersPage() {
       <FormModal
         open={formOpen}
         onOpenChange={setFormOpen}
-        title={editing ? "Edit user" : "Add user"}
-        description={editing ? `Editing ${editing.email}` : "Create a new user account."}
+        title={editing ? t.users.edit : t.users.add}
+        description={editing ? t.users.editing(editing.email) : t.users.createHint}
         onSubmit={() => saveUser.mutate()}
         isPending={saveUser.isPending}
-        submitLabel={editing ? "Update" : "Save"}
+        submitLabel={editing ? t.users.update : t.common.save}
       >
-        <FormField label="Email" htmlFor="email">
+        <FormField label={t.users.email} htmlFor="email">
           <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </FormField>
-        <FormField label="Name" htmlFor="name">
+        <FormField label={t.common.name} htmlFor="name">
           <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
         </FormField>
-        <FormField label="Password" htmlFor="password">
+        <FormField label={t.users.password} htmlFor="password">
           <Input
             id="password"
             type="password"
             required={!editing}
             minLength={8}
-            placeholder={editing ? "Leave blank to keep current password" : undefined}
+            placeholder={editing ? t.users.keepPassword : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </FormField>
-        <FormField label="Avatar" htmlFor="avatar">
+        <FormField label={t.users.avatar} htmlFor="avatar">
           <Input
             id="avatar"
             type="file"
@@ -236,12 +237,12 @@ export function UsersPage() {
           {editing?.avatarUri && !avatar ? (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={removeAvatar} onChange={(e) => setRemoveAvatar(e.target.checked)} />
-              Remove current avatar
+              {t.users.removeAvatar}
             </label>
           ) : null}
         </FormField>
         {roles.data?.data.length ? (
-          <FormField label="Roles">
+          <FormField label={t.nav.roles}>
             <div className="flex flex-wrap gap-2">
               {roles.data.data.map((role) => {
                 const checked = selectedRoles.includes(role.code);
@@ -266,12 +267,12 @@ export function UsersPage() {
       <FormModal
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Delete user"
-        description={`Delete ${deleting?.email}? This cannot be undone.`}
+        title={t.users.delete}
+        description={t.common.deleteConfirm(deleting?.email ?? "")}
         onSubmit={() => deleting && deleteUser.mutate(deleting.id)}
         isPending={deleteUser.isPending}
-        submitLabel="Delete"
-        pendingLabel="Deleting…"
+        submitLabel={t.common.delete}
+        pendingLabel={t.common.deleting}
         submitVariant="destructive"
       />
     </Card>

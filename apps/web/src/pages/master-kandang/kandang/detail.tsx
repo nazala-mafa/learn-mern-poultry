@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { KandangForm } from "./kandang-form";
 import { InfoCard, SaveModal, useModal } from "./shared";
+import { t } from "@/lib/i18n";
 
 type Flock = KandangDetail["flocks"][number];
 
@@ -19,11 +20,11 @@ function FlockForm({ kandangId, flock, onClose }: { kandangId: number; flock: Fl
   return (
     <SaveModal
       onClose={onClose}
-      title={flock ? "Edit Flock" : "Tambah Flock"}
+      title={flock ? t.common.editName(t.flock.label) : t.common.add(t.flock.label)}
       save={() => (flock ? api.patch(`${url}/${flock.id}`, { nama }) : api.post(url, { nama }))}
-      successMessage={flock ? "Flock diperbarui" : "Flock ditambahkan"}
+      successMessage={flock ? t.flock.updated : t.flock.added}
     >
-      <FormField label="Nama Flock" htmlFor="nama-flock">
+      <FormField label={t.flock.name} htmlFor="nama-flock">
         <Input id="nama-flock" required maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} />
       </FormField>
     </SaveModal>
@@ -36,7 +37,7 @@ export function KandangDetailPage({ id }: { id: number }) {
   const edit = useModal<never>();
   const form = useModal<Flock>();
 
-  if (!kandang) return <p className="text-muted-foreground">{isError ? "Gagal memuat kandang." : "Loading…"}</p>;
+  if (!kandang) return <p className="text-muted-foreground">{isError ? t.kandang.loadFailed : t.common.loading}</p>;
 
   const flocks = kandang.flocks.filter((f) => f.nama.toLowerCase().includes(search.toLowerCase()));
 
@@ -44,24 +45,24 @@ export function KandangDetailPage({ id }: { id: number }) {
     <>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" asChild>
-          <a href="#/master-kandang/kandang">Kembali</a>
+          <a href="#/master-kandang/kandang">{t.common.back}</a>
         </Button>
         <Button variant="outline" className="ml-auto" onClick={() => edit.open()}>
-          Edit
+          {t.common.edit}
         </Button>
-        <Button onClick={() => form.open()}>Tambah Flock</Button>
+        <Button onClick={() => form.open()}>{t.common.add(t.flock.label)}</Button>
       </div>
       <InfoCard
         kandang={kandang}
-        extra={["User (Anak Kandang)", kandang.users.map((u) => u.name ?? u.email).join(", ") || "—"]}
+        extra={[t.kandang.keeper, kandang.users.map((u) => u.name ?? u.email).join(", ") || "—"]}
       />
       <Card>
         <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-          <CardTitle>Daftar Flock pada Kandang</CardTitle>
+          <CardTitle>{t.flock.list}</CardTitle>
           <Input
             type="search"
-            aria-label="Cari flock"
-            placeholder="Cari flock…"
+            aria-label={t.flock.search}
+            placeholder={t.flock.searchPlaceholder}
             className="w-full sm:w-64"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -72,8 +73,8 @@ export function KandangDetailPage({ id }: { id: number }) {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-14">No.</TableHead>
-                <TableHead>Nama Flock</TableHead>
-                <TableHead className="text-right">Aksi</TableHead>
+                <TableHead>{t.flock.name}</TableHead>
+                <TableHead className="text-right">{t.common.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -83,11 +84,11 @@ export function KandangDetailPage({ id }: { id: number }) {
                   <TableCell>{flock.nama}</TableCell>
                   <TableCell className="flex justify-end gap-1">
                     <Button size="icon-sm" variant="ghost" asChild>
-                      <a href={`#/master-kandang/kandang/${id}/flock/${flock.id}`} aria-label={`Detail ${flock.nama}`} title="Detail">
+                      <a href={`#/master-kandang/kandang/${id}/flock/${flock.id}`} aria-label={t.common.detailName(flock.nama)} title={t.common.detail}>
                         <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
                       </a>
                     </Button>
-                    <Button size="icon-sm" variant="ghost" aria-label={`Edit ${flock.nama}`} title="Edit" onClick={() => form.open(flock)}>
+                    <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(flock.nama)} title={t.common.edit} onClick={() => form.open(flock)}>
                       <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
                     </Button>
                   </TableCell>
@@ -96,7 +97,7 @@ export function KandangDetailPage({ id }: { id: number }) {
               {!flocks.length && (
                 <TableRow>
                   <TableCell colSpan={3} className="text-muted-foreground text-center">
-                    Belum ada flock.
+                    {t.flock.empty}
                   </TableCell>
                 </TableRow>
               )}

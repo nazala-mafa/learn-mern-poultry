@@ -30,6 +30,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PAGE_SIZES, type TableQuery } from "@/lib/table-query";
+import { t } from "@/lib/i18n";
 
 declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -92,7 +93,7 @@ export function DataTable<TData>({
   actions,
   frozenColumns = [],
   isLoading,
-  emptyMessage = "No data.",
+  emptyMessage = t.common.noData,
 }: DataTableProps<TData>) {
   // Text still being typed; it reaches the URL (and the server) after a short pause.
   const [draft, setDraft] = useState<string | null>(null);
@@ -123,7 +124,7 @@ export function DataTable<TData>({
       ? [
           {
             id: ACTIONS_ID,
-            header: "Actions",
+            header: t.common.actions,
             enableHiding: false,
             cell: ({ row }) => <div className="flex justify-end gap-1">{actions(row.original)}</div>,
           } satisfies ColumnDef<TData>,
@@ -178,8 +179,8 @@ export function DataTable<TData>({
       <div className="flex flex-wrap items-center gap-2">
         <Input
           type="search"
-          aria-label="Search"
-          placeholder="Search…"
+          aria-label={t.table.search}
+          placeholder={t.table.searchPlaceholder}
           className="w-full sm:w-64"
           maxLength={100}
           value={draft ?? query.search}
@@ -193,12 +194,12 @@ export function DataTable<TData>({
               value={query.filters[column.columnDef.meta!.filterKey ?? column.id] ?? ALL}
               onValueChange={(value) => setFilter(column.columnDef.meta!.filterKey ?? column.id, value)}
             >
-              <SelectTrigger aria-label={`Filter by ${columnLabel(column)}`} className="min-w-40">
+              <SelectTrigger aria-label={t.table.filterBy(columnLabel(column))} className="min-w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper">
                 <SelectGroup>
-                  <SelectItem value={ALL}>{columnLabel(column)}: all</SelectItem>
+                  <SelectItem value={ALL}>{t.table.all(columnLabel(column))}</SelectItem>
                   {column.columnDef.meta!.filterOptions!.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
                       {option.label}
@@ -212,11 +213,11 @@ export function DataTable<TData>({
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="ml-auto">
               <HugeiconsIcon icon={LayoutThreeColumnIcon} strokeWidth={2} />
-              Columns
+              {t.table.columns}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
-            <DropdownMenuLabel>Show and order columns</DropdownMenuLabel>
+            <DropdownMenuLabel>{t.table.columnsHint}</DropdownMenuLabel>
             {movable.map((column, index) => (
               <div key={column.id} className="flex items-center gap-1">
                 <DropdownMenuCheckboxItem
@@ -233,7 +234,7 @@ export function DataTable<TData>({
                     key={step}
                     size="icon-xs"
                     variant="ghost"
-                    aria-label={`Move ${columnLabel(column)} ${step < 0 ? "earlier" : "later"}`}
+                    aria-label={(step < 0 ? t.table.moveEarlier : t.table.moveLater)(columnLabel(column))}
                     // Frozen columns stay in the order given by `frozenColumns`.
                     disabled={
                       !!column.getIsPinned() || !movable[index + step] || !!movable[index + step].getIsPinned()
@@ -300,7 +301,7 @@ export function DataTable<TData>({
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getVisibleLeafColumns().length} className="text-muted-foreground text-center">
-                  {isLoading ? "Loading…" : emptyMessage}
+                  {isLoading ? t.common.loading : emptyMessage}
                 </TableCell>
               </TableRow>
             )}
@@ -309,32 +310,32 @@ export function DataTable<TData>({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className="text-muted-foreground">{total} items</span>
+        <span className="text-muted-foreground">{t.table.items(total)}</span>
         <div className="flex items-center gap-2">
           <Select
             value={String(query.perPage)}
             onValueChange={(value) => onQueryChange({ perPage: Number(value) })}
           >
-            <SelectTrigger size="sm" aria-label="Rows per page">
+            <SelectTrigger size="sm" aria-label={t.table.rowsPerPage}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">
               <SelectGroup>
                 {PAGE_SIZES.map((size) => (
                   <SelectItem key={size} value={String(size)}>
-                    {size} / page
+                    {t.table.perPage(size)}
                   </SelectItem>
                 ))}
               </SelectGroup>
             </SelectContent>
           </Select>
           <span>
-            Page {query.page} of {pageCount}
+            {t.table.pageOf(query.page, pageCount)}
           </span>
           <Button
             size="icon-sm"
             variant="outline"
-            aria-label="Previous page"
+            aria-label={t.table.previous}
             disabled={query.page <= 1}
             onClick={() => onQueryChange({ page: query.page - 1 })}
           >
@@ -343,7 +344,7 @@ export function DataTable<TData>({
           <Button
             size="icon-sm"
             variant="outline"
-            aria-label="Next page"
+            aria-label={t.table.next}
             disabled={query.page >= pageCount}
             onClick={() => onQueryChange({ page: query.page + 1 })}
           >

@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { FormField } from "@/components/form-modal";
 import { SaveModal } from "../master-kandang/kandang/shared";
 import { dayLabel } from "./month";
+import { t } from "@/lib/i18n";
 
 function MasterSelect({ id, label, options, value, onChange }: {
   id: string;
@@ -21,7 +22,7 @@ function MasterSelect({ id, label, options, value, onChange }: {
     <FormField label={label} htmlFor={id}>
       <Select value={value} onValueChange={onChange} required>
         <SelectTrigger id={id} className="w-full">
-          <SelectValue placeholder={`Pilih ${label.toLowerCase()}`} />
+          <SelectValue placeholder={t.common.select(label)} />
         </SelectTrigger>
         <SelectContent position="popper">
           <SelectGroup>
@@ -65,11 +66,11 @@ export function TreatmentForm({ kandangId, flocks, tanggal, item, onClose }: {
   const remove = useMutation({
     mutationFn: () => api.delete(`/treatments/${item?.id}`),
     onSuccess: () => {
-      toast.success("Treatment dihapus");
+      toast.success(t.treatment.deleted);
       onClose();
       return queryClient.invalidateQueries({ queryKey: ["treatment"] });
     },
-    onError: () => toast.error("Gagal menghapus treatment"),
+    onError: () => toast.error(t.treatment.deleteFailed),
   });
 
   const save = () => {
@@ -87,25 +88,25 @@ export function TreatmentForm({ kandangId, flocks, tanggal, item, onClose }: {
     <SaveModal
       queryKey="treatment"
       onClose={onClose}
-      title={item ? "Edit Treatment" : "Tambah Treatment"}
+      title={item ? t.common.editName(t.nav.treatment) : t.common.add(t.nav.treatment)}
       description={dayLabel(tanggal)}
       save={save}
-      successMessage={item ? "Treatment diperbarui" : "Treatment ditambahkan"}
+      successMessage={item ? t.treatment.updated : t.treatment.added}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Tanggal" htmlFor="tanggal">
+        <FormField label={t.common.date} htmlFor="tanggal">
           <Input id="tanggal" type="date" required value={form.tanggal} onChange={(e) => set("tanggal")(e.target.value)} />
         </FormField>
-        <FormField label="Waktu" htmlFor="waktu">
+        <FormField label={t.treatment.time} htmlFor="waktu">
           <Input id="waktu" type="time" required value={form.waktu} onChange={(e) => set("waktu")(e.target.value)} />
         </FormField>
-        <MasterSelect id="jenis" label="Jenis Treatment" options={jenis.data?.data ?? []} value={form.jenisId} onChange={set("jenisId")} />
-        <MasterSelect id="metode" label="Metode Treatment" options={metode.data?.data ?? []} value={form.metodeId} onChange={set("metodeId")} />
-        {textField("merkOvk", "Merk OVK")}
-        {textField("area", "Area")}
+        <MasterSelect id="jenis" label={t.nav.treatmentType} options={jenis.data?.data ?? []} value={form.jenisId} onChange={set("jenisId")} />
+        <MasterSelect id="metode" label={t.nav.treatmentMethod} options={metode.data?.data ?? []} value={form.metodeId} onChange={set("metodeId")} />
+        {textField("merkOvk", t.treatment.brand)}
+        {textField("area", t.treatment.area)}
       </div>
-      {textField("dosis", "Dosis")}
-      <FormField label="Flock (kosongkan untuk semua flock)">
+      {textField("dosis", t.treatment.dose)}
+      <FormField label={t.treatment.flockHint}>
         <div className="flex max-h-32 flex-wrap gap-x-4 gap-y-1 overflow-y-auto rounded-xl border p-3">
           {flocks.map((flock) => (
             <label key={flock.id} className="flex items-center gap-2 text-sm">
@@ -119,7 +120,7 @@ export function TreatmentForm({ kandangId, flocks, tanggal, item, onClose }: {
               {flock.nama}
             </label>
           ))}
-          {flocks.length === 0 && <span className="text-muted-foreground text-sm">Kandang ini belum punya flock.</span>}
+          {flocks.length === 0 && <span className="text-muted-foreground text-sm">{t.treatment.noFlock}</span>}
         </div>
       </FormField>
       {item && (
@@ -130,7 +131,7 @@ export function TreatmentForm({ kandangId, flocks, tanggal, item, onClose }: {
           disabled={remove.isPending}
           onClick={() => (confirming ? remove.mutate() : setConfirming(true))}
         >
-          {confirming ? "Klik lagi untuk menghapus" : "Hapus Treatment"}
+          {confirming ? t.treatment.confirmDelete : t.treatment.delete}
         </Button>
       )}
     </SaveModal>

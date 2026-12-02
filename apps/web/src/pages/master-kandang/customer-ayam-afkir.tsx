@@ -8,6 +8,7 @@ import { FormField } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
 import { SaveModal } from "./kandang/shared";
 import { MasterPage } from "./master-page";
+import { t } from "@/lib/i18n";
 
 const RESOURCE = "customer-ayam-afkir";
 const tableOptions = { sortable: ["nama", "createdAt"], filters: ["aktif"] };
@@ -25,24 +26,24 @@ const textColumn = (key: "telepon" | "alamat" | "catatan", label: string): Colum
 });
 
 const columns: ColumnDef<CustomerAyamAfkir>[] = [
-  { accessorKey: "nama", header: "Nama", meta: { label: "Nama" }, size: 220 },
-  textColumn("telepon", "Telepon"),
-  textColumn("alamat", "Alamat"),
-  textColumn("catatan", "Catatan"),
+  { accessorKey: "nama", header: t.common.name, meta: { label: t.common.name }, size: 220 },
+  textColumn("telepon", t.customer.phone),
+  textColumn("alamat", t.customer.address),
+  textColumn("catatan", t.customer.note),
   {
     accessorKey: "aktif",
-    header: "Status",
+    header: t.customer.status,
     enableSorting: false,
     meta: {
-      label: "Status",
+      label: t.customer.status,
       filterOptions: [
-        { value: "true", label: "Aktif" },
-        { value: "false", label: "Nonaktif" },
+        { value: "true", label: t.customer.active },
+        { value: "false", label: t.customer.inactive },
       ],
     },
     cell: ({ row }) => (
       <span className="bg-secondary text-secondary-foreground rounded-md px-2 py-0.5 text-xs font-medium">
-        {row.original.aktif ? "Aktif" : "Nonaktif"}
+        {row.original.aktif ? t.customer.active : t.customer.inactive}
       </span>
     ),
   },
@@ -73,17 +74,17 @@ function CustomerForm({ item, onClose }: { item: CustomerAyamAfkir | null; onClo
     <SaveModal
       queryKey={RESOURCE}
       onClose={onClose}
-      title={`${item ? "Edit" : "Tambah"} Customer Ayam Afkir`}
-      successMessage="Data disimpan"
+      title={item ? t.common.editName(t.nav.customer) : t.common.add(t.nav.customer)}
+      successMessage={t.common.saved}
       save={() => (item ? api.patch(`/master-kandang/${RESOURCE}/${item.id}`, values) : api.post(`/master-kandang/${RESOURCE}`, values))}
     >
-      {field("nama", "Nama", 100)}
-      {field("telepon", "Telepon / WhatsApp", 20)}
-      {field("alamat", "Alamat", 500)}
-      {field("catatan", "Catatan", 500)}
+      {field("nama", t.common.name, 100)}
+      {field("telepon", t.customer.phoneWhatsapp, 20)}
+      {field("alamat", t.customer.address, 500)}
+      {field("catatan", t.customer.note, 500)}
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={values.aktif} onChange={(e) => setValues({ ...values, aktif: e.target.checked })} />
-        Customer aktif
+        {t.customer.isActive}
       </label>
     </SaveModal>
   );
@@ -94,8 +95,8 @@ export function CustomerAyamAfkirPage() {
     <MasterPage<CustomerAyamAfkir>
       key={RESOURCE}
       resource={RESOURCE}
-      title="Customer Ayam Afkir"
-      description="Kelola pembeli ayam afkir beserta kontaknya."
+      title={t.nav.customer}
+      description={t.customer.description}
       columns={columns}
       tableOptions={tableOptions}
       rowActions={(c) =>

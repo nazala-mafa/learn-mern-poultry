@@ -9,11 +9,12 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { SaveModal } from "../master-kandang/kandang/shared";
 import { dateLabel, errorMessage, formatKg, LIST_HREF, Message, UserSelect } from "./shared";
+import { t } from "@/lib/i18n";
 
 /** Records the feeding of one calculation: who did it and what was left per flock. */
 export function SisaPage({ id }: { id: number }) {
   const detail = usePakan(id);
-  if (!detail.data) return <Message>{detail.isError ? "Data tidak ditemukan." : "Memuat…"}</Message>;
+  if (!detail.data) return <Message>{detail.isError ? t.common.notFound : t.common.loading}</Message>;
   return <SisaForm data={detail.data} />;
 }
 
@@ -43,21 +44,21 @@ function SisaForm({ data }: { data: PakanDetail }) {
         items: flocks.map((f) => ({ flockId: f.flockId, sisaKg: Number(sisa[f.flockId]) })),
       }),
     onSuccess: async () => {
-      toast.success("Pemberian dan sisa pakan disimpan");
+      toast.success(t.feeding.leftoverSaved);
       await queryClient.invalidateQueries({ queryKey: ["pakan"] });
       window.location.hash = LIST_HREF;
     },
-    onError: (err) => toast.error(errorMessage(err, "Gagal menyimpan sisa pakan")),
+    onError: (err) => toast.error(errorMessage(err, t.feeding.leftoverFailed)),
   });
 
   const info: [string, string][] = [
-    ["Tanggal", dateLabel(data.tanggal)],
-    ["Kandang", data.kandang],
-    ["Pemberian Pagi", `${pagi}%, jam ${data.waktuPagi}`],
-    ["Pemberian Sore", `${sore}%, jam ${data.waktuSore}`],
-    ["Jenis Pakan", data.jenisPakan],
-    ["Pencatat", data.pencatat ?? "–"],
-    ["Catatan", data.catatan ?? "–"],
+    [t.common.date, dateLabel(data.tanggal)],
+    [t.nav.kandang, data.kandang],
+    [t.feeding.morning, t.feeding.shareAt(pagi, data.waktuPagi)],
+    [t.feeding.evening, t.feeding.shareAt(sore, data.waktuSore)],
+    [t.nav.feedType, data.jenisPakan],
+    [t.feeding.recorder, data.pencatat ?? "–"],
+    [t.feeding.note, data.catatan ?? "–"],
   ];
 
   return (
@@ -70,7 +71,7 @@ function SisaForm({ data }: { data: PakanDetail }) {
     >
       <Card>
         <CardHeader>
-          <CardTitle>Pemberian Pakan & Sisa Pakan</CardTitle>
+          <CardTitle>{t.feeding.leftoverTitle}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">
           <dl className="grid gap-3 sm:grid-cols-2">
@@ -82,7 +83,7 @@ function SisaForm({ data }: { data: PakanDetail }) {
             ))}
           </dl>
           <div className="max-w-sm">
-            <UserSelect id="pelaksana" label="Pelaksana" value={executor} onChange={setExecutor} />
+            <UserSelect id="pelaksana" label={t.feeding.executor} value={executor} onChange={setExecutor} />
           </div>
         </CardContent>
       </Card>
@@ -90,18 +91,18 @@ function SisaForm({ data }: { data: PakanDetail }) {
       <Card className="min-w-0">
         <CardContent className="min-w-0">
           {flocks.length === 0 ? (
-            <Message>Pemberian pakan belum ditambahkan. Isi perhitungannya dulu.</Message>
+            <Message>{t.feeding.noCalculation}</Message>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Flock</TableHead>
-                  <TableHead className="text-right">Jumlah Ayam</TableHead>
-                  <TableHead className="text-right">Pemberian (kg)</TableHead>
-                  <TableHead className="text-right">Pagi (kg)</TableHead>
-                  <TableHead className="text-right">Sore (kg)</TableHead>
-                  <TableHead>Sisa Pakan (kg)</TableHead>
-                  <TableHead className="text-right">Konsumsi (kg)</TableHead>
+                  <TableHead>{t.flock.label}</TableHead>
+                  <TableHead className="text-right">{t.feeding.chickens}</TableHead>
+                  <TableHead className="text-right">{t.feeding.given}</TableHead>
+                  <TableHead className="text-right">{t.feeding.morningKg}</TableHead>
+                  <TableHead className="text-right">{t.feeding.eveningKg}</TableHead>
+                  <TableHead>{t.feeding.leftover}</TableHead>
+                  <TableHead className="text-right">{t.feeding.consumption}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -119,7 +120,7 @@ function SisaForm({ data }: { data: PakanDetail }) {
                         min={0}
                         step={0.01}
                         className="w-28"
-                        aria-label={`Sisa pakan ${f.nama}`}
+                        aria-label={t.feeding.leftoverFor(f.nama)}
                         value={sisa[f.flockId]}
                         onChange={(e) => setSisa((s) => ({ ...s, [f.flockId]: e.target.value }))}
                       />
@@ -130,7 +131,7 @@ function SisaForm({ data }: { data: PakanDetail }) {
               </TableBody>
               <TableFooter>
                 <TableRow>
-                  <TableCell>Total</TableCell>
+                  <TableCell>{t.common.total}</TableCell>
                   <TableCell className="text-right">{formatKg(data.jumlahAyam)}</TableCell>
                   <TableCell className="text-right">{formatKg(data.pemberianKg)}</TableCell>
                   <TableCell className="text-right">{formatKg((data.pemberianKg * pagi) / 100)}</TableCell>
@@ -147,23 +148,23 @@ function SisaForm({ data }: { data: PakanDetail }) {
       <div className="flex flex-wrap justify-end gap-2">
         {data.sisa.length > 0 && (
           <Button type="button" variant="destructive" className="mr-auto" onClick={() => setResetting(true)}>
-            Hapus Sisa Pakan
+            {t.feeding.deleteLeftover}
           </Button>
         )}
         <Button variant="outline" asChild>
-          <a href={LIST_HREF}>Kembali</a>
+          <a href={LIST_HREF}>{t.common.back}</a>
         </Button>
         <Button type="submit" disabled={save.isPending || !flocks.length}>
-          {save.isPending ? "Saving…" : "Simpan"}
+          {save.isPending ? t.common.saving : t.common.save}
         </Button>
       </div>
       {resetting && (
         <SaveModal
           queryKey="pakan"
           destructive
-          title="Hapus sisa pakan?"
-          description="Sisa pakan dan pelaksana dikosongkan. Perhitungannya tetap ada."
-          successMessage="Sisa pakan dihapus"
+          title={t.feeding.deleteLeftoverTitle}
+          description={t.feeding.deleteLeftoverDescription}
+          successMessage={t.feeding.leftoverDeleted}
           save={async () => {
             await api.delete(`/pemberian-pakan/${data.id}/sisa`);
             window.location.hash = LIST_HREF;

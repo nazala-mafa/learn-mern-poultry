@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/data-table";
 import { SaveModal, useModal } from "./kandang/shared";
+import { t } from "@/lib/i18n";
 
 type MasterPageProps<TItem extends Master> = {
   /** API path and query key, e.g. `jenis-pakan`. */
@@ -49,7 +50,7 @@ export function MasterPage<TItem extends Master>({
         </div>
         <Button onClick={() => editor.open()}>
           <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
-          Tambah {title}
+          {t.common.add(title)}
         </Button>
       </CardHeader>
       <CardContent className="min-w-0">
@@ -61,14 +62,14 @@ export function MasterPage<TItem extends Master>({
           onQueryChange={setQuery}
           frozenColumns={["nama"]}
           isLoading={list.isLoading}
-          emptyMessage={list.isError ? "Gagal memuat data." : "Belum ada data."}
+          emptyMessage={list.isError ? t.common.loadFailed : t.common.noData}
           actions={(item) => (
             <>
               {rowActions?.(item)}
-              <Button size="icon-sm" variant="ghost" aria-label={`Edit ${item.nama}`} title="Edit" onClick={() => editor.open(item)}>
+              <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(item.nama)} title={t.common.edit} onClick={() => editor.open(item)}>
                 <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
               </Button>
-              <Button size="icon-sm" variant="destructive" aria-label={`Hapus ${item.nama}`} title="Hapus" onClick={() => remover.open(item)}>
+              <Button size="icon-sm" variant="destructive" aria-label={t.common.deleteName(item.nama)} title={t.common.delete} onClick={() => remover.open(item)}>
                 <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
               </Button>
             </>
@@ -81,9 +82,9 @@ export function MasterPage<TItem extends Master>({
           queryKey={resource}
           destructive
           onClose={remover.close}
-          title={`Hapus ${title}`}
-          description={`Hapus ${deleting.nama}? Tindakan ini tidak dapat dibatalkan.`}
-          successMessage="Data dihapus"
+          title={t.common.deleteName(title)}
+          description={t.common.deleteConfirm(deleting.nama)}
+          successMessage={t.common.deleted}
           save={() => api.delete(`/master-kandang/${resource}/${deleting.id}`)}
         />
       )}

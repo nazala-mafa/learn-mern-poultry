@@ -9,6 +9,7 @@ import { FormField } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatNumber, InfoCard, SaveModal, useModal } from "./shared";
+import { t } from "@/lib/i18n";
 
 function PipaForm({ url, pipa, onClose }: { url: string; pipa: Pipa | null; onClose: () => void }) {
   const [nama, setNama] = useState(pipa?.nama ?? "");
@@ -17,14 +18,14 @@ function PipaForm({ url, pipa, onClose }: { url: string; pipa: Pipa | null; onCl
   return (
     <SaveModal
       onClose={onClose}
-      title={pipa ? "Edit Pipa" : "Tambah Pipa"}
+      title={pipa ? t.common.editName(t.pipe.label) : t.common.add(t.pipe.label)}
       save={() => (pipa ? api.patch(`${url}/pipas/${pipa.id}`, body()) : api.post(`${url}/pipas`, body()))}
-      successMessage={pipa ? "Pipa diperbarui" : "Pipa ditambahkan"}
+      successMessage={pipa ? t.pipe.updated : t.pipe.added}
     >
-      <FormField label="Nama Pipa" htmlFor="nama-pipa">
+      <FormField label={t.pipe.name} htmlFor="nama-pipa">
         <Input id="nama-pipa" required maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} />
       </FormField>
-      <FormField label="Kapasitas" htmlFor="kapasitas">
+      <FormField label={t.pipe.capacity} htmlFor="kapasitas">
         <Input
           id="kapasitas"
           type="number"
@@ -43,8 +44,8 @@ function PipaForm({ url, pipa, onClose }: { url: string; pipa: Pipa | null; onCl
 function FlockName({ url, current, onClose }: { url: string; current: string; onClose: () => void }) {
   const [nama, setNama] = useState(current);
   return (
-    <SaveModal onClose={onClose} title="Edit Flock" save={() => api.patch(url, { nama })} successMessage="Flock diperbarui">
-      <FormField label="Nama Flock" htmlFor="nama-flock">
+    <SaveModal onClose={onClose} title={t.common.editName(t.flock.label)} save={() => api.patch(url, { nama })} successMessage={t.flock.updated}>
+      <FormField label={t.flock.name} htmlFor="nama-flock">
         <Input id="nama-flock" required maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} />
       </FormField>
     </SaveModal>
@@ -58,7 +59,7 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
   const remove = useModal<Pipa>();
   const url = `/master-kandang/kandang/${kandangId}/flocks/${flockId}`;
 
-  if (!flock) return <p className="text-muted-foreground">{isError ? "Gagal memuat flock." : "Loading…"}</p>;
+  if (!flock) return <p className="text-muted-foreground">{isError ? t.flock.loadFailed : t.common.loading}</p>;
 
   const deleting = remove.state?.item;
 
@@ -66,26 +67,26 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
     <>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" asChild>
-          <a href={`#/master-kandang/kandang/${kandangId}`}>Kembali</a>
+          <a href={`#/master-kandang/kandang/${kandangId}`}>{t.common.back}</a>
         </Button>
         <Button variant="outline" className="ml-auto" onClick={() => rename.open()}>
-          Edit
+          {t.common.edit}
         </Button>
-        <Button onClick={() => form.open()}>Tambah Pipa</Button>
+        <Button onClick={() => form.open()}>{t.common.add(t.pipe.label)}</Button>
       </div>
-      <InfoCard kandang={flock.kandang} extra={["Nama Flock", flock.nama]} />
+      <InfoCard kandang={flock.kandang} extra={[t.flock.name, flock.nama]} />
       <Card>
         <CardHeader>
-          <CardTitle>Daftar Pipa pada Flock</CardTitle>
+          <CardTitle>{t.pipe.list}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead className="w-14">No.</TableHead>
-                <TableHead>Nama Pipa</TableHead>
-                <TableHead>Kapasitas</TableHead>
-                <TableHead className="text-right">Aksi</TableHead>
+                <TableHead>{t.pipe.name}</TableHead>
+                <TableHead>{t.pipe.capacity}</TableHead>
+                <TableHead className="text-right">{t.common.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -95,10 +96,10 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
                   <TableCell>{pipa.nama}</TableCell>
                   <TableCell>{formatNumber(pipa.kapasitas)}</TableCell>
                   <TableCell className="flex justify-end gap-1">
-                    <Button size="icon-sm" variant="ghost" aria-label={`Edit ${pipa.nama}`} title="Edit" onClick={() => form.open(pipa)}>
+                    <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(pipa.nama)} title={t.common.edit} onClick={() => form.open(pipa)}>
                       <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
                     </Button>
-                    <Button size="icon-sm" variant="destructive" aria-label={`Delete ${pipa.nama}`} title="Delete" onClick={() => remove.open(pipa)}>
+                    <Button size="icon-sm" variant="destructive" aria-label={t.common.deleteName(pipa.nama)} title={t.common.delete} onClick={() => remove.open(pipa)}>
                       <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
                     </Button>
                   </TableCell>
@@ -107,7 +108,7 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
               {!flock.pipas.length && (
                 <TableRow>
                   <TableCell colSpan={4} className="text-muted-foreground text-center">
-                    Belum ada pipa.
+                    {t.pipe.empty}
                   </TableCell>
                 </TableRow>
               )}
@@ -120,10 +121,10 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
       {deleting && (
         <SaveModal
           onClose={remove.close}
-          title="Delete pipa"
-          description={`Delete ${deleting.nama}? This cannot be undone.`}
+          title={t.common.deleteName(t.pipe.label)}
+          description={t.common.deleteConfirm(deleting.nama)}
           save={() => api.delete(`${url}/pipas/${deleting.id}`)}
-          successMessage="Pipa dihapus"
+          successMessage={t.pipe.deleted}
           destructive
         />
       )}

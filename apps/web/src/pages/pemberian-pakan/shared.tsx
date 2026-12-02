@@ -3,14 +3,15 @@ import axios from "axios";
 import { useUsers } from "@/lib/queries";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FormField } from "@/components/form-modal";
+import { t } from "@/lib/i18n";
 
 export const LIST_HREF = "#/pemberian-pakan";
 
 export const formatKg = (value: number | null) =>
-  value === null ? "–" : value.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+  value === null ? "–" : value.toLocaleString(t.locale, { maximumFractionDigits: 2 });
 
 export const dateLabel = (tanggal: string) =>
-  new Date(`${tanggal}T00:00:00`).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  new Date(`${tanggal}T00:00:00`).toLocaleDateString(t.locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
 export const errorMessage = (err: unknown, fallback: string) =>
   (axios.isAxiosError<{ message?: string }>(err) ? err.response?.data?.message : undefined) ?? fallback;
@@ -36,7 +37,7 @@ export function OptionSelect({ id, label, options, value, onChange, optional, di
         disabled={disabled}
       >
         <SelectTrigger id={id} className="w-full">
-          <SelectValue placeholder={`Pilih ${label.toLowerCase()}`} />
+          <SelectValue placeholder={t.common.select(label)} />
         </SelectTrigger>
         <SelectContent position="popper">
           <SelectGroup>
