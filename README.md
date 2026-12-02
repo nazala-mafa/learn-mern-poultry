@@ -196,6 +196,12 @@ The spec is generated from the Zod schemas in `apps/server/src/schemas/` by
 [`@asteasolutions/zod-to-openapi`](https://github.com/asteasolutions/zod-to-openapi).
 When you add an endpoint, register it in `apps/server/src/docs/openapi.ts`.
 
+## PWA
+
+The web app is installable. The service worker (`vite-plugin-pwa`, see `apps/web/vite.config.ts`) caches the app shell only, never `/api`, so data still needs a connection. After a deploy, open tabs get a "new version" toast with a reload button.
+
+The service worker runs only in a production build (`pnpm --filter web build`, then `pnpm --filter web preview`), and needs HTTPS or `localhost`. The manifest is `apps/web/public/site.webmanifest`.
+
 ## Access control
 
 Every endpoint except `/api/health`, `/api/auth/*` and `/api/docs*` needs a session, including reading uploaded files.

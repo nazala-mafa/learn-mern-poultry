@@ -61,6 +61,10 @@ export const id = {
     saved: "Profil disimpan",
     impersonating: "Profil tidak bisa diubah saat masuk sebagai pengguna lain.",
   },
+  pwa: {
+    updateAvailable: "Versi baru tersedia",
+    reload: "Muat ulang",
+  },
   table: {
     search: "Cari",
     searchPlaceholder: "Cari…",

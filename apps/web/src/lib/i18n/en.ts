@@ -62,6 +62,10 @@ export const en: Dictionary = {
     saved: "Profile saved",
     impersonating: "The profile cannot be changed while impersonating.",
   },
+  pwa: {
+    updateAvailable: "A new version is available",
+    reload: "Reload",
+  },
   table: {
     search: "Search",
     searchPlaceholder: "Search…",
