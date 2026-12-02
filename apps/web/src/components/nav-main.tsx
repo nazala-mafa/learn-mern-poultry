@@ -15,7 +15,7 @@ export function NavMain() {
   const { setOpenMobile } = useSidebar();
 
   const can = useCan();
-  const allowed = routes.filter((r) => !r.permission || can(r.permission));
+  const allowed = routes.filter((r) => !r.hidden && (!r.permission || can(r.permission)));
 
   // Ungrouped routes share the menu group; groups appear in the order of their first route.
   const groups = [...new Set(allowed.map((r) => r.group ?? t.nav.menu))];

@@ -1,6 +1,6 @@
 import type { PermissionCode } from "@/lib/permissions";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, LanguageSquareIcon } from "@hugeicons/core-free-icons";
+import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, UserCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { KandangPage } from "@/pages/master-kandang/kandang";
 import { DashboardPage } from "@/pages/dashboard";
@@ -12,7 +12,7 @@ import { TreatmentPage } from "@/pages/treatment";
 import { PemberianPakanPage } from "@/pages/pemberian-pakan";
 import { ProduksiTelurPage } from "@/pages/produksi-telur";
 import { UsersPage } from "@/pages/users";
-import { LanguagePage } from "@/pages/language";
+import { ProfilePage } from "@/pages/profile";
 import { subscribeHash } from "@/lib/table-query";
 import { t } from "@/lib/i18n";
 
@@ -22,6 +22,8 @@ export type Route = {
   icon: ReactNode;
   page: ReactNode;
   group?: string;
+  /** Reached from elsewhere than the sidebar menu. */
+  hidden?: boolean;
   /** Needed to see the menu and open the page. Without it every user may. */
   permission?: PermissionCode;
 };
@@ -122,11 +124,11 @@ export const routes: [Route, ...Route[]] = [
     page: <RolesPage />,
   },
   {
-    path: "#/language",
-    title: t.nav.language,
-    group: SETTING,
-    icon: <HugeiconsIcon icon={LanguageSquareIcon} strokeWidth={2} />,
-    page: <LanguagePage />,
+    path: "#/profile",
+    title: t.nav.profile,
+    hidden: true,
+    icon: <HugeiconsIcon icon={UserCircleIcon} strokeWidth={2} />,
+    page: <ProfilePage />,
   },
 ];
 

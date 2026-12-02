@@ -4,7 +4,7 @@ import { prisma } from "../lib/prisma.js";
 import { clearSession, setSession } from "../lib/session.js";
 import { toUserDto, userInclude } from "../mappers/user.js";
 import { authenticate, findUser, impersonationError, permissionsOf, type UserRecord } from "../middlewares/auth.js";
-import { loginSchema } from "../schemas/auth.js";
+import { loginSchema, updateProfileSchema } from "../schemas/auth.js";
 import { userIdParamSchema } from "../schemas/user.js";
 
 const toAuth = (user: UserRecord, impersonator: UserRecord | null) => ({
@@ -36,6 +36,32 @@ authRouter.post("/logout", (_req, res) => {
 authRouter.get("/me", async (req, res) => {
   const auth = await authenticate(req, res);
   if (auth) res.json(toAuth(auth.user, auth.impersonator));
+});
+
+// Own profile: needs no permission. Email and roles stay with user management.
+authRouter.patch("/me", async (req, res) => {
+  const auth = await authenticate(req, res);
+  if (!auth) return;
+  if (auth.impersonator) {
+    res.status(403).json({ message: "You cannot change a profile while impersonating" });
+    return;
+  }
+  const { currentPassword, password, ...data } = updateProfileSchema.parse(req.body);
+  const { id } = auth.user;
+  if (password) {
+    const { password: hash } = await prisma.user.findUniqueOrThrow({ where: { id }, select: { password: true } });
+    if (!(await bcrypt.compare(currentPassword!, hash))) {
+      // Not 401: the session is fine.
+      res.status(400).json({ message: "Wrong current password" });
+      return;
+    }
+  }
+  const user = await prisma.user.update({
+    where: { id },
+    data: { ...data, ...(password && { password: await bcrypt.hash(password, 10) }) },
+    include: userInclude,
+  });
+  res.json(toAuth(user, null));
 });
 
 // Start impersonating

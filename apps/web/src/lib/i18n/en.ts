@@ -48,11 +48,16 @@ export const en: Dictionary = {
     users: "Users",
     roles: "Roles",
     language: "Language",
+    profile: "Profile",
     apiDocs: "API Docs",
     toggleDarkMode: "Toggle dark mode",
   },
-  language: {
-    description: "Choose the display language. The page reloads after the language changes.",
+  profile: {
+    description: "Change your name, avatar and password.",
+    newPassword: "New Password",
+    currentPassword: "Current Password",
+    saved: "Profile saved",
+    impersonating: "The profile cannot be changed while impersonating.",
   },
   table: {
     search: "Search",

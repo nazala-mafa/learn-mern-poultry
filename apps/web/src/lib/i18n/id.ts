@@ -47,11 +47,16 @@ export const id = {
     users: "Pengguna",
     roles: "Peran",
     language: "Bahasa",
+    profile: "Profil",
     apiDocs: "Dokumentasi API",
     toggleDarkMode: "Ganti mode gelap",
   },
-  language: {
-    description: "Pilih bahasa tampilan aplikasi. Halaman akan dimuat ulang setelah bahasa diganti.",
+  profile: {
+    description: "Ubah nama, avatar, dan kata sandi akun Anda.",
+    newPassword: "Kata Sandi Baru",
+    currentPassword: "Kata Sandi Saat Ini",
+    saved: "Profil disimpan",
+    impersonating: "Profil tidak bisa diubah saat masuk sebagai pengguna lain.",
   },
   table: {
     search: "Cari",
