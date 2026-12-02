@@ -87,3 +87,23 @@ export type Flock = Prisma.FlockModel
  * 
  */
 export type Pipa = Prisma.PipaModel
+/**
+ * Model JenisPakan
+ * 
+ */
+export type JenisPakan = Prisma.JenisPakanModel
+/**
+ * Model JenisTreatment
+ * 
+ */
+export type JenisTreatment = Prisma.JenisTreatmentModel
+/**
+ * Model MetodeTreatment
+ * 
+ */
+export type MetodeTreatment = Prisma.MetodeTreatmentModel
+/**
+ * Model CustomerAyamAfkir
+ * 
+ */
+export type CustomerAyamAfkir = Prisma.CustomerAyamAfkirModel

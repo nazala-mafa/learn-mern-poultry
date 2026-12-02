@@ -12,21 +12,26 @@ export function NavMain() {
   const current = useRoute();
   const { setOpenMobile } = useSidebar();
 
-  return (
-    <SidebarGroup>
-      <SidebarGroupLabel>Menu</SidebarGroupLabel>
+  // Ungrouped routes share the "Menu" group; groups appear in the order of their first route.
+  const groups = [...new Set(routes.map((r) => r.group ?? "Menu"))];
+
+  return groups.map((group) => (
+    <SidebarGroup key={group}>
+      <SidebarGroupLabel>{group}</SidebarGroupLabel>
       <SidebarMenu>
-        {routes.map((route) => (
-          <SidebarMenuItem key={route.path}>
-            <SidebarMenuButton asChild isActive={route.path === current.path} tooltip={route.title}>
-              <a href={route.path} onClick={() => setOpenMobile(false)}>
-                {route.icon}
-                <span>{route.title}</span>
-              </a>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        ))}
+        {routes
+          .filter((route) => (route.group ?? "Menu") === group)
+          .map((route) => (
+            <SidebarMenuItem key={route.path}>
+              <SidebarMenuButton asChild isActive={route.path === current.path} tooltip={route.title}>
+                <a href={route.path} onClick={() => setOpenMobile(false)}>
+                  {route.icon}
+                  <span>{route.title}</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
       </SidebarMenu>
     </SidebarGroup>
-  );
+  ));
 }

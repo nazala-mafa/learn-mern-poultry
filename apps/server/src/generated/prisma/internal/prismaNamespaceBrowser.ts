@@ -59,7 +59,11 @@ export const ModelName = {
   Kandang: 'Kandang',
   KandangUser: 'KandangUser',
   Flock: 'Flock',
-  Pipa: 'Pipa'
+  Pipa: 'Pipa',
+  JenisPakan: 'JenisPakan',
+  JenisTreatment: 'JenisTreatment',
+  MetodeTreatment: 'MetodeTreatment',
+  CustomerAyamAfkir: 'CustomerAyamAfkir'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -167,6 +171,50 @@ export const PipaScalarFieldEnum = {
 export type PipaScalarFieldEnum = (typeof PipaScalarFieldEnum)[keyof typeof PipaScalarFieldEnum]
 
 
+export const JenisPakanScalarFieldEnum = {
+  id: 'id',
+  nama: 'nama',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JenisPakanScalarFieldEnum = (typeof JenisPakanScalarFieldEnum)[keyof typeof JenisPakanScalarFieldEnum]
+
+
+export const JenisTreatmentScalarFieldEnum = {
+  id: 'id',
+  nama: 'nama',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JenisTreatmentScalarFieldEnum = (typeof JenisTreatmentScalarFieldEnum)[keyof typeof JenisTreatmentScalarFieldEnum]
+
+
+export const MetodeTreatmentScalarFieldEnum = {
+  id: 'id',
+  nama: 'nama',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MetodeTreatmentScalarFieldEnum = (typeof MetodeTreatmentScalarFieldEnum)[keyof typeof MetodeTreatmentScalarFieldEnum]
+
+
+export const CustomerAyamAfkirScalarFieldEnum = {
+  id: 'id',
+  nama: 'nama',
+  telepon: 'telepon',
+  alamat: 'alamat',
+  catatan: 'catatan',
+  aktif: 'aktif',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerAyamAfkirScalarFieldEnum = (typeof CustomerAyamAfkirScalarFieldEnum)[keyof typeof CustomerAyamAfkirScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -231,4 +279,35 @@ export const PipaOrderByRelevanceFieldEnum = {
 } as const
 
 export type PipaOrderByRelevanceFieldEnum = (typeof PipaOrderByRelevanceFieldEnum)[keyof typeof PipaOrderByRelevanceFieldEnum]
+
+
+export const JenisPakanOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type JenisPakanOrderByRelevanceFieldEnum = (typeof JenisPakanOrderByRelevanceFieldEnum)[keyof typeof JenisPakanOrderByRelevanceFieldEnum]
+
+
+export const JenisTreatmentOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type JenisTreatmentOrderByRelevanceFieldEnum = (typeof JenisTreatmentOrderByRelevanceFieldEnum)[keyof typeof JenisTreatmentOrderByRelevanceFieldEnum]
+
+
+export const MetodeTreatmentOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type MetodeTreatmentOrderByRelevanceFieldEnum = (typeof MetodeTreatmentOrderByRelevanceFieldEnum)[keyof typeof MetodeTreatmentOrderByRelevanceFieldEnum]
+
+
+export const CustomerAyamAfkirOrderByRelevanceFieldEnum = {
+  nama: 'nama',
+  telepon: 'telepon',
+  alamat: 'alamat',
+  catatan: 'catatan'
+} as const
+
+export type CustomerAyamAfkirOrderByRelevanceFieldEnum = (typeof CustomerAyamAfkirOrderByRelevanceFieldEnum)[keyof typeof CustomerAyamAfkirOrderByRelevanceFieldEnum]
 

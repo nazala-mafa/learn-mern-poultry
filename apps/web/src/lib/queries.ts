@@ -61,3 +61,14 @@ export const useFlock = (kandangId: number, flockId: number) =>
     queryKey: ["kandang", kandangId, "flock", flockId],
     queryFn: async () => (await api.get<FlockDetail>(`/kandang/${kandangId}/flocks/${flockId}`)).data,
   });
+
+/** List of a master data resource, e.g. `jenis-pakan`. */
+export const useMasterList = <TItem, TSummary = { total: number }>(
+  resource: string,
+  params: Record<string, string | number>,
+) =>
+  useQuery({
+    queryKey: [resource, params],
+    queryFn: async () => (await api.get<ListResponse<TItem, TSummary>>(`/${resource}`, { params })).data,
+    placeholderData: keepPreviousData,
+  });

@@ -24,6 +24,17 @@ import {
   updateKandangSchema,
 } from "../schemas/kandang.js";
 import { listResponseSchema } from "../schemas/list.js";
+import {
+  customerInputSchema,
+  customerListQuerySchema,
+  customerListSummarySchema,
+  customerSchema,
+  masterIdParamSchema,
+  masterInputSchema,
+  masterListQuerySchema,
+  masterListSummarySchema,
+  masterSchema,
+} from "../schemas/master.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -285,6 +296,36 @@ kandangPath("patch", "/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Update a 
   { params: pipaParamSchema, body: body(pipaInputSchema) }, 204);
 kandangPath("delete", "/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Delete a pipa",
   { params: pipaParamSchema }, 204);
+
+for (const [path, label, item, input, query, summary] of [
+  ["/jenis-pakan", "jenis pakan", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
+  ["/jenis-treatment", "jenis treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
+  ["/metode-treatment", "metode treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
+  ["/customer-ayam-afkir", "customer ayam afkir", customerSchema, customerInputSchema, customerListQuerySchema, customerListSummarySchema],
+] as const) {
+  const tags = ["Master Data"];
+  const invalid = json(errorSchema, "Validation error");
+  const missing = json(errorSchema, "Not found");
+  const duplicate = json(errorSchema, "Name already in use");
+  registry.registerPath({
+    method: "get", path, tags, summary: `List ${label}`, request: { query },
+    responses: { 200: json(listResponseSchema(item, summary), "Success"), 400: invalid },
+  });
+  registry.registerPath({
+    method: "post", path, tags, summary: `Create ${label}`, request: { body: body(input) },
+    responses: { 201: json(item, "Created"), 400: invalid, 409: duplicate },
+  });
+  registry.registerPath({
+    method: "patch", path: `${path}/{id}`, tags, summary: `Update ${label}`,
+    request: { params: masterIdParamSchema, body: body(input === customerInputSchema ? customerInputSchema.partial() : input) },
+    responses: { 200: json(item, "Updated"), 400: invalid, 404: missing, 409: duplicate },
+  });
+  registry.registerPath({
+    method: "delete", path: `${path}/{id}`, tags, summary: `Delete ${label}`,
+    request: { params: masterIdParamSchema },
+    responses: { 204: { description: "Deleted" }, 404: missing },
+  });
+}
 
 export const openApiDocument = new OpenApiGeneratorV31(registry.definitions).generateDocument({
   openapi: "3.1.0",

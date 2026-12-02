@@ -91,3 +91,12 @@ export type Pipa = { id: number; nama: string; kapasitas: number };
 export type FlockDetail = { id: number; nama: string; kandang: Kandang; pipas: Pipa[] };
 
 export type KandangListSummary = { total: number };
+
+export type Master = { id: number; nama: string; createdAt: string; updatedAt: string };
+
+export type CustomerAyamAfkir = Master & {
+  telepon: string | null;
+  alamat: string | null;
+  catatan: string | null;
+  aktif: boolean;
+};

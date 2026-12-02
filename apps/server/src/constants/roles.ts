@@ -39,6 +39,10 @@ export const ROLES = {
       PERMISSIONS.KANDANG_CREATE,
       PERMISSIONS.KANDANG_UPDATE,
       PERMISSIONS.KANDANG_DELETE,
+      PERMISSIONS.MASTER_READ,
+      PERMISSIONS.MASTER_CREATE,
+      PERMISSIONS.MASTER_UPDATE,
+      PERMISSIONS.MASTER_DELETE,
     ],
   },
   STAFF: {
@@ -46,7 +50,7 @@ export const ROLES = {
     code: "staff",
     name: "Farm Staff",
     description: "Day-to-day farm operations",
-    permissions: [PERMISSIONS.USER_READ, PERMISSIONS.UPLOAD_CREATE, PERMISSIONS.KANDANG_READ],
+    permissions: [PERMISSIONS.USER_READ, PERMISSIONS.UPLOAD_CREATE, PERMISSIONS.KANDANG_READ, PERMISSIONS.MASTER_READ],
   },
 } as const satisfies Record<string, RoleDef>;
 

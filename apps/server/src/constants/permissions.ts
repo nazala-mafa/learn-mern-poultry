@@ -39,6 +39,12 @@ export const PERMISSIONS = {
   KANDANG_CREATE: { id: 31, code: "kandang.create", name: "Create kandang", group: "Kandang" },
   KANDANG_UPDATE: { id: 32, code: "kandang.update", name: "Update kandang", group: "Kandang" },
   KANDANG_DELETE: { id: 33, code: "kandang.delete", name: "Delete pipa", group: "Kandang" },
+
+  // Master data: jenis pakan, jenis & metode treatment, customer ayam afkir
+  MASTER_READ: { id: 40, code: "master.read", name: "View master data", group: "Master Data" },
+  MASTER_CREATE: { id: 41, code: "master.create", name: "Create master data", group: "Master Data" },
+  MASTER_UPDATE: { id: 42, code: "master.update", name: "Update master data", group: "Master Data" },
+  MASTER_DELETE: { id: 43, code: "master.delete", name: "Delete master data", group: "Master Data" },
 } as const satisfies Record<string, PermissionDef>;
 
 export type PermissionKey = keyof typeof PERMISSIONS;

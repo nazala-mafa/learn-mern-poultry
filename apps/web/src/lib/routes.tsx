@@ -1,14 +1,18 @@
 import { useSyncExternalStore, type ReactNode } from "react";
-import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, UserMultipleIcon, UserShield01Icon } from "@hugeicons/core-free-icons";
+import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, InjectionIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { KandangPage } from "@/pages/kandang";
 import { DashboardPage } from "@/pages/dashboard";
 import { RolesPage } from "@/pages/roles";
 import { StrainsPage } from "@/pages/strains";
+import { CustomerAyamAfkirPage } from "@/pages/master/customer-ayam-afkir";
+import { JenisPakanPage, JenisTreatmentPage, MetodeTreatmentPage } from "@/pages/master/name-pages";
 import { UsersPage } from "@/pages/users";
 import { subscribeHash } from "@/lib/table-query";
 
-export type Route = { path: string; title: string; icon: ReactNode; page: ReactNode };
+export type Route = { path: string; title: string; icon: ReactNode; page: ReactNode; group?: string };
+
+const MASTER_KANDANG = "Master Data Kandang";
 
 export const routes: [Route, ...Route[]] = [
   {
@@ -20,14 +24,44 @@ export const routes: [Route, ...Route[]] = [
   {
     path: "#/strains",
     title: "Strain Ayam",
+    group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={DnaIcon} strokeWidth={2} />,
     page: <StrainsPage />,
   },
   {
     path: "#/kandang",
     title: "Kandang",
+    group: MASTER_KANDANG,
     icon: <HugeiconsIcon icon={WarehouseIcon} strokeWidth={2} />,
     page: <KandangPage />,
+  },
+  {
+    path: "#/jenis-pakan",
+    title: "Jenis Pakan",
+    group: MASTER_KANDANG,
+    icon: <HugeiconsIcon icon={Leaf01Icon} strokeWidth={2} />,
+    page: <JenisPakanPage />,
+  },
+  {
+    path: "#/jenis-treatment",
+    title: "Jenis Treatment",
+    group: MASTER_KANDANG,
+    icon: <HugeiconsIcon icon={MedicineBottle01Icon} strokeWidth={2} />,
+    page: <JenisTreatmentPage />,
+  },
+  {
+    path: "#/metode-treatment",
+    title: "Metode Treatment",
+    group: MASTER_KANDANG,
+    icon: <HugeiconsIcon icon={InjectionIcon} strokeWidth={2} />,
+    page: <MetodeTreatmentPage />,
+  },
+  {
+    path: "#/customer-ayam-afkir",
+    title: "Customer Ayam Afkir",
+    group: MASTER_KANDANG,
+    icon: <HugeiconsIcon icon={UserGroupIcon} strokeWidth={2} />,
+    page: <CustomerAyamAfkirPage />,
   },
   {
     path: "#/users",

@@ -117,3 +117,44 @@ model Pipa {
   @@index([flockId])
   @@map("pipas")
 }
+
+model JenisPakan {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("jenis_pakan")
+}
+
+model JenisTreatment {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("jenis_treatment")
+}
+
+model MetodeTreatment {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("metode_treatment")
+}
+
+model CustomerAyamAfkir {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique @db.VarChar(100)
+  telepon   String?  @db.VarChar(20)
+  alamat    String?  @db.VarChar(500)
+  catatan   String?  @db.VarChar(500)
+  /// Inactive customers stay for history but should not be offered in new transactions.
+  aktif     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("customer_ayam_afkir")
+}

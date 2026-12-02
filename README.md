@@ -133,6 +133,9 @@ Run `make help` for the full list.
 | GET, PATCH | `/api/kandang/:id/flocks/:flockId` | Flock detail with pipa / rename |
 | POST | `/api/kandang/:id/flocks/:flockId/pipas` | Add a pipa |
 | PATCH, DELETE | `/api/kandang/:id/flocks/:flockId/pipas/:pipaId` | Update / delete a pipa |
+| GET, POST | `/api/jenis-pakan`, `/api/jenis-treatment`, `/api/metode-treatment` | List / create master data `{ nama }` |
+| GET, POST | `/api/customer-ayam-afkir?aktif=` | List / create `{ nama, telepon?, alamat?, catatan?, aktif? }` |
+| PATCH, DELETE | the four master data paths above + `/:id` | Update / delete |
 | GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |
 | GET | `/api/docs.json` | Raw OpenAPI 3.1 spec |
 

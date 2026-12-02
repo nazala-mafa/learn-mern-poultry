@@ -11,7 +11,7 @@ export const formatNumber = (value: number) => value.toLocaleString("id-ID");
 const errorMessage = (err: unknown, fallback: string) =>
   (axios.isAxiosError<{ message?: string }>(err) ? err.response?.data?.message : undefined) ?? fallback;
 
-/** Modal that runs one write request, then refreshes every kandang query. */
+/** Modal that runs one write request, then refreshes the queries under `queryKey`. */
 export function SaveModal({
   onClose,
   title,
@@ -19,6 +19,7 @@ export function SaveModal({
   save,
   successMessage,
   destructive,
+  queryKey = "kandang",
   children,
 }: {
   onClose: () => void;
@@ -27,6 +28,7 @@ export function SaveModal({
   save: () => Promise<unknown>;
   successMessage: string;
   destructive?: boolean;
+  queryKey?: string;
   children?: ReactNode;
 }) {
   const queryClient = useQueryClient();
@@ -35,7 +37,7 @@ export function SaveModal({
     onSuccess: () => {
       toast.success(successMessage);
       onClose();
-      return queryClient.invalidateQueries({ queryKey: ["kandang"] });
+      return queryClient.invalidateQueries({ queryKey: [queryKey] });
     },
     onError: (err) => toast.error(errorMessage(err, "Gagal menyimpan data")),
   });
