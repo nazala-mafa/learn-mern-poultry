@@ -32,6 +32,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 declare module "@tanstack/react-table" {
@@ -47,6 +48,8 @@ declare module "@tanstack/react-table" {
 const NUMBER_ID = "_number";
 const ACTIONS_ID = "_actions";
 const NUMBER_WIDTH = 56;
+// Radix Select items cannot have an empty value, so "no filter" needs a stand-in.
+const ALL = "__all__";
 
 type DataTableProps<TData> = {
   /** Use `accessorKey`/`accessorFn` for anything that should be searchable or sortable. */
@@ -188,23 +191,28 @@ export function DataTable<TData>({
         {movable
           .filter((c) => c.columnDef.meta?.filterOptions)
           .map((column) => (
-            <select
+            <Select
               key={column.id}
-              aria-label={`Filter by ${columnLabel(column)}`}
-              className="border-border bg-background h-9 rounded-4xl border px-3 text-sm"
-              value={(column.getFilterValue() as string | undefined) ?? ""}
-              onChange={(e) => {
-                column.setFilterValue(e.target.value || undefined);
+              value={(column.getFilterValue() as string | undefined) ?? ALL}
+              onValueChange={(value) => {
+                column.setFilterValue(value === ALL ? undefined : value);
                 resetPage();
               }}
             >
-              <option value="">{columnLabel(column)}: all</option>
-              {column.columnDef.meta!.filterOptions!.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger aria-label={`Filter by ${columnLabel(column)}`} className="min-w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent position="popper">
+                <SelectGroup>
+                  <SelectItem value={ALL}>{columnLabel(column)}: all</SelectItem>
+                  {column.columnDef.meta!.filterOptions!.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
           ))}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -309,18 +317,25 @@ export function DataTable<TData>({
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="text-muted-foreground">{table.getFilteredRowModel().rows.length} items</span>
         <div className="flex items-center gap-2">
-          <select
-            aria-label="Rows per page"
-            className="border-border bg-background h-8 rounded-4xl border px-2"
-            value={pagination.pageSize}
-            onChange={(e) => setPagination({ pageIndex: 0, pageSize: Number(e.target.value) })}
+          <Select
+            value={String(pagination.pageSize)}
+            onValueChange={(value) => setPagination({ pageIndex: 0, pageSize: Number(value) })}
           >
-            {[...new Set([pageSize, 10, 25, 50])].sort((a, b) => a - b).map((size) => (
-              <option key={size} value={size}>
-                {size} / page
-              </option>
-            ))}
-          </select>
+            <SelectTrigger size="sm" aria-label="Rows per page">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectGroup>
+                {[...new Set([pageSize, 10, 25, 50])]
+                  .sort((a, b) => a - b)
+                  .map((size) => (
+                    <SelectItem key={size} value={String(size)}>
+                      {size} / page
+                    </SelectItem>
+                  ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
           <span>
             Page {pagination.pageIndex + 1} of {pageCount}
           </span>
