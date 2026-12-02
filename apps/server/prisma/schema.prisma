@@ -21,6 +21,8 @@ model User {
   treatmentsExecuted  TreatmentJadwal[]      @relation("TreatmentExecutor")
   treatmentsCancelled TreatmentJadwal[]      @relation("TreatmentCanceller")
   treatmentFlocks     TreatmentJadwalFlock[] @relation("TreatmentFlockExecutor")
+  pakanCreated        PerhitunganPakan[]     @relation("PakanCreator")
+  pakanExecuted       PerhitunganPakan[]     @relation("PakanExecutor")
 
   @@map("users")
 }
@@ -84,6 +86,7 @@ model Kandang {
   users     KandangUser[]
   flocks    Flock[]
   treatments Treatment[]
+  perhitunganPakan PerhitunganPakan[]
 
   @@index([strainId])
   @@map("kandangs")
@@ -108,6 +111,8 @@ model Flock {
   kandang   Kandang @relation(fields: [kandangId], references: [id], onDelete: Cascade)
   pipas      Pipa[]
   treatments TreatmentJadwalFlock[]
+  pakanItems PerhitunganPakanItem[]
+  sisaPakan  PemberianPakanSisaPakan[]
 
   @@index([kandangId])
   @@map("flocks")
@@ -119,6 +124,7 @@ model Pipa {
   nama      String @db.VarChar(120)
   kapasitas Int
   flock     Flock  @relation(fields: [flockId], references: [id], onDelete: Cascade)
+  pakanItems PerhitunganPakanItem[]
 
   @@index([flockId])
   @@map("pipas")
@@ -129,6 +135,7 @@ model JenisPakan {
   nama      String   @unique @db.VarChar(100)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+  perhitunganPakan PerhitunganPakan[]
 
   @@map("jenis_pakan")
 }
@@ -233,4 +240,70 @@ model TreatmentJadwalFlock {
   @@index([treatmentJadwalId])
   @@index([flockId])
   @@map("treatment_jadwal_flock")
+}
+
+// The three feed tables mirror md25_spms (without `peternakan_id`).
+
+/// One kandang on one day: the planned feeding.
+model PerhitunganPakan {
+  id                     Int       @id @default(autoincrement())
+  tanggal                DateTime  @map("tanggal_pemberian_pakan") @db.Date
+  /// Weeks.
+  umurAyam               Int       @map("umur_ayam")
+  /// Null until the app has login.
+  userCreatorId          Int?      @map("user_creator_id")
+  userExecutorId         Int?      @map("user_executor_id")
+  jenisPakanId           Int       @map("jenis_pakan_id")
+  kandangId              Int       @map("kandang_id")
+  proporsiPemberianPagi  Decimal   @map("proporsi_pemberian_pagi") @db.Decimal(8, 2)
+  proporsiPemberianSore  Decimal   @map("proporsi_pemberian_sore") @db.Decimal(8, 2)
+  waktuPemberianPagi     DateTime  @map("waktu_pemberian_pagi") @db.Time(0)
+  waktuPemberianSore     DateTime  @map("waktu_pemberian_sore") @db.Time(0)
+  catatan                String?   @db.Text
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
+  userCreator            User?     @relation("PakanCreator", fields: [userCreatorId], references: [id], onDelete: Restrict)
+  userExecutor           User?     @relation("PakanExecutor", fields: [userExecutorId], references: [id], onDelete: Restrict)
+  jenisPakan             JenisPakan @relation(fields: [jenisPakanId], references: [id], onDelete: Restrict)
+  kandang                Kandang   @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  items                  PerhitunganPakanItem[]
+  sisaPakan              PemberianPakanSisaPakan[]
+
+  @@unique([kandangId, tanggal])
+  @@index([tanggal])
+  @@map("perhitungan_pakan")
+}
+
+/// One pipa of a PerhitunganPakan. Kandang and date come from the header.
+model PerhitunganPakanItem {
+  id                    Int              @id @default(autoincrement())
+  perhitunganPakanId    Int              @map("perhitungan_pakan_id")
+  flockId               Int              @map("flock_id")
+  pipaId                Int              @map("pipe_id")
+  jumlahAyam            Int              @map("jumlah_ayam")
+  /// Grams.
+  pemberianPakanPerEkor Int              @map("pemberian_pakan_per_ekor")
+  createdAt             DateTime         @default(now()) @map("created_at")
+  updatedAt             DateTime         @updatedAt @map("updated_at")
+  perhitunganPakan      PerhitunganPakan @relation(fields: [perhitunganPakanId], references: [id], onDelete: Cascade)
+  flock                 Flock            @relation(fields: [flockId], references: [id], onDelete: Restrict)
+  pipa                  Pipa             @relation(fields: [pipaId], references: [id], onDelete: Restrict)
+
+  @@unique([perhitunganPakanId, pipaId])
+  @@map("perhitungan_pakan_item")
+}
+
+/// Leftover feed of one flock.
+model PemberianPakanSisaPakan {
+  id                  Int              @id @default(autoincrement())
+  perhitunganPakanId  Int              @map("perhitungan_pakan_id")
+  flockId             Int              @map("flock_id")
+  sisaPakanPerFlockKg Decimal          @map("sisa_pakan_per_flock_kg") @db.Decimal(10, 2)
+  createdAt           DateTime         @default(now()) @map("created_at")
+  updatedAt           DateTime         @updatedAt @map("updated_at")
+  perhitunganPakan    PerhitunganPakan @relation(fields: [perhitunganPakanId], references: [id], onDelete: Cascade)
+  flock               Flock            @relation(fields: [flockId], references: [id], onDelete: Restrict)
+
+  @@unique([perhitunganPakanId, flockId])
+  @@map("pemberian_pakan_sisa_pakan")
 }

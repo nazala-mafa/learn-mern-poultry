@@ -128,3 +128,40 @@ export type TreatmentMonth = {
   flocks: { id: number; nama: string }[];
   items: Treatment[];
 };
+
+/** One row of the feeding table: a kandang on a day. */
+export type PakanRow = {
+  id: number;
+  tanggal: string;
+  kandangId: number;
+  kandang: string;
+  jenisPakan: string;
+  pencatat: string | null;
+  pelaksana: string | null;
+  umurAyam: number;
+  jumlahAyam: number;
+  pemberianKg: number;
+  /** Null until the leftover is recorded, as are the realisation columns. */
+  sisaKg: number | null;
+  konsumsiKg: number | null;
+  perEkorRealisasi: number | null;
+  perEkorStandar: number | null;
+  perKandangStandarKg: number | null;
+};
+
+export type PakanItem = { flockId: number; flock: string; pipaId: number; pipa: string; jumlahAyam: number; perEkor: number };
+
+export type PakanDetail = PakanRow & {
+  jenisPakanId: number;
+  userCreatorId: number | null;
+  userExecutorId: number | null;
+  proporsiPagi: number;
+  proporsiSore: number;
+  waktuPagi: string;
+  waktuSore: string;
+  catatan: string | null;
+  items: PakanItem[];
+  sisa: { flockId: number; sisaKg: number }[];
+};
+
+export type PakanDraft = { umurAyam: number | null; items: PakanItem[] };

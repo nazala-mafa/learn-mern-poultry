@@ -223,6 +223,7 @@ export type KandangWhereInput = {
   users?: Prisma.KandangUserListRelationFilter
   flocks?: Prisma.FlockListRelationFilter
   treatments?: Prisma.TreatmentListRelationFilter
+  perhitunganPakan?: Prisma.PerhitunganPakanListRelationFilter
 }
 
 export type KandangOrderByWithRelationInput = {
@@ -234,6 +235,7 @@ export type KandangOrderByWithRelationInput = {
   users?: Prisma.KandangUserOrderByRelationAggregateInput
   flocks?: Prisma.FlockOrderByRelationAggregateInput
   treatments?: Prisma.TreatmentOrderByRelationAggregateInput
+  perhitunganPakan?: Prisma.PerhitunganPakanOrderByRelationAggregateInput
   _relevance?: Prisma.KandangOrderByRelevanceInput
 }
 
@@ -249,6 +251,7 @@ export type KandangWhereUniqueInput = Prisma.AtLeast<{
   users?: Prisma.KandangUserListRelationFilter
   flocks?: Prisma.FlockListRelationFilter
   treatments?: Prisma.TreatmentListRelationFilter
+  perhitunganPakan?: Prisma.PerhitunganPakanListRelationFilter
 }, "id">
 
 export type KandangOrderByWithAggregationInput = {
@@ -283,6 +286,7 @@ export type KandangCreateInput = {
   users?: Prisma.KandangUserCreateNestedManyWithoutKandangInput
   flocks?: Prisma.FlockCreateNestedManyWithoutKandangInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUncheckedCreateInput = {
@@ -294,6 +298,7 @@ export type KandangUncheckedCreateInput = {
   users?: Prisma.KandangUserUncheckedCreateNestedManyWithoutKandangInput
   flocks?: Prisma.FlockUncheckedCreateNestedManyWithoutKandangInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUpdateInput = {
@@ -304,6 +309,7 @@ export type KandangUpdateInput = {
   users?: Prisma.KandangUserUpdateManyWithoutKandangNestedInput
   flocks?: Prisma.FlockUpdateManyWithoutKandangNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangUncheckedUpdateInput = {
@@ -315,6 +321,7 @@ export type KandangUncheckedUpdateInput = {
   users?: Prisma.KandangUserUncheckedUpdateManyWithoutKandangNestedInput
   flocks?: Prisma.FlockUncheckedUpdateManyWithoutKandangNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangCreateManyInput = {
@@ -427,6 +434,20 @@ export type KandangUpdateOneRequiredWithoutTreatmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.KandangUpdateToOneWithWhereWithoutTreatmentsInput, Prisma.KandangUpdateWithoutTreatmentsInput>, Prisma.KandangUncheckedUpdateWithoutTreatmentsInput>
 }
 
+export type KandangCreateNestedOneWithoutPerhitunganPakanInput = {
+  create?: Prisma.XOR<Prisma.KandangCreateWithoutPerhitunganPakanInput, Prisma.KandangUncheckedCreateWithoutPerhitunganPakanInput>
+  connectOrCreate?: Prisma.KandangCreateOrConnectWithoutPerhitunganPakanInput
+  connect?: Prisma.KandangWhereUniqueInput
+}
+
+export type KandangUpdateOneRequiredWithoutPerhitunganPakanNestedInput = {
+  create?: Prisma.XOR<Prisma.KandangCreateWithoutPerhitunganPakanInput, Prisma.KandangUncheckedCreateWithoutPerhitunganPakanInput>
+  connectOrCreate?: Prisma.KandangCreateOrConnectWithoutPerhitunganPakanInput
+  upsert?: Prisma.KandangUpsertWithoutPerhitunganPakanInput
+  connect?: Prisma.KandangWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KandangUpdateToOneWithWhereWithoutPerhitunganPakanInput, Prisma.KandangUpdateWithoutPerhitunganPakanInput>, Prisma.KandangUncheckedUpdateWithoutPerhitunganPakanInput>
+}
+
 export type KandangCreateWithoutUsersInput = {
   strainId: number
   nama: string
@@ -434,6 +455,7 @@ export type KandangCreateWithoutUsersInput = {
   updatedAt?: Date | string
   flocks?: Prisma.FlockCreateNestedManyWithoutKandangInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUncheckedCreateWithoutUsersInput = {
@@ -444,6 +466,7 @@ export type KandangUncheckedCreateWithoutUsersInput = {
   updatedAt?: Date | string
   flocks?: Prisma.FlockUncheckedCreateNestedManyWithoutKandangInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutKandangInput
 }
 
 export type KandangCreateOrConnectWithoutUsersInput = {
@@ -469,6 +492,7 @@ export type KandangUpdateWithoutUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flocks?: Prisma.FlockUpdateManyWithoutKandangNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangUncheckedUpdateWithoutUsersInput = {
@@ -479,6 +503,7 @@ export type KandangUncheckedUpdateWithoutUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flocks?: Prisma.FlockUncheckedUpdateManyWithoutKandangNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangCreateWithoutFlocksInput = {
@@ -488,6 +513,7 @@ export type KandangCreateWithoutFlocksInput = {
   updatedAt?: Date | string
   users?: Prisma.KandangUserCreateNestedManyWithoutKandangInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUncheckedCreateWithoutFlocksInput = {
@@ -498,6 +524,7 @@ export type KandangUncheckedCreateWithoutFlocksInput = {
   updatedAt?: Date | string
   users?: Prisma.KandangUserUncheckedCreateNestedManyWithoutKandangInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutKandangInput
 }
 
 export type KandangCreateOrConnectWithoutFlocksInput = {
@@ -523,6 +550,7 @@ export type KandangUpdateWithoutFlocksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUpdateManyWithoutKandangNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangUncheckedUpdateWithoutFlocksInput = {
@@ -533,6 +561,7 @@ export type KandangUncheckedUpdateWithoutFlocksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUncheckedUpdateManyWithoutKandangNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangCreateWithoutTreatmentsInput = {
@@ -542,6 +571,7 @@ export type KandangCreateWithoutTreatmentsInput = {
   updatedAt?: Date | string
   users?: Prisma.KandangUserCreateNestedManyWithoutKandangInput
   flocks?: Prisma.FlockCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUncheckedCreateWithoutTreatmentsInput = {
@@ -552,6 +582,7 @@ export type KandangUncheckedCreateWithoutTreatmentsInput = {
   updatedAt?: Date | string
   users?: Prisma.KandangUserUncheckedCreateNestedManyWithoutKandangInput
   flocks?: Prisma.FlockUncheckedCreateNestedManyWithoutKandangInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutKandangInput
 }
 
 export type KandangCreateOrConnectWithoutTreatmentsInput = {
@@ -577,6 +608,7 @@ export type KandangUpdateWithoutTreatmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUpdateManyWithoutKandangNestedInput
   flocks?: Prisma.FlockUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangUncheckedUpdateWithoutTreatmentsInput = {
@@ -587,6 +619,65 @@ export type KandangUncheckedUpdateWithoutTreatmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUncheckedUpdateManyWithoutKandangNestedInput
   flocks?: Prisma.FlockUncheckedUpdateManyWithoutKandangNestedInput
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutKandangNestedInput
+}
+
+export type KandangCreateWithoutPerhitunganPakanInput = {
+  strainId: number
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.KandangUserCreateNestedManyWithoutKandangInput
+  flocks?: Prisma.FlockCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutKandangInput
+}
+
+export type KandangUncheckedCreateWithoutPerhitunganPakanInput = {
+  id?: number
+  strainId: number
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.KandangUserUncheckedCreateNestedManyWithoutKandangInput
+  flocks?: Prisma.FlockUncheckedCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutKandangInput
+}
+
+export type KandangCreateOrConnectWithoutPerhitunganPakanInput = {
+  where: Prisma.KandangWhereUniqueInput
+  create: Prisma.XOR<Prisma.KandangCreateWithoutPerhitunganPakanInput, Prisma.KandangUncheckedCreateWithoutPerhitunganPakanInput>
+}
+
+export type KandangUpsertWithoutPerhitunganPakanInput = {
+  update: Prisma.XOR<Prisma.KandangUpdateWithoutPerhitunganPakanInput, Prisma.KandangUncheckedUpdateWithoutPerhitunganPakanInput>
+  create: Prisma.XOR<Prisma.KandangCreateWithoutPerhitunganPakanInput, Prisma.KandangUncheckedCreateWithoutPerhitunganPakanInput>
+  where?: Prisma.KandangWhereInput
+}
+
+export type KandangUpdateToOneWithWhereWithoutPerhitunganPakanInput = {
+  where?: Prisma.KandangWhereInput
+  data: Prisma.XOR<Prisma.KandangUpdateWithoutPerhitunganPakanInput, Prisma.KandangUncheckedUpdateWithoutPerhitunganPakanInput>
+}
+
+export type KandangUpdateWithoutPerhitunganPakanInput = {
+  strainId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.KandangUserUpdateManyWithoutKandangNestedInput
+  flocks?: Prisma.FlockUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutKandangNestedInput
+}
+
+export type KandangUncheckedUpdateWithoutPerhitunganPakanInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  strainId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.KandangUserUncheckedUpdateManyWithoutKandangNestedInput
+  flocks?: Prisma.FlockUncheckedUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutKandangNestedInput
 }
 
 
@@ -598,12 +689,14 @@ export type KandangCountOutputType = {
   users: number
   flocks: number
   treatments: number
+  perhitunganPakan: number
 }
 
 export type KandangCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | KandangCountOutputTypeCountUsersArgs
   flocks?: boolean | KandangCountOutputTypeCountFlocksArgs
   treatments?: boolean | KandangCountOutputTypeCountTreatmentsArgs
+  perhitunganPakan?: boolean | KandangCountOutputTypeCountPerhitunganPakanArgs
 }
 
 /**
@@ -637,6 +730,13 @@ export type KandangCountOutputTypeCountTreatmentsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.TreatmentWhereInput
 }
 
+/**
+ * KandangCountOutputType without action
+ */
+export type KandangCountOutputTypeCountPerhitunganPakanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerhitunganPakanWhereInput
+}
+
 
 export type KandangSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -647,6 +747,7 @@ export type KandangSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   users?: boolean | Prisma.Kandang$usersArgs<ExtArgs>
   flocks?: boolean | Prisma.Kandang$flocksArgs<ExtArgs>
   treatments?: boolean | Prisma.Kandang$treatmentsArgs<ExtArgs>
+  perhitunganPakan?: boolean | Prisma.Kandang$perhitunganPakanArgs<ExtArgs>
   _count?: boolean | Prisma.KandangCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["kandang"]>
 
@@ -665,6 +766,7 @@ export type KandangInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   users?: boolean | Prisma.Kandang$usersArgs<ExtArgs>
   flocks?: boolean | Prisma.Kandang$flocksArgs<ExtArgs>
   treatments?: boolean | Prisma.Kandang$treatmentsArgs<ExtArgs>
+  perhitunganPakan?: boolean | Prisma.Kandang$perhitunganPakanArgs<ExtArgs>
   _count?: boolean | Prisma.KandangCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -674,6 +776,7 @@ export type $KandangPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     users: Prisma.$KandangUserPayload<ExtArgs>[]
     flocks: Prisma.$FlockPayload<ExtArgs>[]
     treatments: Prisma.$TreatmentPayload<ExtArgs>[]
+    perhitunganPakan: Prisma.$PerhitunganPakanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1027,6 +1130,7 @@ export interface Prisma__KandangClient<T, Null = never, ExtArgs extends runtime.
   users<T extends Prisma.Kandang$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kandang$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KandangUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   flocks<T extends Prisma.Kandang$flocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kandang$flocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   treatments<T extends Prisma.Kandang$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kandang$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  perhitunganPakan<T extends Prisma.Kandang$perhitunganPakanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kandang$perhitunganPakanArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerhitunganPakanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1478,6 +1582,30 @@ export type Kandang$treatmentsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.TreatmentScalarFieldEnum | Prisma.TreatmentScalarFieldEnum[]
+}
+
+/**
+ * Kandang.perhitunganPakan
+ */
+export type Kandang$perhitunganPakanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerhitunganPakan
+   */
+  select?: Prisma.PerhitunganPakanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerhitunganPakan
+   */
+  omit?: Prisma.PerhitunganPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerhitunganPakanInclude<ExtArgs> | null
+  where?: Prisma.PerhitunganPakanWhereInput
+  orderBy?: Prisma.PerhitunganPakanOrderByWithRelationInput | Prisma.PerhitunganPakanOrderByWithRelationInput[]
+  cursor?: Prisma.PerhitunganPakanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerhitunganPakanScalarFieldEnum | Prisma.PerhitunganPakanScalarFieldEnum[]
 }
 
 /**

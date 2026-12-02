@@ -48,6 +48,18 @@ import {
   treatmentStatusSchema,
   treatmentIdParamSchema,
 } from "../schemas/treatment.js";
+import {
+  duplicatePakanSchema,
+  pakanDetailSchema,
+  pakanDraftQuerySchema,
+  pakanDraftSchema,
+  pakanIdParamSchema,
+  pakanListQuerySchema,
+  pakanListSummarySchema,
+  pakanRowSchema,
+  perhitunganInputSchema,
+  sisaPakanInputSchema,
+} from "../schemas/pemberian-pakan.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -360,6 +372,35 @@ for (const [method, path, summary, request, status, schema] of [
     },
   });
 }
+
+const pakan = (method: "get" | "post" | "put" | "delete", path: string, summary: string, request: object, status: number, schema?: z.ZodType) =>
+  registry.registerPath({
+    method,
+    path: `/pemberian-pakan${path}`,
+    tags: ["Pemberian Pakan"],
+    summary,
+    request,
+    responses: {
+      [status]: schema ? json(schema, "Success") : { description: "Success" },
+      400: json(errorSchema, "Validation error"),
+      404: json(errorSchema, "Not found"),
+      409: json(errorSchema, "Kandang and date already used"),
+    },
+  });
+const pakanBody = (schema: z.ZodType) => ({
+  params: pakanIdParamSchema,
+  body: { required: true, content: { "application/json": { schema } } },
+});
+
+pakan("get", "", "List calculation, feeding, leftover and recap per kandang and day", { query: pakanListQuerySchema }, 200, listResponseSchema(pakanRowSchema, pakanListSummarySchema));
+pakan("get", "/draft", "Starting values of a new calculation", { query: pakanDraftQuerySchema }, 200, pakanDraftSchema);
+pakan("get", "/{id}", "Get one calculation with items and leftovers", { params: pakanIdParamSchema }, 200, pakanDetailSchema);
+pakan("post", "", "Create a calculation", { body: { required: true, content: { "application/json": { schema: perhitunganInputSchema } } } }, 201, pakanDetailSchema);
+pakan("put", "/{id}/perhitungan", "Edit the calculation", pakanBody(perhitunganInputSchema), 200, pakanDetailSchema);
+pakan("put", "/{id}/sisa", "Record feeding and leftover per flock", pakanBody(sisaPakanInputSchema), 200, pakanDetailSchema);
+pakan("delete", "/{id}/sisa", "Remove the recorded leftover", { params: pakanIdParamSchema }, 204);
+pakan("post", "/{id}/duplicate", "Copy a calculation to another date or kandang", pakanBody(duplicatePakanSchema), 201, pakanDetailSchema);
+pakan("delete", "/{id}", "Delete a calculation with its items and leftovers", { params: pakanIdParamSchema }, 204);
 
 export const openApiDocument = new OpenApiGeneratorV31(registry.definitions).generateDocument({
   openapi: "3.1.0",

@@ -66,7 +66,10 @@ export const ModelName = {
   CustomerAyamAfkir: 'CustomerAyamAfkir',
   Treatment: 'Treatment',
   TreatmentJadwal: 'TreatmentJadwal',
-  TreatmentJadwalFlock: 'TreatmentJadwalFlock'
+  TreatmentJadwalFlock: 'TreatmentJadwalFlock',
+  PerhitunganPakan: 'PerhitunganPakan',
+  PerhitunganPakanItem: 'PerhitunganPakanItem',
+  PemberianPakanSisaPakan: 'PemberianPakanSisaPakan'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -265,6 +268,52 @@ export const TreatmentJadwalFlockScalarFieldEnum = {
 export type TreatmentJadwalFlockScalarFieldEnum = (typeof TreatmentJadwalFlockScalarFieldEnum)[keyof typeof TreatmentJadwalFlockScalarFieldEnum]
 
 
+export const PerhitunganPakanScalarFieldEnum = {
+  id: 'id',
+  tanggal: 'tanggal',
+  umurAyam: 'umurAyam',
+  userCreatorId: 'userCreatorId',
+  userExecutorId: 'userExecutorId',
+  jenisPakanId: 'jenisPakanId',
+  kandangId: 'kandangId',
+  proporsiPemberianPagi: 'proporsiPemberianPagi',
+  proporsiPemberianSore: 'proporsiPemberianSore',
+  waktuPemberianPagi: 'waktuPemberianPagi',
+  waktuPemberianSore: 'waktuPemberianSore',
+  catatan: 'catatan',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PerhitunganPakanScalarFieldEnum = (typeof PerhitunganPakanScalarFieldEnum)[keyof typeof PerhitunganPakanScalarFieldEnum]
+
+
+export const PerhitunganPakanItemScalarFieldEnum = {
+  id: 'id',
+  perhitunganPakanId: 'perhitunganPakanId',
+  flockId: 'flockId',
+  pipaId: 'pipaId',
+  jumlahAyam: 'jumlahAyam',
+  pemberianPakanPerEkor: 'pemberianPakanPerEkor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PerhitunganPakanItemScalarFieldEnum = (typeof PerhitunganPakanItemScalarFieldEnum)[keyof typeof PerhitunganPakanItemScalarFieldEnum]
+
+
+export const PemberianPakanSisaPakanScalarFieldEnum = {
+  id: 'id',
+  perhitunganPakanId: 'perhitunganPakanId',
+  flockId: 'flockId',
+  sisaPakanPerFlockKg: 'sisaPakanPerFlockKg',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PemberianPakanSisaPakanScalarFieldEnum = (typeof PemberianPakanSisaPakanScalarFieldEnum)[keyof typeof PemberianPakanSisaPakanScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -371,4 +420,11 @@ export const TreatmentJadwalOrderByRelevanceFieldEnum = {
 } as const
 
 export type TreatmentJadwalOrderByRelevanceFieldEnum = (typeof TreatmentJadwalOrderByRelevanceFieldEnum)[keyof typeof TreatmentJadwalOrderByRelevanceFieldEnum]
+
+
+export const PerhitunganPakanOrderByRelevanceFieldEnum = {
+  catatan: 'catatan'
+} as const
+
+export type PerhitunganPakanOrderByRelevanceFieldEnum = (typeof PerhitunganPakanOrderByRelevanceFieldEnum)[keyof typeof PerhitunganPakanOrderByRelevanceFieldEnum]
 

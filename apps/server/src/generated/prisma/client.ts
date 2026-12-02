@@ -122,3 +122,18 @@ export type TreatmentJadwal = Prisma.TreatmentJadwalModel
  * 
  */
 export type TreatmentJadwalFlock = Prisma.TreatmentJadwalFlockModel
+/**
+ * Model PerhitunganPakan
+ * One kandang on one day: the planned feeding.
+ */
+export type PerhitunganPakan = Prisma.PerhitunganPakanModel
+/**
+ * Model PerhitunganPakanItem
+ * One pipa of a PerhitunganPakan. Kandang and date come from the header.
+ */
+export type PerhitunganPakanItem = Prisma.PerhitunganPakanItemModel
+/**
+ * Model PemberianPakanSisaPakan
+ * Leftover feed of one flock.
+ */
+export type PemberianPakanSisaPakan = Prisma.PemberianPakanSisaPakanModel

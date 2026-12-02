@@ -208,6 +208,7 @@ export type JenisPakanWhereInput = {
   nama?: Prisma.StringFilter<"JenisPakan"> | string
   createdAt?: Prisma.DateTimeFilter<"JenisPakan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"JenisPakan"> | Date | string
+  perhitunganPakan?: Prisma.PerhitunganPakanListRelationFilter
 }
 
 export type JenisPakanOrderByWithRelationInput = {
@@ -215,6 +216,7 @@ export type JenisPakanOrderByWithRelationInput = {
   nama?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  perhitunganPakan?: Prisma.PerhitunganPakanOrderByRelationAggregateInput
   _relevance?: Prisma.JenisPakanOrderByRelevanceInput
 }
 
@@ -226,6 +228,7 @@ export type JenisPakanWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.JenisPakanWhereInput | Prisma.JenisPakanWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"JenisPakan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"JenisPakan"> | Date | string
+  perhitunganPakan?: Prisma.PerhitunganPakanListRelationFilter
 }, "id" | "nama">
 
 export type JenisPakanOrderByWithAggregationInput = {
@@ -254,6 +257,7 @@ export type JenisPakanCreateInput = {
   nama: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  perhitunganPakan?: Prisma.PerhitunganPakanCreateNestedManyWithoutJenisPakanInput
 }
 
 export type JenisPakanUncheckedCreateInput = {
@@ -261,12 +265,14 @@ export type JenisPakanUncheckedCreateInput = {
   nama: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutJenisPakanInput
 }
 
 export type JenisPakanUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  perhitunganPakan?: Prisma.PerhitunganPakanUpdateManyWithoutJenisPakanNestedInput
 }
 
 export type JenisPakanUncheckedUpdateInput = {
@@ -274,6 +280,7 @@ export type JenisPakanUncheckedUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  perhitunganPakan?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutJenisPakanNestedInput
 }
 
 export type JenisPakanCreateManyInput = {
@@ -331,6 +338,96 @@ export type JenisPakanSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
+export type JenisPakanScalarRelationFilter = {
+  is?: Prisma.JenisPakanWhereInput
+  isNot?: Prisma.JenisPakanWhereInput
+}
+
+export type JenisPakanCreateNestedOneWithoutPerhitunganPakanInput = {
+  create?: Prisma.XOR<Prisma.JenisPakanCreateWithoutPerhitunganPakanInput, Prisma.JenisPakanUncheckedCreateWithoutPerhitunganPakanInput>
+  connectOrCreate?: Prisma.JenisPakanCreateOrConnectWithoutPerhitunganPakanInput
+  connect?: Prisma.JenisPakanWhereUniqueInput
+}
+
+export type JenisPakanUpdateOneRequiredWithoutPerhitunganPakanNestedInput = {
+  create?: Prisma.XOR<Prisma.JenisPakanCreateWithoutPerhitunganPakanInput, Prisma.JenisPakanUncheckedCreateWithoutPerhitunganPakanInput>
+  connectOrCreate?: Prisma.JenisPakanCreateOrConnectWithoutPerhitunganPakanInput
+  upsert?: Prisma.JenisPakanUpsertWithoutPerhitunganPakanInput
+  connect?: Prisma.JenisPakanWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JenisPakanUpdateToOneWithWhereWithoutPerhitunganPakanInput, Prisma.JenisPakanUpdateWithoutPerhitunganPakanInput>, Prisma.JenisPakanUncheckedUpdateWithoutPerhitunganPakanInput>
+}
+
+export type JenisPakanCreateWithoutPerhitunganPakanInput = {
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JenisPakanUncheckedCreateWithoutPerhitunganPakanInput = {
+  id?: number
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JenisPakanCreateOrConnectWithoutPerhitunganPakanInput = {
+  where: Prisma.JenisPakanWhereUniqueInput
+  create: Prisma.XOR<Prisma.JenisPakanCreateWithoutPerhitunganPakanInput, Prisma.JenisPakanUncheckedCreateWithoutPerhitunganPakanInput>
+}
+
+export type JenisPakanUpsertWithoutPerhitunganPakanInput = {
+  update: Prisma.XOR<Prisma.JenisPakanUpdateWithoutPerhitunganPakanInput, Prisma.JenisPakanUncheckedUpdateWithoutPerhitunganPakanInput>
+  create: Prisma.XOR<Prisma.JenisPakanCreateWithoutPerhitunganPakanInput, Prisma.JenisPakanUncheckedCreateWithoutPerhitunganPakanInput>
+  where?: Prisma.JenisPakanWhereInput
+}
+
+export type JenisPakanUpdateToOneWithWhereWithoutPerhitunganPakanInput = {
+  where?: Prisma.JenisPakanWhereInput
+  data: Prisma.XOR<Prisma.JenisPakanUpdateWithoutPerhitunganPakanInput, Prisma.JenisPakanUncheckedUpdateWithoutPerhitunganPakanInput>
+}
+
+export type JenisPakanUpdateWithoutPerhitunganPakanInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JenisPakanUncheckedUpdateWithoutPerhitunganPakanInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type JenisPakanCountOutputType
+ */
+
+export type JenisPakanCountOutputType = {
+  perhitunganPakan: number
+}
+
+export type JenisPakanCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  perhitunganPakan?: boolean | JenisPakanCountOutputTypeCountPerhitunganPakanArgs
+}
+
+/**
+ * JenisPakanCountOutputType without action
+ */
+export type JenisPakanCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JenisPakanCountOutputType
+   */
+  select?: Prisma.JenisPakanCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * JenisPakanCountOutputType without action
+ */
+export type JenisPakanCountOutputTypeCountPerhitunganPakanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerhitunganPakanWhereInput
+}
 
 
 export type JenisPakanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -338,6 +435,8 @@ export type JenisPakanSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   nama?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  perhitunganPakan?: boolean | Prisma.JenisPakan$perhitunganPakanArgs<ExtArgs>
+  _count?: boolean | Prisma.JenisPakanCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jenisPakan"]>
 
 
@@ -350,10 +449,16 @@ export type JenisPakanSelectScalar = {
 }
 
 export type JenisPakanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama" | "createdAt" | "updatedAt", ExtArgs["result"]["jenisPakan"]>
+export type JenisPakanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  perhitunganPakan?: boolean | Prisma.JenisPakan$perhitunganPakanArgs<ExtArgs>
+  _count?: boolean | Prisma.JenisPakanCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $JenisPakanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "JenisPakan"
-  objects: {}
+  objects: {
+    perhitunganPakan: Prisma.$PerhitunganPakanPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nama: string
@@ -699,6 +804,7 @@ readonly fields: JenisPakanFieldRefs;
  */
 export interface Prisma__JenisPakanClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  perhitunganPakan<T extends Prisma.JenisPakan$perhitunganPakanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JenisPakan$perhitunganPakanArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerhitunganPakanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -749,6 +855,10 @@ export type JenisPakanFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
+  /**
    * Filter, which JenisPakan to fetch.
    */
   where: Prisma.JenisPakanWhereUniqueInput
@@ -767,6 +877,10 @@ export type JenisPakanFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
+  /**
    * Filter, which JenisPakan to fetch.
    */
   where: Prisma.JenisPakanWhereUniqueInput
@@ -784,6 +898,10 @@ export type JenisPakanFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the JenisPakan
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
   /**
    * Filter, which JenisPakan to fetch.
    */
@@ -833,6 +951,10 @@ export type JenisPakanFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
+  /**
    * Filter, which JenisPakan to fetch.
    */
   where?: Prisma.JenisPakanWhereInput
@@ -880,6 +1002,10 @@ export type JenisPakanFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the JenisPakan
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
   /**
    * Filter, which JenisPakans to fetch.
    */
@@ -929,6 +1055,10 @@ export type JenisPakanCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
+  /**
    * The data needed to create a JenisPakan.
    */
   data: Prisma.XOR<Prisma.JenisPakanCreateInput, Prisma.JenisPakanUncheckedCreateInput>
@@ -957,6 +1087,10 @@ export type JenisPakanUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the JenisPakan
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
   /**
    * The data needed to update a JenisPakan.
    */
@@ -998,6 +1132,10 @@ export type JenisPakanUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
+  /**
    * The filter to search for the JenisPakan to update in case it exists.
    */
   where: Prisma.JenisPakanWhereUniqueInput
@@ -1024,6 +1162,10 @@ export type JenisPakanDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
+  /**
    * Filter which JenisPakan to delete.
    */
   where: Prisma.JenisPakanWhereUniqueInput
@@ -1044,6 +1186,30 @@ export type JenisPakanDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * JenisPakan.perhitunganPakan
+ */
+export type JenisPakan$perhitunganPakanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerhitunganPakan
+   */
+  select?: Prisma.PerhitunganPakanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerhitunganPakan
+   */
+  omit?: Prisma.PerhitunganPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerhitunganPakanInclude<ExtArgs> | null
+  where?: Prisma.PerhitunganPakanWhereInput
+  orderBy?: Prisma.PerhitunganPakanOrderByWithRelationInput | Prisma.PerhitunganPakanOrderByWithRelationInput[]
+  cursor?: Prisma.PerhitunganPakanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerhitunganPakanScalarFieldEnum | Prisma.PerhitunganPakanScalarFieldEnum[]
+}
+
+/**
  * JenisPakan without action
  */
 export type JenisPakanDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1055,4 +1221,8 @@ export type JenisPakanDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the JenisPakan
    */
   omit?: Prisma.JenisPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisPakanInclude<ExtArgs> | null
 }

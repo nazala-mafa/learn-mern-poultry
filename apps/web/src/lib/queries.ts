@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
+import { api, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
@@ -85,4 +85,28 @@ export const useTreatmentMonth = (kandangId: number, bulan: string) =>
   useQuery({
     queryKey: ["treatment", kandangId, bulan],
     queryFn: async () => (await api.get<TreatmentMonth>(`/treatments/calendar/${kandangId}/${bulan}`)).data,
+  });
+
+// Every feeding query starts with "pakan", so one invalidation refreshes list and forms.
+export const usePakanList = (params: Record<string, string | number>) =>
+  useQuery({
+    queryKey: ["pakan", "list", params],
+    queryFn: async () => (await api.get<ListResponse<PakanRow, { total: number }>>("/pemberian-pakan", { params })).data,
+    placeholderData: keepPreviousData,
+  });
+
+export const usePakan = (id: number | undefined) =>
+  useQuery({
+    queryKey: ["pakan", id],
+    queryFn: async () => (await api.get<PakanDetail>(`/pemberian-pakan/${id}`)).data,
+    enabled: id !== undefined,
+    // A background refetch must not replace what the user is typing.
+    refetchOnWindowFocus: false,
+  });
+
+export const usePakanDraft = (kandangId: number | undefined, tanggal: string) =>
+  useQuery({
+    queryKey: ["pakan", "draft", kandangId, tanggal],
+    queryFn: async () => (await api.get<PakanDraft>("/pemberian-pakan/draft", { params: { kandangId, tanggal } })).data,
+    enabled: kandangId !== undefined && tanggal !== "",
   });

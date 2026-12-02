@@ -238,6 +238,8 @@ export type UserWhereInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalListRelationFilter
   treatmentsCancelled?: Prisma.TreatmentJadwalListRelationFilter
   treatmentFlocks?: Prisma.TreatmentJadwalFlockListRelationFilter
+  pakanCreated?: Prisma.PerhitunganPakanListRelationFilter
+  pakanExecuted?: Prisma.PerhitunganPakanListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -254,6 +256,8 @@ export type UserOrderByWithRelationInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalOrderByRelationAggregateInput
   treatmentsCancelled?: Prisma.TreatmentJadwalOrderByRelationAggregateInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockOrderByRelationAggregateInput
+  pakanCreated?: Prisma.PerhitunganPakanOrderByRelationAggregateInput
+  pakanExecuted?: Prisma.PerhitunganPakanOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -274,6 +278,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   treatmentsExecuted?: Prisma.TreatmentJadwalListRelationFilter
   treatmentsCancelled?: Prisma.TreatmentJadwalListRelationFilter
   treatmentFlocks?: Prisma.TreatmentJadwalFlockListRelationFilter
+  pakanCreated?: Prisma.PerhitunganPakanListRelationFilter
+  pakanExecuted?: Prisma.PerhitunganPakanListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -317,6 +323,8 @@ export type UserCreateInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -333,6 +341,8 @@ export type UserUncheckedCreateInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUpdateInput = {
@@ -348,6 +358,8 @@ export type UserUpdateInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -364,6 +376,8 @@ export type UserUncheckedUpdateInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -561,6 +575,38 @@ export type UserUpdateOneWithoutTreatmentFlocksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTreatmentFlocksInput, Prisma.UserUpdateWithoutTreatmentFlocksInput>, Prisma.UserUncheckedUpdateWithoutTreatmentFlocksInput>
 }
 
+export type UserCreateNestedOneWithoutPakanCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPakanCreatedInput, Prisma.UserUncheckedCreateWithoutPakanCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPakanCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPakanExecutedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPakanExecutedInput, Prisma.UserUncheckedCreateWithoutPakanExecutedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPakanExecutedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutPakanCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPakanCreatedInput, Prisma.UserUncheckedCreateWithoutPakanCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPakanCreatedInput
+  upsert?: Prisma.UserUpsertWithoutPakanCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPakanCreatedInput, Prisma.UserUpdateWithoutPakanCreatedInput>, Prisma.UserUncheckedUpdateWithoutPakanCreatedInput>
+}
+
+export type UserUpdateOneWithoutPakanExecutedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPakanExecutedInput, Prisma.UserUncheckedCreateWithoutPakanExecutedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPakanExecutedInput
+  upsert?: Prisma.UserUpsertWithoutPakanExecutedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPakanExecutedInput, Prisma.UserUpdateWithoutPakanExecutedInput>, Prisma.UserUncheckedUpdateWithoutPakanExecutedInput>
+}
+
 export type UserCreateWithoutRolesInput = {
   email: string
   name?: string | null
@@ -573,6 +619,8 @@ export type UserCreateWithoutRolesInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -588,6 +636,8 @@ export type UserUncheckedCreateWithoutRolesInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -618,6 +668,8 @@ export type UserUpdateWithoutRolesInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -633,6 +685,8 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserCreateWithoutKandangsInput = {
@@ -647,6 +701,8 @@ export type UserCreateWithoutKandangsInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUncheckedCreateWithoutKandangsInput = {
@@ -662,6 +718,8 @@ export type UserUncheckedCreateWithoutKandangsInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserCreateOrConnectWithoutKandangsInput = {
@@ -692,6 +750,8 @@ export type UserUpdateWithoutKandangsInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutKandangsInput = {
@@ -707,6 +767,8 @@ export type UserUncheckedUpdateWithoutKandangsInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserCreateWithoutTreatmentsCreatedInput = {
@@ -721,6 +783,8 @@ export type UserCreateWithoutTreatmentsCreatedInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUncheckedCreateWithoutTreatmentsCreatedInput = {
@@ -736,6 +800,8 @@ export type UserUncheckedCreateWithoutTreatmentsCreatedInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserCreateOrConnectWithoutTreatmentsCreatedInput = {
@@ -766,6 +832,8 @@ export type UserUpdateWithoutTreatmentsCreatedInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTreatmentsCreatedInput = {
@@ -781,6 +849,8 @@ export type UserUncheckedUpdateWithoutTreatmentsCreatedInput = {
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserCreateWithoutTreatmentsExecutedInput = {
@@ -795,6 +865,8 @@ export type UserCreateWithoutTreatmentsExecutedInput = {
   treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
   treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUncheckedCreateWithoutTreatmentsExecutedInput = {
@@ -810,6 +882,8 @@ export type UserUncheckedCreateWithoutTreatmentsExecutedInput = {
   treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserCreateOrConnectWithoutTreatmentsExecutedInput = {
@@ -829,6 +903,8 @@ export type UserCreateWithoutTreatmentsCancelledInput = {
   treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
   treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUncheckedCreateWithoutTreatmentsCancelledInput = {
@@ -844,6 +920,8 @@ export type UserUncheckedCreateWithoutTreatmentsCancelledInput = {
   treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserCreateOrConnectWithoutTreatmentsCancelledInput = {
@@ -874,6 +952,8 @@ export type UserUpdateWithoutTreatmentsExecutedInput = {
   treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTreatmentsExecutedInput = {
@@ -889,6 +969,8 @@ export type UserUncheckedUpdateWithoutTreatmentsExecutedInput = {
   treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUpsertWithoutTreatmentsCancelledInput = {
@@ -914,6 +996,8 @@ export type UserUpdateWithoutTreatmentsCancelledInput = {
   treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
   treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTreatmentsCancelledInput = {
@@ -929,6 +1013,8 @@ export type UserUncheckedUpdateWithoutTreatmentsCancelledInput = {
   treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
   treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserCreateWithoutTreatmentFlocksInput = {
@@ -943,6 +1029,8 @@ export type UserCreateWithoutTreatmentFlocksInput = {
   treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
   treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserUncheckedCreateWithoutTreatmentFlocksInput = {
@@ -958,6 +1046,8 @@ export type UserUncheckedCreateWithoutTreatmentFlocksInput = {
   treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
 }
 
 export type UserCreateOrConnectWithoutTreatmentFlocksInput = {
@@ -988,6 +1078,8 @@ export type UserUpdateWithoutTreatmentFlocksInput = {
   treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
   treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTreatmentFlocksInput = {
@@ -1003,6 +1095,172 @@ export type UserUncheckedUpdateWithoutTreatmentFlocksInput = {
   treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
   treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
   treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
+}
+
+export type UserCreateWithoutPakanCreatedInput = {
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanExecuted?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserExecutorInput
+}
+
+export type UserUncheckedCreateWithoutPakanCreatedInput = {
+  id?: number
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserExecutorInput
+}
+
+export type UserCreateOrConnectWithoutPakanCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPakanCreatedInput, Prisma.UserUncheckedCreateWithoutPakanCreatedInput>
+}
+
+export type UserCreateWithoutPakanExecutedInput = {
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanCreateNestedManyWithoutUserCreatorInput
+}
+
+export type UserUncheckedCreateWithoutPakanExecutedInput = {
+  id?: number
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedCreateNestedManyWithoutUserCreatorInput
+}
+
+export type UserCreateOrConnectWithoutPakanExecutedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPakanExecutedInput, Prisma.UserUncheckedCreateWithoutPakanExecutedInput>
+}
+
+export type UserUpsertWithoutPakanCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPakanCreatedInput, Prisma.UserUncheckedUpdateWithoutPakanCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPakanCreatedInput, Prisma.UserUncheckedCreateWithoutPakanCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPakanCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPakanCreatedInput, Prisma.UserUncheckedUpdateWithoutPakanCreatedInput>
+}
+
+export type UserUpdateWithoutPakanCreatedInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUpdateManyWithoutUserExecutorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPakanCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanExecuted?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserExecutorNestedInput
+}
+
+export type UserUpsertWithoutPakanExecutedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPakanExecutedInput, Prisma.UserUncheckedUpdateWithoutPakanExecutedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPakanExecutedInput, Prisma.UserUncheckedCreateWithoutPakanExecutedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPakanExecutedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPakanExecutedInput, Prisma.UserUncheckedUpdateWithoutPakanExecutedInput>
+}
+
+export type UserUpdateWithoutPakanExecutedInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUpdateManyWithoutUserCreatorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPakanExecutedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+  pakanCreated?: Prisma.PerhitunganPakanUncheckedUpdateManyWithoutUserCreatorNestedInput
 }
 
 
@@ -1017,6 +1275,8 @@ export type UserCountOutputType = {
   treatmentsExecuted: number
   treatmentsCancelled: number
   treatmentFlocks: number
+  pakanCreated: number
+  pakanExecuted: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1026,6 +1286,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   treatmentsExecuted?: boolean | UserCountOutputTypeCountTreatmentsExecutedArgs
   treatmentsCancelled?: boolean | UserCountOutputTypeCountTreatmentsCancelledArgs
   treatmentFlocks?: boolean | UserCountOutputTypeCountTreatmentFlocksArgs
+  pakanCreated?: boolean | UserCountOutputTypeCountPakanCreatedArgs
+  pakanExecuted?: boolean | UserCountOutputTypeCountPakanExecutedArgs
 }
 
 /**
@@ -1080,6 +1342,20 @@ export type UserCountOutputTypeCountTreatmentFlocksArgs<ExtArgs extends runtime.
   where?: Prisma.TreatmentJadwalFlockWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPakanCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerhitunganPakanWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPakanExecutedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerhitunganPakanWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1095,6 +1371,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   treatmentsExecuted?: boolean | Prisma.User$treatmentsExecutedArgs<ExtArgs>
   treatmentsCancelled?: boolean | Prisma.User$treatmentsCancelledArgs<ExtArgs>
   treatmentFlocks?: boolean | Prisma.User$treatmentFlocksArgs<ExtArgs>
+  pakanCreated?: boolean | Prisma.User$pakanCreatedArgs<ExtArgs>
+  pakanExecuted?: boolean | Prisma.User$pakanExecutedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1118,6 +1396,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   treatmentsExecuted?: boolean | Prisma.User$treatmentsExecutedArgs<ExtArgs>
   treatmentsCancelled?: boolean | Prisma.User$treatmentsCancelledArgs<ExtArgs>
   treatmentFlocks?: boolean | Prisma.User$treatmentFlocksArgs<ExtArgs>
+  pakanCreated?: boolean | Prisma.User$pakanCreatedArgs<ExtArgs>
+  pakanExecuted?: boolean | Prisma.User$pakanExecutedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1130,6 +1410,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     treatmentsExecuted: Prisma.$TreatmentJadwalPayload<ExtArgs>[]
     treatmentsCancelled: Prisma.$TreatmentJadwalPayload<ExtArgs>[]
     treatmentFlocks: Prisma.$TreatmentJadwalFlockPayload<ExtArgs>[]
+    pakanCreated: Prisma.$PerhitunganPakanPayload<ExtArgs>[]
+    pakanExecuted: Prisma.$PerhitunganPakanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1485,6 +1767,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   treatmentsExecuted<T extends Prisma.User$treatmentsExecutedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$treatmentsExecutedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   treatmentsCancelled<T extends Prisma.User$treatmentsCancelledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$treatmentsCancelledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   treatmentFlocks<T extends Prisma.User$treatmentFlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$treatmentFlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalFlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pakanCreated<T extends Prisma.User$pakanCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pakanCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerhitunganPakanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pakanExecuted<T extends Prisma.User$pakanExecutedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pakanExecutedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerhitunganPakanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2010,6 +2294,54 @@ export type User$treatmentFlocksArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.TreatmentJadwalFlockScalarFieldEnum | Prisma.TreatmentJadwalFlockScalarFieldEnum[]
+}
+
+/**
+ * User.pakanCreated
+ */
+export type User$pakanCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerhitunganPakan
+   */
+  select?: Prisma.PerhitunganPakanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerhitunganPakan
+   */
+  omit?: Prisma.PerhitunganPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerhitunganPakanInclude<ExtArgs> | null
+  where?: Prisma.PerhitunganPakanWhereInput
+  orderBy?: Prisma.PerhitunganPakanOrderByWithRelationInput | Prisma.PerhitunganPakanOrderByWithRelationInput[]
+  cursor?: Prisma.PerhitunganPakanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerhitunganPakanScalarFieldEnum | Prisma.PerhitunganPakanScalarFieldEnum[]
+}
+
+/**
+ * User.pakanExecuted
+ */
+export type User$pakanExecutedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerhitunganPakan
+   */
+  select?: Prisma.PerhitunganPakanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerhitunganPakan
+   */
+  omit?: Prisma.PerhitunganPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerhitunganPakanInclude<ExtArgs> | null
+  where?: Prisma.PerhitunganPakanWhereInput
+  orderBy?: Prisma.PerhitunganPakanOrderByWithRelationInput | Prisma.PerhitunganPakanOrderByWithRelationInput[]
+  cursor?: Prisma.PerhitunganPakanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerhitunganPakanScalarFieldEnum | Prisma.PerhitunganPakanScalarFieldEnum[]
 }
 
 /**
