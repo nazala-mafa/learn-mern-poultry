@@ -1,0 +1,41 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useHealth, useRoles, useUsers } from "@/lib/queries";
+
+export function DashboardPage() {
+  const health = useHealth();
+  const users = useUsers();
+  const roles = useRoles();
+
+  const stats = [
+    { label: "Users", value: users.data?.length ?? "—", href: "#/users" },
+    { label: "Roles", value: roles.data?.length ?? "—", href: "#/roles" },
+    {
+      label: "API",
+      value: health.isLoading ? "Checking…" : health.isError ? "Offline" : (health.data?.status ?? "—"),
+    },
+    { label: "Database", value: health.data?.db ?? "—" },
+  ];
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {stats.map((stat) => {
+        const card = (
+          <Card className="h-full">
+            <CardHeader>
+              <CardDescription>{stat.label}</CardDescription>
+              <CardTitle className="text-3xl tabular-nums">{stat.value}</CardTitle>
+            </CardHeader>
+            {stat.href ? <CardContent className="text-muted-foreground text-sm">View details →</CardContent> : null}
+          </Card>
+        );
+        return stat.href ? (
+          <a key={stat.label} href={stat.href}>
+            {card}
+          </a>
+        ) : (
+          <div key={stat.label}>{card}</div>
+        );
+      })}
+    </div>
+  );
+}
