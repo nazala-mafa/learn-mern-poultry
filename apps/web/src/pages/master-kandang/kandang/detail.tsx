@@ -15,7 +15,7 @@ type Flock = KandangDetail["flocks"][number];
 
 function FlockForm({ kandangId, flock, onClose }: { kandangId: number; flock: Flock | null; onClose: () => void }) {
   const [nama, setNama] = useState(flock?.nama ?? "");
-  const url = `/kandang/${kandangId}/flocks`;
+  const url = `/master-kandang/kandang/${kandangId}/flocks`;
   return (
     <SaveModal
       onClose={onClose}
@@ -44,7 +44,7 @@ export function KandangDetailPage({ id }: { id: number }) {
     <>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" asChild>
-          <a href="#/kandang">Kembali</a>
+          <a href="#/master-kandang/kandang">Kembali</a>
         </Button>
         <Button variant="outline" className="ml-auto" onClick={() => edit.open()}>
           Edit
@@ -83,7 +83,7 @@ export function KandangDetailPage({ id }: { id: number }) {
                   <TableCell>{flock.nama}</TableCell>
                   <TableCell className="flex justify-end gap-1">
                     <Button size="icon-sm" variant="ghost" asChild>
-                      <a href={`#/kandang/${id}/flock/${flock.id}`} aria-label={`Detail ${flock.nama}`} title="Detail">
+                      <a href={`#/master-kandang/kandang/${id}/flock/${flock.id}`} aria-label={`Detail ${flock.nama}`} title="Detail">
                         <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
                       </a>
                     </Button>

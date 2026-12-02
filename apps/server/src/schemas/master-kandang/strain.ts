@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { listQuerySchema } from "./list.js";
+import { listQuerySchema } from "../list.js";
 
 export const strainSchema = z
   .object({ id: z.int().meta({ example: 1 }), name: z.string().meta({ example: "Lohmann" }) })

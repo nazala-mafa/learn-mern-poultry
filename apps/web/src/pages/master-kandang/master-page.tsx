@@ -8,7 +8,7 @@ import { toParams, useClampPage, useTableQuery } from "@/lib/table-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/data-table";
-import { SaveModal, useModal } from "@/pages/kandang/shared";
+import { SaveModal, useModal } from "./kandang/shared";
 
 type MasterPageProps<TItem extends Master> = {
   /** API path and query key, e.g. `jenis-pakan`. */
@@ -84,7 +84,7 @@ export function MasterPage<TItem extends Master>({
           title={`Hapus ${title}`}
           description={`Hapus ${deleting.nama}? Tindakan ini tidak dapat dibatalkan.`}
           successMessage="Data dihapus"
-          save={() => api.delete(`/${resource}/${deleting.id}`)}
+          save={() => api.delete(`/master-kandang/${resource}/${deleting.id}`)}
         />
       )}
     </Card>

@@ -6,7 +6,7 @@ import { api, type CustomerAyamAfkir } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
-import { SaveModal } from "@/pages/kandang/shared";
+import { SaveModal } from "./kandang/shared";
 import { MasterPage } from "./master-page";
 
 const RESOURCE = "customer-ayam-afkir";
@@ -75,7 +75,7 @@ function CustomerForm({ item, onClose }: { item: CustomerAyamAfkir | null; onClo
       onClose={onClose}
       title={`${item ? "Edit" : "Tambah"} Customer Ayam Afkir`}
       successMessage="Data disimpan"
-      save={() => (item ? api.patch(`/${RESOURCE}/${item.id}`, values) : api.post(`/${RESOURCE}`, values))}
+      save={() => (item ? api.patch(`/master-kandang/${RESOURCE}/${item.id}`, values) : api.post(`/master-kandang/${RESOURCE}`, values))}
     >
       {field("nama", "Nama", 100)}
       {field("telepon", "Telepon / WhatsApp", 20)}

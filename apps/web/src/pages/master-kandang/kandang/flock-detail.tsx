@@ -56,7 +56,7 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
   const rename = useModal<never>();
   const form = useModal<Pipa>();
   const remove = useModal<Pipa>();
-  const url = `/kandang/${kandangId}/flocks/${flockId}`;
+  const url = `/master-kandang/kandang/${kandangId}/flocks/${flockId}`;
 
   if (!flock) return <p className="text-muted-foreground">{isError ? "Gagal memuat flock." : "Loading…"}</p>;
 
@@ -66,7 +66,7 @@ export function FlockDetailPage({ kandangId, flockId }: { kandangId: number; flo
     <>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" asChild>
-          <a href={`#/kandang/${kandangId}`}>Kembali</a>
+          <a href={`#/master-kandang/kandang/${kandangId}`}>Kembali</a>
         </Button>
         <Button variant="outline" className="ml-auto" onClick={() => rename.open()}>
           Edit

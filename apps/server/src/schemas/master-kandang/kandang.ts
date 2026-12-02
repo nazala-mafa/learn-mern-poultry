@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { listQuerySchema } from "./list.js";
+import { listQuerySchema } from "../list.js";
 import { strainSchema } from "./strain.js";
 
 const id = z.coerce.number().int().positive().meta({ example: 1 });

@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { prisma } from "../lib/prisma.js";
-import { generateFlocks } from "../lib/generate-flocks.js";
-import { toListResponse, toPageArgs } from "../lib/list.js";
-import { strainsById } from "../lib/spms-strains.js";
+import { prisma } from "../../lib/prisma.js";
+import { generateFlocks } from "../../lib/generate-flocks.js";
+import { toListResponse, toPageArgs } from "../../lib/list.js";
+import { strainsById } from "../../lib/spms-strains.js";
 import {
   createKandangSchema,
   flockInputSchema,
@@ -12,7 +12,7 @@ import {
   pipaInputSchema,
   pipaParamSchema,
   updateKandangSchema,
-} from "../schemas/kandang.js";
+} from "../../schemas/master-kandang/kandang.js";
 
 const include = {
   users: { select: { user: { select: { id: true, name: true, email: true } } } },

@@ -3,7 +3,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { api, type Master } from "@/lib/api";
 import { FormField } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
-import { SaveModal } from "@/pages/kandang/shared";
+import { SaveModal } from "./kandang/shared";
 import { MasterPage } from "./master-page";
 
 const tableOptions = { sortable: ["nama", "createdAt"], filters: [] };
@@ -26,7 +26,7 @@ function NameForm({ resource, title, item, onClose }: { resource: string; title:
       onClose={onClose}
       title={`${item ? "Edit" : "Tambah"} ${title}`}
       successMessage="Data disimpan"
-      save={() => (item ? api.patch(`/${resource}/${item.id}`, { nama }) : api.post(`/${resource}`, { nama }))}
+      save={() => (item ? api.patch(`/master-kandang/${resource}/${item.id}`, { nama }) : api.post(`/master-kandang/${resource}`, { nama }))}
     >
       <FormField label="Nama" htmlFor="nama">
         <Input id="nama" required maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} />

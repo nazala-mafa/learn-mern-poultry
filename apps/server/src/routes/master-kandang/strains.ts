@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { env } from "../config/env.js";
-import { Prisma } from "../generated/prisma/client.js";
-import { toListResponse, toPageArgs } from "../lib/list.js";
-import { prisma } from "../lib/prisma.js";
-import { strainIdParamSchema, strainListQuerySchema, type StrainMetric } from "../schemas/strain.js";
+import { env } from "../../config/env.js";
+import { Prisma } from "../../generated/prisma/client.js";
+import { toListResponse, toPageArgs } from "../../lib/list.js";
+import { prisma } from "../../lib/prisma.js";
+import { strainIdParamSchema, strainListQuerySchema, type StrainMetric } from "../../schemas/master-kandang/strain.js";
 
 // Read-only: the tables belong to another app, so they are queried directly and are not part of
 // the Prisma schema (migrations must never touch them). The database name is validated in env.ts.

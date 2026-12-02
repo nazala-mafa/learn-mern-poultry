@@ -32,13 +32,13 @@ export const usePermissions = () =>
 export const useStrains = () =>
   useQuery({
     queryKey: ["strains"],
-    queryFn: async () => (await api.get<ListResponse<Strain, { total: number }>>("/strains")).data,
+    queryFn: async () => (await api.get<ListResponse<Strain, { total: number }>>("/master-kandang/strains")).data,
   });
 
 export const useStrainMetrics = (id: number | undefined) =>
   useQuery({
     queryKey: ["strains", id, "metrics"],
-    queryFn: async () => (await api.get<StrainMetric[]>(`/strains/${id}/metrics`)).data,
+    queryFn: async () => (await api.get<StrainMetric[]>(`/master-kandang/strains/${id}/metrics`)).data,
     enabled: id !== undefined,
   });
 
@@ -46,20 +46,20 @@ export const useStrainMetrics = (id: number | undefined) =>
 export const useKandangList = (params: Record<string, string | number>) =>
   useQuery({
     queryKey: ["kandang", "list", params],
-    queryFn: async () => (await api.get<ListResponse<Kandang, KandangListSummary>>("/kandang", { params })).data,
+    queryFn: async () => (await api.get<ListResponse<Kandang, KandangListSummary>>("/master-kandang/kandang", { params })).data,
     placeholderData: keepPreviousData,
   });
 
 export const useKandang = (id: number) =>
   useQuery({
     queryKey: ["kandang", id],
-    queryFn: async () => (await api.get<KandangDetail>(`/kandang/${id}`)).data,
+    queryFn: async () => (await api.get<KandangDetail>(`/master-kandang/kandang/${id}`)).data,
   });
 
 export const useFlock = (kandangId: number, flockId: number) =>
   useQuery({
     queryKey: ["kandang", kandangId, "flock", flockId],
-    queryFn: async () => (await api.get<FlockDetail>(`/kandang/${kandangId}/flocks/${flockId}`)).data,
+    queryFn: async () => (await api.get<FlockDetail>(`/master-kandang/kandang/${kandangId}/flocks/${flockId}`)).data,
   });
 
 /** List of a master data resource, e.g. `jenis-pakan`. */
@@ -69,6 +69,6 @@ export const useMasterList = <TItem, TSummary = { total: number }>(
 ) =>
   useQuery({
     queryKey: [resource, params],
-    queryFn: async () => (await api.get<ListResponse<TItem, TSummary>>(`/${resource}`, { params })).data,
+    queryFn: async () => (await api.get<ListResponse<TItem, TSummary>>(`/master-kandang/${resource}`, { params })).data,
     placeholderData: keepPreviousData,
   });

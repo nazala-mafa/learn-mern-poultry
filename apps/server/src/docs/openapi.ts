@@ -22,7 +22,7 @@ import {
   pipaInputSchema,
   pipaParamSchema,
   updateKandangSchema,
-} from "../schemas/kandang.js";
+} from "../schemas/master-kandang/kandang.js";
 import { listResponseSchema } from "../schemas/list.js";
 import {
   customerInputSchema,
@@ -34,7 +34,7 @@ import {
   masterListQuerySchema,
   masterListSummarySchema,
   masterSchema,
-} from "../schemas/master.js";
+} from "../schemas/master-kandang/master.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -51,7 +51,7 @@ import {
   strainListSummarySchema,
   strainMetricSchema,
   strainSchema,
-} from "../schemas/strain.js";
+} from "../schemas/master-kandang/strain.js";
 
 const registry = new OpenAPIRegistry();
 
@@ -74,6 +74,9 @@ const json = <T extends z.ZodType>(schema: T, description: string) => ({
   description,
   content: { "application/json": { schema } },
 });
+
+/** Swagger UI has no nested tags, so the menu group is a shared prefix. */
+const masterKandangTag = (menu: string) => `Master Data Kandang - ${menu}`;
 
 registry.registerPath({
   method: "get",
@@ -231,8 +234,8 @@ registry.registerPath({
 
 registry.registerPath({
   method: "get",
-  path: "/strains",
-  tags: ["Strains"],
+  path: "/master-kandang/strains",
+  tags: [masterKandangTag("Strain Ayam")],
   summary: "List chicken strains (read-only, from the SPMS database)",
   description: "Returns every strain unless `page` or `perPage` is sent.",
   request: { query: strainListQuerySchema },
@@ -244,8 +247,8 @@ registry.registerPath({
 
 registry.registerPath({
   method: "get",
-  path: "/strains/{id}/metrics",
-  tags: ["Strains"],
+  path: "/master-kandang/strains/{id}/metrics",
+  tags: [masterKandangTag("Strain Ayam")],
   summary: "Standard metrics of a strain per week of age",
   request: { params: strainIdParamSchema },
   responses: {
@@ -267,7 +270,7 @@ const kandangPath = (
   registry.registerPath({
     method,
     path,
-    tags: ["Kandang"],
+    tags: [masterKandangTag("Kandang")],
     summary,
     request,
     responses: {
@@ -277,33 +280,33 @@ const kandangPath = (
     },
   });
 
-kandangPath("get", "/kandang", "List kandang", { query: kandangListQuerySchema }, 200,
+kandangPath("get", "/master-kandang/kandang", "List kandang", { query: kandangListQuerySchema }, 200,
   listResponseSchema(kandangSchema, kandangListSummarySchema));
-kandangPath("post", "/kandang", "Create a kandang, optionally generating flocks and pipa",
+kandangPath("post", "/master-kandang/kandang", "Create a kandang, optionally generating flocks and pipa",
   { body: body(createKandangSchema) }, 201, kandangDetailSchema);
-kandangPath("get", "/kandang/{id}", "Get a kandang with its flocks", { params: idParamSchema }, 200, kandangDetailSchema);
-kandangPath("patch", "/kandang/{id}", "Update a kandang",
+kandangPath("get", "/master-kandang/kandang/{id}", "Get a kandang with its flocks", { params: idParamSchema }, 200, kandangDetailSchema);
+kandangPath("patch", "/master-kandang/kandang/{id}", "Update a kandang",
   { params: idParamSchema, body: body(updateKandangSchema) }, 200, kandangDetailSchema);
-kandangPath("post", "/kandang/{id}/flocks", "Add a flock",
+kandangPath("post", "/master-kandang/kandang/{id}/flocks", "Add a flock",
   { params: idParamSchema, body: body(flockInputSchema) }, 201);
-kandangPath("get", "/kandang/{id}/flocks/{flockId}", "Get a flock with its pipa",
+kandangPath("get", "/master-kandang/kandang/{id}/flocks/{flockId}", "Get a flock with its pipa",
   { params: flockParamSchema }, 200, flockDetailSchema);
-kandangPath("patch", "/kandang/{id}/flocks/{flockId}", "Rename a flock",
+kandangPath("patch", "/master-kandang/kandang/{id}/flocks/{flockId}", "Rename a flock",
   { params: flockParamSchema, body: body(flockInputSchema) }, 204);
-kandangPath("post", "/kandang/{id}/flocks/{flockId}/pipas", "Add a pipa",
+kandangPath("post", "/master-kandang/kandang/{id}/flocks/{flockId}/pipas", "Add a pipa",
   { params: flockParamSchema, body: body(pipaInputSchema) }, 201);
-kandangPath("patch", "/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Update a pipa",
+kandangPath("patch", "/master-kandang/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Update a pipa",
   { params: pipaParamSchema, body: body(pipaInputSchema) }, 204);
-kandangPath("delete", "/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Delete a pipa",
+kandangPath("delete", "/master-kandang/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Delete a pipa",
   { params: pipaParamSchema }, 204);
 
-for (const [path, label, item, input, query, summary] of [
-  ["/jenis-pakan", "jenis pakan", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
-  ["/jenis-treatment", "jenis treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
-  ["/metode-treatment", "metode treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
-  ["/customer-ayam-afkir", "customer ayam afkir", customerSchema, customerInputSchema, customerListQuerySchema, customerListSummarySchema],
+for (const [path, menu, label, item, input, query, summary] of [
+  ["/master-kandang/jenis-pakan", "Jenis Pakan", "jenis pakan", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
+  ["/master-kandang/jenis-treatment", "Jenis Treatment", "jenis treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
+  ["/master-kandang/metode-treatment", "Metode Treatment", "metode treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
+  ["/master-kandang/customer-ayam-afkir", "Customer Ayam Afkir", "customer ayam afkir", customerSchema, customerInputSchema, customerListQuerySchema, customerListSummarySchema],
 ] as const) {
-  const tags = ["Master Data"];
+  const tags = [masterKandangTag(menu)];
   const invalid = json(errorSchema, "Validation error");
   const missing = json(errorSchema, "Not found");
   const duplicate = json(errorSchema, "Name already in use");

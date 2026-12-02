@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { listQuerySchema } from "./list.js";
+import { listQuerySchema } from "../list.js";
 
 const nama = z.string().trim().min(1).max(100);
 /** Optional text: an empty string or null clears it. */

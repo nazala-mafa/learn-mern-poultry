@@ -64,7 +64,7 @@ export function KandangListPage() {
           actions={(k) => (
             <>
               <Button size="icon-sm" variant="ghost" asChild>
-                <a href={`#/kandang/${k.id}`} aria-label={`Detail ${k.nama}`} title="Detail">
+                <a href={`#/master-kandang/kandang/${k.id}`} aria-label={`Detail ${k.nama}`} title="Detail">
                   <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
                 </a>
               </Button>

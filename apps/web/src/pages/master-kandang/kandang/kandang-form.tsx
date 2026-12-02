@@ -49,8 +49,8 @@ export function KandangForm({ kandang, onClose }: { kandang: Kandang | null; onC
 
   const save = () => {
     const body = { strainId: Number(strainId), userIds, nama };
-    if (kandang) return api.patch(`/kandang/${kandang.id}`, body);
-    return api.post("/kandang", {
+    if (kandang) return api.patch(`/master-kandang/kandang/${kandang.id}`, body);
+    return api.post("/master-kandang/kandang", {
       ...body,
       generateFlock: generateFlock
         ? {

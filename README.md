@@ -125,16 +125,16 @@ Run `make help` for the full list.
 | GET | `/api/roles?page=&perPage=&search=&sort=&order=&permission=` | List static roles & their permissions as `{ data, meta, summary }` |
 | GET | `/api/roles/:code` | Get a single role by code |
 | GET | `/api/permissions` | List all static permissions |
-| GET | `/api/strains` | List chicken strains from the SPMS database |
-| GET | `/api/strains/:id/metrics` | Standard metrics of a strain per week of age |
-| GET, POST | `/api/kandang` | List kandang / create (optionally generating flocks and pipa) |
-| GET, PATCH | `/api/kandang/:id` | Kandang detail with flocks / update |
-| POST | `/api/kandang/:id/flocks` | Add a flock |
-| GET, PATCH | `/api/kandang/:id/flocks/:flockId` | Flock detail with pipa / rename |
-| POST | `/api/kandang/:id/flocks/:flockId/pipas` | Add a pipa |
-| PATCH, DELETE | `/api/kandang/:id/flocks/:flockId/pipas/:pipaId` | Update / delete a pipa |
-| GET, POST | `/api/jenis-pakan`, `/api/jenis-treatment`, `/api/metode-treatment` | List / create master data `{ nama }` |
-| GET, POST | `/api/customer-ayam-afkir?aktif=` | List / create `{ nama, telepon?, alamat?, catatan?, aktif? }` |
+| GET | `/api/master-kandang/strains` | List chicken strains from the SPMS database |
+| GET | `/api/master-kandang/strains/:id/metrics` | Standard metrics of a strain per week of age |
+| GET, POST | `/api/master-kandang/kandang` | List kandang / create (optionally generating flocks and pipa) |
+| GET, PATCH | `/api/master-kandang/kandang/:id` | Kandang detail with flocks / update |
+| POST | `/api/master-kandang/kandang/:id/flocks` | Add a flock |
+| GET, PATCH | `/api/master-kandang/kandang/:id/flocks/:flockId` | Flock detail with pipa / rename |
+| POST | `/api/master-kandang/kandang/:id/flocks/:flockId/pipas` | Add a pipa |
+| PATCH, DELETE | `/api/master-kandang/kandang/:id/flocks/:flockId/pipas/:pipaId` | Update / delete a pipa |
+| GET, POST | `/api/master-kandang/jenis-pakan`, `/api/master-kandang/jenis-treatment`, `/api/master-kandang/metode-treatment` | List / create master data `{ nama }` |
+| GET, POST | `/api/master-kandang/customer-ayam-afkir?aktif=` | List / create `{ nama, telepon?, alamat?, catatan?, aktif? }` |
 | PATCH, DELETE | the four master data paths above + `/:id` | Update / delete |
 | GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |
 | GET | `/api/docs.json` | Raw OpenAPI 3.1 spec |

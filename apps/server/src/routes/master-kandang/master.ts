@@ -1,13 +1,13 @@
 import { Router } from "express";
-import { toListResponse, toPageArgs } from "../lib/list.js";
-import { prisma } from "../lib/prisma.js";
+import { toListResponse, toPageArgs } from "../../lib/list.js";
+import { prisma } from "../../lib/prisma.js";
 import {
   customerInputSchema,
   customerListQuerySchema,
   masterIdParamSchema,
   masterInputSchema,
   masterListQuerySchema,
-} from "../schemas/master.js";
+} from "../../schemas/master-kandang/master.js";
 
 /** The calls shared by the name-only master tables; their Prisma delegates all satisfy it. */
 type NameDelegate = {
