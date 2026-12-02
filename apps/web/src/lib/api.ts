@@ -34,6 +34,19 @@ export type User = {
   updatedAt: string;
 };
 
+/** Response shape of list endpoints (see docs/api-conventions.md). */
+export type ListResponse<TItem, TSummary> = {
+  data: TItem[];
+  meta: { page: number; perPage: number; total: number; totalPages: number };
+  summary: TSummary;
+};
+
+export type UserSummary = {
+  total: number;
+  withoutRole: number;
+  byRole: (RoleSummary & { count: number })[];
+};
+
 export type UploadResult = {
   uri: string;
   filename: string;

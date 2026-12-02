@@ -1,9 +1,11 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { prisma } from "../lib/prisma.js";
-import { roleByCode, permissionsOfRoles } from "../constants/roles.js";
+import { toListResponse, toPageArgs } from "../lib/list.js";
+import { listQuerySchema } from "../schemas/list.js";
+import { ROLE_LIST, roleByCode, permissionsOfRoles } from "../constants/roles.js";
 import { toUserDto, userInclude } from "../mappers/user.js";
-import { createUserSchema, updateUserSchema, userIdParamSchema } from "../schemas/user.js";
+import { createUserSchema, updateUserSchema, userIdParamSchema, type UserSummary } from "../schemas/user.js";
 
 const hashPassword = (password: string) => bcrypt.hash(password, 10);
 
@@ -11,12 +13,36 @@ const hashPassword = (password: string) => bcrypt.hash(password, 10);
 const toRoleLinks = (codes: string[]) =>
   [...new Set(codes)].map((code) => ({ roleId: roleByCode(code)!.id }));
 
+const getUserSummary = async (): Promise<UserSummary> => {
+  const [total, withoutRole, roleCounts] = await Promise.all([
+    prisma.user.count(),
+    prisma.user.count({ where: { roles: { none: {} } } }),
+    prisma.userRole.groupBy({ by: ["roleId"], _count: { _all: true } }),
+  ]);
+  const counts = new Map(roleCounts.map((r) => [r.roleId, r._count._all]));
+  return {
+    total,
+    withoutRole,
+    byRole: ROLE_LIST.map(({ id, code, name }) => ({
+      id,
+      code: code as UserSummary["byRole"][number]["code"],
+      name,
+      count: counts.get(id) ?? 0,
+    })),
+  };
+};
+
 export const usersRouter = Router();
 
 // List
-usersRouter.get("/", async (_req, res) => {
-  const users = await prisma.user.findMany({ orderBy: { id: "desc" }, include: userInclude });
-  res.json(users.map(toUserDto));
+usersRouter.get("/", async (req, res) => {
+  const query = listQuerySchema.parse(req.query);
+  const [users, summary] = await Promise.all([
+    prisma.user.findMany({ orderBy: { id: "desc" }, include: userInclude, ...toPageArgs(query) }),
+    getUserSummary(),
+  ]);
+  // No list filters yet, so the number of matching users equals the overall total.
+  res.json(toListResponse(users.map(toUserDto), summary.total, query, summary));
 });
 
 // Create

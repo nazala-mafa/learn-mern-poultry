@@ -155,7 +155,7 @@ export function UsersPage() {
           columns={columns.map((c) =>
             c.id === "roles" ? { ...c, meta: { ...c.meta, filterOptions: roles.data?.map((r) => r.name) ?? [] } } : c,
           )}
-          data={users.data ?? []}
+          data={users.data?.data ?? []}
           isLoading={users.isLoading}
           emptyMessage={users.isError ? "Failed to load users." : "No users found."}
           frozenColumns={["name"]}

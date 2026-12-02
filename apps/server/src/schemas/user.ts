@@ -55,5 +55,14 @@ export const userSchema = z
   })
   .meta({ id: "User" });
 
+export const userSummarySchema = z
+  .object({
+    total: z.int().meta({ example: 42 }),
+    withoutRole: z.int().meta({ example: 3 }),
+    byRole: z.array(roleSummarySchema.extend({ count: z.int().meta({ example: 12 }) })),
+  })
+  .meta({ id: "UserSummary", description: "Counted over all users, not only the current page" });
+
+export type UserSummary = z.infer<typeof userSummarySchema>;
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;

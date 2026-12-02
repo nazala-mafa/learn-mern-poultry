@@ -114,7 +114,7 @@ Run `make help` for the full list.
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | GET | `/api/health` | API and database status |
-| GET | `/api/users` | List users |
+| GET | `/api/users?page=&perPage=` | List users as `{ data, meta, summary }` |
 | POST | `/api/users` | Create a user `{ email, name?, password, avatarUri?, roles? }` |
 | GET | `/api/users/:id` | Get a user by id |
 | GET | `/api/users/:id/permissions` | Effective permission codes for a user |
@@ -133,6 +133,7 @@ When you add an endpoint, register it in `apps/server/src/docs/openapi.ts`.
 
 ## Documentation
 
+- [API conventions](docs/api-conventions.md) (Indonesian): list response shape and pagination
 - [UI guidelines](docs/ui-guidelines.md) (Indonesian): menu index pages, datatables, and add/edit modals
 
 ## Adding a shadcn component

@@ -7,7 +7,7 @@ export function DashboardPage() {
   const roles = useRoles();
 
   const stats = [
-    { label: "Users", value: users.data?.length ?? "—", href: "#/users" },
+    { label: "Users", value: users.data?.meta.total ?? "—", href: "#/users" },
     { label: "Roles", value: roles.data?.length ?? "—", href: "#/roles" },
     {
       label: "API",

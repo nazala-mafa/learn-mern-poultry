@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { api, type Role, type User } from "@/lib/api";
+import { api, type ListResponse, type Role, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
@@ -10,7 +10,7 @@ export const useHealth = () =>
 export const useUsers = () =>
   useQuery({
     queryKey: ["users"],
-    queryFn: async () => (await api.get<User[]>("/users")).data,
+    queryFn: async () => (await api.get<ListResponse<User, UserSummary>>("/users")).data,
   });
 
 export const useRoles = () =>
