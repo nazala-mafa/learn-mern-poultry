@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 import { FormField } from "@/components/form-modal";
 import { SaveModal } from "../master-kandang/kandang/shared";
 import { today } from "../treatment/month";
-import { errorMessage, formatKg, LIST_HREF, Message, OptionSelect, UserSelect } from "./shared";
+import { errorMessage, formatKg, LIST_HREF, Message, OptionSelect } from "./shared";
 import { t } from "@/lib/i18n";
 
 /** Add (no `id`) or edit the calculation of one kandang and day. */
@@ -141,7 +141,6 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
             {input("waktuPagi", t.feeding.morningTime, "time")}
             {input("proporsiSore", t.feeding.eveningShare, "number")}
             {input("waktuSore", t.feeding.eveningTime, "time")}
-            <UserSelect id="pencatat" label={t.feeding.recorder} value={form.userCreatorId} onChange={set("userCreatorId")} />
             <FormField label={t.feeding.note} htmlFor="catatan">
               <Input id="catatan" maxLength={500} value={form.catatan} onChange={(e) => set("catatan")(e.target.value)} />
             </FormField>
