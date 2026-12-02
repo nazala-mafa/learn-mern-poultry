@@ -131,6 +131,10 @@ The spec is generated from the Zod schemas in `apps/server/src/schemas/` by
 [`@asteasolutions/zod-to-openapi`](https://github.com/asteasolutions/zod-to-openapi).
 When you add an endpoint, register it in `apps/server/src/docs/openapi.ts`.
 
+## Documentation
+
+- [UI guidelines](docs/ui-guidelines.md) (Indonesian): menu index pages, datatables, and add/edit modals
+
 ## Adding a shadcn component
 
 ```bash

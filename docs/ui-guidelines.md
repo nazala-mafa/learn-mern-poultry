@@ -1,0 +1,46 @@
+# Panduan UI
+
+Standar tampilan dan perilaku halaman menu di `apps/web`.
+
+## Halaman index menu
+
+Setiap halaman index menu memiliki:
+
+1. **Judul menu**
+2. **Deskripsi singkat** tentang menu tersebut
+3. **Tombol tambah data**
+4. **Datatable**
+
+## Datatable
+
+| Fitur | Ketentuan |
+| --- | --- |
+| Filter | Data dapat difilter |
+| Search | Data dapat dicari |
+| Column order | Urutan kolom dapat diatur |
+| Show column options | Kolom yang ditampilkan dapat dipilih |
+| Pagination | Data dibagi per halaman |
+| Nomor | Setiap item memiliki nomor urut |
+| Kolom aksi | Setiap item aksi ditampilkan berupa ikon |
+| Freeze kolom | Ada kolom yang tetap di tempat jika tabel terlalu panjang (di-scroll horizontal) |
+
+## Tambah dan edit data
+
+Form tambah dan edit ditampilkan dalam **modal**.
+
+> **TODO:** ketentuan modal belum lengkap.
+
+## Komponen
+
+| Komponen | File | Kegunaan |
+| --- | --- | --- |
+| `DataTable` | `apps/web/src/components/data-table.tsx` | Datatable dengan semua fitur di atas. Search, filter, sort, dan pagination diproses di browser. |
+| `FormModal`, `FormField` | `apps/web/src/components/form-modal.tsx` | Modal form untuk tambah, edit, dan konfirmasi hapus |
+
+Contoh pemakaian ada di `apps/web/src/pages/users.tsx`.
+
+Props penting `DataTable`:
+
+- `columns`: definisi kolom TanStack Table. `meta.label` untuk nama kolom di menu, `meta.filterOptions` untuk filter dropdown.
+- `actions`: tombol ikon per baris.
+- `frozenColumns`: id kolom yang di-freeze di kiri. Beri `size` pada kolom tersebut.
