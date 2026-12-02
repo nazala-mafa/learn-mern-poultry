@@ -55,7 +55,11 @@ export const ModelName = {
   Role: 'Role',
   Permission: 'Permission',
   UserRole: 'UserRole',
-  RolePermission: 'RolePermission'
+  RolePermission: 'RolePermission',
+  Kandang: 'Kandang',
+  KandangUser: 'KandangUser',
+  Flock: 'Flock',
+  Pipa: 'Pipa'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -125,6 +129,44 @@ export const RolePermissionScalarFieldEnum = {
 export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
+export const KandangScalarFieldEnum = {
+  id: 'id',
+  strainId: 'strainId',
+  nama: 'nama',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KandangScalarFieldEnum = (typeof KandangScalarFieldEnum)[keyof typeof KandangScalarFieldEnum]
+
+
+export const KandangUserScalarFieldEnum = {
+  kandangId: 'kandangId',
+  userId: 'userId'
+} as const
+
+export type KandangUserScalarFieldEnum = (typeof KandangUserScalarFieldEnum)[keyof typeof KandangUserScalarFieldEnum]
+
+
+export const FlockScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  nama: 'nama'
+} as const
+
+export type FlockScalarFieldEnum = (typeof FlockScalarFieldEnum)[keyof typeof FlockScalarFieldEnum]
+
+
+export const PipaScalarFieldEnum = {
+  id: 'id',
+  flockId: 'flockId',
+  nama: 'nama',
+  kapasitas: 'kapasitas'
+} as const
+
+export type PipaScalarFieldEnum = (typeof PipaScalarFieldEnum)[keyof typeof PipaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -168,4 +210,25 @@ export const PermissionOrderByRelevanceFieldEnum = {
 } as const
 
 export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
+
+
+export const KandangOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type KandangOrderByRelevanceFieldEnum = (typeof KandangOrderByRelevanceFieldEnum)[keyof typeof KandangOrderByRelevanceFieldEnum]
+
+
+export const FlockOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type FlockOrderByRelevanceFieldEnum = (typeof FlockOrderByRelevanceFieldEnum)[keyof typeof FlockOrderByRelevanceFieldEnum]
+
+
+export const PipaOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type PipaOrderByRelevanceFieldEnum = (typeof PipaOrderByRelevanceFieldEnum)[keyof typeof PipaOrderByRelevanceFieldEnum]
 

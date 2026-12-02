@@ -401,7 +401,11 @@ export const ModelName = {
   Role: 'Role',
   Permission: 'Permission',
   UserRole: 'UserRole',
-  RolePermission: 'RolePermission'
+  RolePermission: 'RolePermission',
+  Kandang: 'Kandang',
+  KandangUser: 'KandangUser',
+  Flock: 'Flock',
+  Pipa: 'Pipa'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission"
+    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "kandang" | "kandangUser" | "flock" | "pipa"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -751,6 +755,270 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Kandang: {
+      payload: Prisma.$KandangPayload<ExtArgs>
+      fields: Prisma.KandangFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.KandangFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.KandangFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload>
+        }
+        findFirst: {
+          args: Prisma.KandangFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.KandangFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload>
+        }
+        findMany: {
+          args: Prisma.KandangFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload>[]
+        }
+        create: {
+          args: Prisma.KandangCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload>
+        }
+        createMany: {
+          args: Prisma.KandangCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.KandangDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload>
+        }
+        update: {
+          args: Prisma.KandangUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload>
+        }
+        deleteMany: {
+          args: Prisma.KandangDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.KandangUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.KandangUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangPayload>
+        }
+        aggregate: {
+          args: Prisma.KandangAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateKandang>
+        }
+        groupBy: {
+          args: Prisma.KandangGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KandangGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.KandangCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KandangCountAggregateOutputType> | number
+        }
+      }
+    }
+    KandangUser: {
+      payload: Prisma.$KandangUserPayload<ExtArgs>
+      fields: Prisma.KandangUserFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.KandangUserFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.KandangUserFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload>
+        }
+        findFirst: {
+          args: Prisma.KandangUserFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.KandangUserFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload>
+        }
+        findMany: {
+          args: Prisma.KandangUserFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload>[]
+        }
+        create: {
+          args: Prisma.KandangUserCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload>
+        }
+        createMany: {
+          args: Prisma.KandangUserCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.KandangUserDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload>
+        }
+        update: {
+          args: Prisma.KandangUserUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload>
+        }
+        deleteMany: {
+          args: Prisma.KandangUserDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.KandangUserUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.KandangUserUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KandangUserPayload>
+        }
+        aggregate: {
+          args: Prisma.KandangUserAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateKandangUser>
+        }
+        groupBy: {
+          args: Prisma.KandangUserGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KandangUserGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.KandangUserCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KandangUserCountAggregateOutputType> | number
+        }
+      }
+    }
+    Flock: {
+      payload: Prisma.$FlockPayload<ExtArgs>
+      fields: Prisma.FlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload>
+        }
+        findFirst: {
+          args: Prisma.FlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload>
+        }
+        findMany: {
+          args: Prisma.FlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload>[]
+        }
+        create: {
+          args: Prisma.FlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload>
+        }
+        createMany: {
+          args: Prisma.FlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.FlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload>
+        }
+        update: {
+          args: Prisma.FlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.FlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.FlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlockPayload>
+        }
+        aggregate: {
+          args: Prisma.FlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFlock>
+        }
+        groupBy: {
+          args: Prisma.FlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlockCountAggregateOutputType> | number
+        }
+      }
+    }
+    Pipa: {
+      payload: Prisma.$PipaPayload<ExtArgs>
+      fields: Prisma.PipaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PipaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PipaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload>
+        }
+        findFirst: {
+          args: Prisma.PipaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PipaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload>
+        }
+        findMany: {
+          args: Prisma.PipaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload>[]
+        }
+        create: {
+          args: Prisma.PipaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload>
+        }
+        createMany: {
+          args: Prisma.PipaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PipaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload>
+        }
+        update: {
+          args: Prisma.PipaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload>
+        }
+        deleteMany: {
+          args: Prisma.PipaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PipaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PipaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PipaPayload>
+        }
+        aggregate: {
+          args: Prisma.PipaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePipa>
+        }
+        groupBy: {
+          args: Prisma.PipaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PipaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PipaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PipaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -841,6 +1109,44 @@ export const RolePermissionScalarFieldEnum = {
 export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
+export const KandangScalarFieldEnum = {
+  id: 'id',
+  strainId: 'strainId',
+  nama: 'nama',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KandangScalarFieldEnum = (typeof KandangScalarFieldEnum)[keyof typeof KandangScalarFieldEnum]
+
+
+export const KandangUserScalarFieldEnum = {
+  kandangId: 'kandangId',
+  userId: 'userId'
+} as const
+
+export type KandangUserScalarFieldEnum = (typeof KandangUserScalarFieldEnum)[keyof typeof KandangUserScalarFieldEnum]
+
+
+export const FlockScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  nama: 'nama'
+} as const
+
+export type FlockScalarFieldEnum = (typeof FlockScalarFieldEnum)[keyof typeof FlockScalarFieldEnum]
+
+
+export const PipaScalarFieldEnum = {
+  id: 'id',
+  flockId: 'flockId',
+  nama: 'nama',
+  kapasitas: 'kapasitas'
+} as const
+
+export type PipaScalarFieldEnum = (typeof PipaScalarFieldEnum)[keyof typeof PipaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -884,6 +1190,27 @@ export const PermissionOrderByRelevanceFieldEnum = {
 } as const
 
 export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
+
+
+export const KandangOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type KandangOrderByRelevanceFieldEnum = (typeof KandangOrderByRelevanceFieldEnum)[keyof typeof KandangOrderByRelevanceFieldEnum]
+
+
+export const FlockOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type FlockOrderByRelevanceFieldEnum = (typeof FlockOrderByRelevanceFieldEnum)[keyof typeof FlockOrderByRelevanceFieldEnum]
+
+
+export const PipaOrderByRelevanceFieldEnum = {
+  nama: 'nama'
+} as const
+
+export type PipaOrderByRelevanceFieldEnum = (typeof PipaOrderByRelevanceFieldEnum)[keyof typeof PipaOrderByRelevanceFieldEnum]
 
 
 
@@ -1075,6 +1402,10 @@ export type GlobalOmitConfig = {
   permission?: Prisma.PermissionOmit
   userRole?: Prisma.UserRoleOmit
   rolePermission?: Prisma.RolePermissionOmit
+  kandang?: Prisma.KandangOmit
+  kandangUser?: Prisma.KandangUserOmit
+  flock?: Prisma.FlockOmit
+  pipa?: Prisma.PipaOmit
 }
 
 /* Types for Logging */

@@ -1,0 +1,89 @@
+import { useState, type ReactNode } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
+import { toast } from "sonner";
+import type { Kandang } from "@/lib/api";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FormModal } from "@/components/form-modal";
+
+export const formatNumber = (value: number) => value.toLocaleString("id-ID");
+
+const errorMessage = (err: unknown, fallback: string) =>
+  (axios.isAxiosError<{ message?: string }>(err) ? err.response?.data?.message : undefined) ?? fallback;
+
+/** Modal that runs one write request, then refreshes every kandang query. */
+export function SaveModal({
+  onClose,
+  title,
+  description,
+  save,
+  successMessage,
+  destructive,
+  children,
+}: {
+  onClose: () => void;
+  title: string;
+  description?: string;
+  save: () => Promise<unknown>;
+  successMessage: string;
+  destructive?: boolean;
+  children?: ReactNode;
+}) {
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: save,
+    onSuccess: () => {
+      toast.success(successMessage);
+      onClose();
+      return queryClient.invalidateQueries({ queryKey: ["kandang"] });
+    },
+    onError: (err) => toast.error(errorMessage(err, "Gagal menyimpan data")),
+  });
+
+  return (
+    <FormModal
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={title}
+      description={description}
+      onSubmit={() => mutation.mutate()}
+      isPending={mutation.isPending}
+      submitLabel={destructive ? "Delete" : "Save"}
+      pendingLabel={destructive ? "Deleting…" : "Saving…"}
+      submitVariant={destructive ? "destructive" : "default"}
+    >
+      {children}
+    </FormModal>
+  );
+}
+
+/** Open/closed state of a modal that may be editing an item (`null` = adding). */
+export function useModal<T>() {
+  const [state, setState] = useState<{ item: T | null } | null>(null);
+  return { state, open: (item: T | null = null) => setState({ item }), close: () => setState(null) };
+}
+
+export function InfoCard({ kandang, extra }: { kandang: Kandang; extra: [string, string] }) {
+  const rows: [string, string][] = [
+    ["Nama Strain", kandang.strain.name],
+    ["Nama Kandang", kandang.nama],
+    extra,
+  ];
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Informasi Kandang</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {rows.map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </CardContent>
+    </Card>
+  );
+}

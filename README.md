@@ -79,6 +79,7 @@ pnpm dev
 | `CORS_ORIGIN` | `http://localhost:5173` |
 | `DATABASE_URL` | `mysql://root:1234@127.0.0.1:3306/learn_mern_poultry` |
 | `DATABASE_HOST` / `PORT` / `USER` / `PASSWORD` / `NAME` | used by the Prisma adapter at runtime |
+| `SPMS_DATABASE_NAME` | `md25_spms` (strain data, read-only) |
 | `UPLOAD_DIR` | `uploads` |
 | `UPLOAD_MAX_SIZE_MB` | `5` |
 
@@ -124,6 +125,14 @@ Run `make help` for the full list.
 | GET | `/api/roles?page=&perPage=&search=&sort=&order=&permission=` | List static roles & their permissions as `{ data, meta, summary }` |
 | GET | `/api/roles/:code` | Get a single role by code |
 | GET | `/api/permissions` | List all static permissions |
+| GET | `/api/strains` | List chicken strains from the SPMS database |
+| GET | `/api/strains/:id/metrics` | Standard metrics of a strain per week of age |
+| GET, POST | `/api/kandang` | List kandang / create (optionally generating flocks and pipa) |
+| GET, PATCH | `/api/kandang/:id` | Kandang detail with flocks / update |
+| POST | `/api/kandang/:id/flocks` | Add a flock |
+| GET, PATCH | `/api/kandang/:id/flocks/:flockId` | Flock detail with pipa / rename |
+| POST | `/api/kandang/:id/flocks/:flockId/pipas` | Add a pipa |
+| PATCH, DELETE | `/api/kandang/:id/flocks/:flockId/pipas/:pipaId` | Update / delete a pipa |
 | GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |
 | GET | `/api/docs.json` | Raw OpenAPI 3.1 spec |
 

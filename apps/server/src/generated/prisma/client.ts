@@ -67,3 +67,23 @@ export type UserRole = Prisma.UserRoleModel
  * Static data: synced from the `permissions` list of each role in src/constants/roles.ts.
  */
 export type RolePermission = Prisma.RolePermissionModel
+/**
+ * Model Kandang
+ * 
+ */
+export type Kandang = Prisma.KandangModel
+/**
+ * Model KandangUser
+ * "Anak kandang": users assigned to a kandang.
+ */
+export type KandangUser = Prisma.KandangUserModel
+/**
+ * Model Flock
+ * 
+ */
+export type Flock = Prisma.FlockModel
+/**
+ * Model Pipa
+ * 
+ */
+export type Pipa = Prisma.PipaModel

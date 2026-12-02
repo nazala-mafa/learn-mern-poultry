@@ -10,6 +10,8 @@ const envSchema = z.object({
   DATABASE_USER: z.string(),
   DATABASE_PASSWORD: z.string().default(""),
   DATABASE_NAME: z.string(),
+  // Source database of the strain master data (same server and credentials, read-only).
+  SPMS_DATABASE_NAME: z.string().regex(/^\w+$/).default("md25_spms"),
   UPLOAD_DIR: z.string().default("uploads"),
   UPLOAD_MAX_SIZE_MB: z.coerce.number().positive().default(5),
 });

@@ -9,6 +9,20 @@ import {
   userSummarySchema,
   userListQuerySchema,
 } from "../schemas/user.js";
+import {
+  createKandangSchema,
+  flockDetailSchema,
+  flockInputSchema,
+  flockParamSchema,
+  idParamSchema,
+  kandangDetailSchema,
+  kandangListQuerySchema,
+  kandangListSummarySchema,
+  kandangSchema,
+  pipaInputSchema,
+  pipaParamSchema,
+  updateKandangSchema,
+} from "../schemas/kandang.js";
 import { listResponseSchema } from "../schemas/list.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
@@ -19,6 +33,14 @@ import {
   roleListSummarySchema,
   roleSchema,
 } from "../schemas/role.js";
+
+import {
+  strainIdParamSchema,
+  strainListQuerySchema,
+  strainListSummarySchema,
+  strainMetricSchema,
+  strainSchema,
+} from "../schemas/strain.js";
 
 const registry = new OpenAPIRegistry();
 
@@ -195,6 +217,74 @@ registry.registerPath({
     200: json(z.array(permissionSchema), "List of permissions"),
   },
 });
+
+registry.registerPath({
+  method: "get",
+  path: "/strains",
+  tags: ["Strains"],
+  summary: "List chicken strains (read-only, from the SPMS database)",
+  description: "Returns every strain unless `page` or `perPage` is sent.",
+  request: { query: strainListQuerySchema },
+  responses: {
+    200: json(listResponseSchema(strainSchema, strainListSummarySchema), "List of strains"),
+    400: json(errorSchema, "Invalid query"),
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/strains/{id}/metrics",
+  tags: ["Strains"],
+  summary: "Standard metrics of a strain per week of age",
+  request: { params: strainIdParamSchema },
+  responses: {
+    200: json(z.array(strainMetricSchema), "Metrics ordered by age"),
+    400: json(errorSchema, "Invalid id"),
+    404: json(errorSchema, "Strain not found"),
+  },
+});
+
+const body = (schema: z.ZodType) => ({ required: true, content: { "application/json": { schema } } });
+const kandangPath = (
+  method: "get" | "post" | "patch" | "delete",
+  path: string,
+  summary: string,
+  request: Parameters<typeof registry.registerPath>[0]["request"],
+  status: number,
+  schema?: z.ZodType,
+) =>
+  registry.registerPath({
+    method,
+    path,
+    tags: ["Kandang"],
+    summary,
+    request,
+    responses: {
+      [status]: schema ? json(schema, "Success") : { description: "Success" },
+      400: json(errorSchema, "Validation error"),
+      404: json(errorSchema, "Not found"),
+    },
+  });
+
+kandangPath("get", "/kandang", "List kandang", { query: kandangListQuerySchema }, 200,
+  listResponseSchema(kandangSchema, kandangListSummarySchema));
+kandangPath("post", "/kandang", "Create a kandang, optionally generating flocks and pipa",
+  { body: body(createKandangSchema) }, 201, kandangDetailSchema);
+kandangPath("get", "/kandang/{id}", "Get a kandang with its flocks", { params: idParamSchema }, 200, kandangDetailSchema);
+kandangPath("patch", "/kandang/{id}", "Update a kandang",
+  { params: idParamSchema, body: body(updateKandangSchema) }, 200, kandangDetailSchema);
+kandangPath("post", "/kandang/{id}/flocks", "Add a flock",
+  { params: idParamSchema, body: body(flockInputSchema) }, 201);
+kandangPath("get", "/kandang/{id}/flocks/{flockId}", "Get a flock with its pipa",
+  { params: flockParamSchema }, 200, flockDetailSchema);
+kandangPath("patch", "/kandang/{id}/flocks/{flockId}", "Rename a flock",
+  { params: flockParamSchema, body: body(flockInputSchema) }, 204);
+kandangPath("post", "/kandang/{id}/flocks/{flockId}/pipas", "Add a pipa",
+  { params: flockParamSchema, body: body(pipaInputSchema) }, 201);
+kandangPath("patch", "/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Update a pipa",
+  { params: pipaParamSchema, body: body(pipaInputSchema) }, 204);
+kandangPath("delete", "/kandang/{id}/flocks/{flockId}/pipas/{pipaId}", "Delete a pipa",
+  { params: pipaParamSchema }, 204);
 
 export const openApiDocument = new OpenApiGeneratorV31(registry.definitions).generateDocument({
   openapi: "3.1.0",

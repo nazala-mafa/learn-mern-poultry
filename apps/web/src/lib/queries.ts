@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type ListResponse, type Permission, type Role, type RoleListSummary, type User, type UserSummary } from "@/lib/api";
+import { api, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
@@ -27,4 +27,37 @@ export const usePermissions = () =>
   useQuery({
     queryKey: ["permissions"],
     queryFn: async () => (await api.get<Permission[]>("/permissions")).data,
+  });
+
+export const useStrains = () =>
+  useQuery({
+    queryKey: ["strains"],
+    queryFn: async () => (await api.get<ListResponse<Strain, { total: number }>>("/strains")).data,
+  });
+
+export const useStrainMetrics = (id: number | undefined) =>
+  useQuery({
+    queryKey: ["strains", id, "metrics"],
+    queryFn: async () => (await api.get<StrainMetric[]>(`/strains/${id}/metrics`)).data,
+    enabled: id !== undefined,
+  });
+
+// Every kandang query starts with "kandang", so one invalidation refreshes list and details.
+export const useKandangList = (params: Record<string, string | number>) =>
+  useQuery({
+    queryKey: ["kandang", "list", params],
+    queryFn: async () => (await api.get<ListResponse<Kandang, KandangListSummary>>("/kandang", { params })).data,
+    placeholderData: keepPreviousData,
+  });
+
+export const useKandang = (id: number) =>
+  useQuery({
+    queryKey: ["kandang", id],
+    queryFn: async () => (await api.get<KandangDetail>(`/kandang/${id}`)).data,
+  });
+
+export const useFlock = (kandangId: number, flockId: number) =>
+  useQuery({
+    queryKey: ["kandang", kandangId, "flock", flockId],
+    queryFn: async () => (await api.get<FlockDetail>(`/kandang/${kandangId}/flocks/${flockId}`)).data,
   });

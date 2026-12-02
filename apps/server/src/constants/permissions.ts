@@ -33,6 +33,12 @@ export const PERMISSIONS = {
 
   // Uploads
   UPLOAD_CREATE: { id: 20, code: "upload.create", name: "Upload files", group: "Upload" },
+
+  // Kandang (including its flocks and pipa)
+  KANDANG_READ: { id: 30, code: "kandang.read", name: "View kandang", group: "Kandang" },
+  KANDANG_CREATE: { id: 31, code: "kandang.create", name: "Create kandang", group: "Kandang" },
+  KANDANG_UPDATE: { id: 32, code: "kandang.update", name: "Update kandang", group: "Kandang" },
+  KANDANG_DELETE: { id: 33, code: "kandang.delete", name: "Delete pipa", group: "Kandang" },
 } as const satisfies Record<string, PermissionDef>;
 
 export type PermissionKey = keyof typeof PERMISSIONS;

@@ -16,6 +16,7 @@ model User {
   createdAt DateTime   @default(now()) @map("created_at")
   updatedAt DateTime   @updatedAt @map("updated_at")
   roles     UserRole[]
+  kandangs  KandangUser[]
 
   @@map("users")
 }
@@ -67,4 +68,52 @@ model RolePermission {
   @@id([roleId, permissionId])
   @@index([permissionId])
   @@map("roles_permissions")
+}
+
+model Kandang {
+  id        Int           @id @default(autoincrement())
+  /// Id in the SPMS database (`strain` table), so there is no foreign key.
+  strainId  Int           @map("strain_id")
+  nama      String        @db.VarChar(100)
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+  users     KandangUser[]
+  flocks    Flock[]
+
+  @@index([strainId])
+  @@map("kandangs")
+}
+
+/// "Anak kandang": users assigned to a kandang.
+model KandangUser {
+  kandangId Int     @map("kandang_id")
+  userId    Int     @map("user_id")
+  kandang   Kandang @relation(fields: [kandangId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([kandangId, userId])
+  @@index([userId])
+  @@map("kandangs_users")
+}
+
+model Flock {
+  id        Int     @id @default(autoincrement())
+  kandangId Int     @map("kandang_id")
+  nama      String  @db.VarChar(120)
+  kandang   Kandang @relation(fields: [kandangId], references: [id], onDelete: Cascade)
+  pipas     Pipa[]
+
+  @@index([kandangId])
+  @@map("flocks")
+}
+
+model Pipa {
+  id        Int    @id @default(autoincrement())
+  flockId   Int    @map("flock_id")
+  nama      String @db.VarChar(120)
+  kapasitas Int
+  flock     Flock  @relation(fields: [flockId], references: [id], onDelete: Cascade)
+
+  @@index([flockId])
+  @@map("pipas")
 }

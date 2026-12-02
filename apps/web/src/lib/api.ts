@@ -66,3 +66,28 @@ export async function uploadFile(file: File) {
   form.append("file", file);
   return (await api.post<UploadResult>("/uploads", form)).data;
 }
+
+export type Strain = { id: number; name: string };
+
+export type MetricRange = { min: number | null; max: number | null; mean: number | null };
+
+export type StrainMetric = { id: number; age: number } & Record<
+  "hdp" | "hhp" | "eggWeight" | "eggMass" | "feedIntake" | "fcr" | "bodyWeight" | "mortality",
+  MetricRange
+>;
+
+export type Kandang = {
+  id: number;
+  nama: string;
+  strain: Strain;
+  users: { id: number; name: string | null; email: string }[];
+  kapasitas: number;
+};
+
+export type KandangDetail = Kandang & { flocks: { id: number; nama: string }[] };
+
+export type Pipa = { id: number; nama: string; kapasitas: number };
+
+export type FlockDetail = { id: number; nama: string; kandang: Kandang; pipas: Pipa[] };
+
+export type KandangListSummary = { total: number };
