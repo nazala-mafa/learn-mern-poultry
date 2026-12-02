@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { FormField } from "@/components/form-modal";
 import { today } from "../treatment/month";
-import { errorMessage, formatKg, Message, OptionSelect, UserSelect } from "../pemberian-pakan/shared";
+import { errorMessage, formatKg, Message, OptionSelect } from "../pemberian-pakan/shared";
 import { LIST_HREF } from "./list";
 import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
@@ -38,7 +38,6 @@ function TelurForm({ data }: { data?: TelurDetail }) {
   const kandang = useKandangList({});
   const [tanggal, setTanggal] = useState(data?.tanggal ?? today());
   const [kandangId, setKandangId] = useState(data ? String(data.kandangId) : "");
-  const [userCreatorId, setUserCreatorId] = useState(data?.userCreatorId ? String(data.userCreatorId) : "");
 
   // The draft gives the starting values of a new record.
   const draft = useTelurDraft(!data && kandangId ? Number(kandangId) : undefined, tanggal);
@@ -58,7 +57,6 @@ function TelurForm({ data }: { data?: TelurDetail }) {
       const body = {
         tanggal,
         kandangId: Number(kandangId),
-        userCreatorId: userCreatorId ? Number(userCreatorId) : null,
         umurAyam: Number(count("umurAyam")),
         jumlahAyam: Number(count("jumlahAyam")),
         jumlahAyamPengadaan: Number(count("jumlahAyamPengadaan")),
@@ -120,7 +118,6 @@ function TelurForm({ data }: { data?: TelurDetail }) {
           {countInput("umurAyam", t.feeding.ageWeeks)}
           {countInput("jumlahAyam", t.feeding.chickens)}
           {countInput("jumlahAyamPengadaan", t.eggs.procured)}
-          <UserSelect id="pencatat" label={t.feeding.recorder} value={userCreatorId} onChange={setUserCreatorId} />
         </CardContent>
       </Card>
 

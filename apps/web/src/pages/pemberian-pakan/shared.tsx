@@ -55,7 +55,7 @@ export function OptionSelect({ id, label, options, value, onChange, optional, di
   );
 }
 
-/** Until there is a login, the pelaksana (and the egg pencatat) are picked by hand. */
+/** Until there is a login, the pelaksana is picked by hand. */
 export function UserSelect(props: { id: string; label: string; value: string; onChange: (v: string) => void }) {
   const users = useUsers({});
   return <OptionSelect {...props} optional options={users.data?.data.map((u) => ({ id: u.id, nama: u.name ?? u.email })) ?? []} />;

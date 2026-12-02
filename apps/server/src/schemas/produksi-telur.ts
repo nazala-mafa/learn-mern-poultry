@@ -33,7 +33,6 @@ export const telurInputSchema = z
     umurAyam: z.int().min(0).max(1000).meta({ example: 33, description: "Weeks" }),
     jumlahAyam: z.int().min(0).max(10_000_000),
     jumlahAyamPengadaan: z.int().min(0).max(10_000_000),
-    userCreatorId: bodyId.nullable().default(null),
     items: z
       .array(z.object({ flockId: bodyId, ...jumlah }))
       .min(1)

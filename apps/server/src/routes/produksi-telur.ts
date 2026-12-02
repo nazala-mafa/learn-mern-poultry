@@ -1,4 +1,4 @@
-import { requirePermission } from "../middlewares/auth.js";
+import { requirePermission, type AuthContext } from "../middlewares/auth.js";
 import { Router } from "express";
 import { Prisma } from "../generated/prisma/client.js";
 import { toListResponse, toPageArgs } from "../lib/list.js";
@@ -103,17 +103,15 @@ type Input = ReturnType<typeof telurInputSchema.parse>;
 
 /** Validates references and the one-record-per-day rule. */
 async function check(input: Input, exceptId?: number) {
-  const [kandang, flocks, users, taken] = await Promise.all([
+  const [kandang, flocks, taken] = await Promise.all([
     prisma.kandang.count({ where: { id: input.kandangId } }),
     prisma.flock.count({ where: { kandangId: input.kandangId, id: { in: input.items.map((i) => i.flockId) } } }),
-    input.userCreatorId === null ? 1 : prisma.user.count({ where: { id: input.userCreatorId } }),
     prisma.produksiTelur.count({
       where: { kandangId: input.kandangId, tanggal: new Date(input.tanggal), id: { not: exceptId } },
     }),
   ]);
   if (!kandang) throw fail("Kandang not found");
   if (flocks !== input.items.length) throw fail("Flock not found in this kandang");
-  if (!users) throw fail("User not found");
   if (taken) throw fail("Produksi telur untuk tanggal dan kandang ini sudah ada", 409);
 }
 
@@ -194,12 +192,17 @@ produksiTelurRouter.post("/", requirePermission("telur.create"), async (req, res
   await check(input);
   const { items, tanggal, ...data } = input;
   const { id } = await prisma.produksiTelur.create({
-    data: { ...data, tanggal: new Date(tanggal), items: { create: items } },
+    data: {
+      ...data,
+      tanggal: new Date(tanggal),
+      userCreatorId: (res.locals.auth as AuthContext).user.id,
+      items: { create: items },
+    },
   });
   res.status(201).json(await findDetail(id));
 });
 
-// The kandang is fixed once created.
+// The kandang is fixed once created; the recorder stays whoever created the record.
 produksiTelurRouter.put("/:id", requirePermission("telur.update"), async (req, res) => {
   const { id } = telurIdParamSchema.parse(req.params);
   const input = telurInputSchema.parse(req.body);
