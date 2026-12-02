@@ -1,6 +1,6 @@
 import type { PermissionCode } from "@/lib/permissions";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { Alert02Icon, Analytics01Icon, DeliveryBox01Icon, FirstAidKitIcon, DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, UserCircleIcon } from "@hugeicons/core-free-icons";
+import { Alert02Icon, Analytics01Icon, WeightScale01Icon, DeliveryBox01Icon, FirstAidKitIcon, DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, PackageIcon, EggsIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon, UserCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { KandangPage } from "@/pages/master-kandang/kandang";
 import { DashboardPage } from "@/pages/dashboard";
@@ -11,6 +11,7 @@ import { JenisPakanPage, JenisTreatmentPage, MetodeTreatmentPage } from "@/pages
 import { TreatmentPage } from "@/pages/treatment";
 import { PemberianPakanPage } from "@/pages/pemberian-pakan";
 import { ProduksiTelurPage } from "@/pages/produksi-telur";
+import { SamplingBobotPage } from "@/pages/sampling-bobot";
 import { PengadaanPage } from "@/pages/populasi/pengadaan";
 import { PopulasiPage } from "@/pages/populasi/populasi";
 import { AfkirPage } from "@/pages/populasi/afkir";
@@ -62,6 +63,13 @@ export const routes: [Route, ...Route[]] = [
     title: t.nav.treatment,
     icon: <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />,
     page: <TreatmentPage />,
+  },
+  {
+    path: "#/sampling-bobot-ayam",
+    permission: "sampling.read",
+    title: t.sampling.title,
+    icon: <HugeiconsIcon icon={WeightScale01Icon} strokeWidth={2} />,
+    page: <SamplingBobotPage />,
   },
   {
     path: "#/pengadaan-ayam",

@@ -82,6 +82,16 @@ import {
   populasiFilterSchema,
   populasiInputSchema,
 } from "../schemas/populasi.js";
+import {
+  samplingDetailSchema,
+  samplingDraftQuerySchema,
+  samplingDraftSchema,
+  samplingIdParamSchema,
+  samplingInputSchema,
+  samplingListQuerySchema,
+  samplingListSummarySchema,
+  samplingRowSchema,
+} from "../schemas/sampling-bobot.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -467,6 +477,29 @@ telur("get", "/{id}", "Get one record with its flocks", { params: telurIdParamSc
 telur("post", "", "Create a record", { body: telurBody }, 201, telurDetailSchema);
 telur("put", "/{id}", "Edit a record", { params: telurIdParamSchema, body: telurBody }, 200, telurDetailSchema);
 telur("delete", "/{id}", "Delete a record with its flocks", { params: telurIdParamSchema }, 204);
+
+const sampling = (method: "get" | "post" | "put" | "delete", path: string, summary: string, request: object, status: number, schema?: z.ZodType) =>
+  registry.registerPath({
+    method,
+    path: `/sampling-bobot-ayam${path}`,
+    tags: ["Sampling Bobot Ayam"],
+    summary,
+    request,
+    responses: {
+      [status]: schema ? json(schema, "Success") : { description: "Success" },
+      400: json(errorSchema, "Validation error"),
+      404: json(errorSchema, "Not found"),
+      409: json(errorSchema, "Kandang and date already used"),
+    },
+  });
+const samplingBody = { required: true, content: { "application/json": { schema: samplingInputSchema } } };
+
+sampling("get", "", "List body weight samplings with uniformity", { query: samplingListQuerySchema }, 200, listResponseSchema(samplingRowSchema, samplingListSummarySchema));
+sampling("get", "/draft", "Age and living birds of a day", { query: samplingDraftQuerySchema }, 200, samplingDraftSchema);
+sampling("get", "/{id}", "Get one sampling with its weights", { params: samplingIdParamSchema }, 200, samplingDetailSchema);
+sampling("post", "", "Create a sampling", { body: samplingBody }, 201, samplingDetailSchema);
+sampling("put", "/{id}", "Edit a sampling", { params: samplingIdParamSchema, body: samplingBody }, 200, samplingDetailSchema);
+sampling("delete", "/{id}", "Delete a sampling with its weights", { params: samplingIdParamSchema }, 204);
 
 const populasi = (method: "get" | "post" | "put" | "delete", path: string, tag: string, summary: string, request: object = {}) =>
   registry.registerPath({

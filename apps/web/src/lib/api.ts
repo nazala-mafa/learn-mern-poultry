@@ -211,3 +211,28 @@ export type TelurDraft = {
   jumlahAyamPengadaan: number | null;
   items: TelurItem[];
 };
+
+export type SamplingRow = {
+  id: number;
+  tanggal: string;
+  kandangId: number;
+  kandang: string;
+  pencatat: string | null;
+  umurAyam: number;
+  jumlahAyam: number;
+  jumlahSampling: number;
+  /** kg, as are the other weights. */
+  standar: number | null;
+  standarMin: number | null;
+  standarMax: number | null;
+  rataRata: number | null;
+  rangeMin: number | null;
+  rangeMax: number | null;
+  masukRange: number;
+  /** Percent. */
+  uniformity: number | null;
+};
+
+export type SamplingDetail = SamplingRow & { bobot: number[] };
+
+export type SamplingDraft = { umurAyam: number | null; jumlahAyam: number | null };

@@ -116,6 +116,7 @@ Run `make help` for the full list.
 | `make db-seed` | Sync static roles & permissions to DB |
 | `pnpm --filter server db:import-treatments` | Copy the treatment history from the SPMS database (safe to re-run) |
 | `pnpm --filter server db:import-populasi` | Copy procurement, population, culled and quarantine records from SPMS (safe to re-run) |
+| `pnpm --filter server db:import-sampling` | Copy body weight samplings from SPMS (safe to re-run) |
 | `make db-reset` | Reset the database (deletes all data) |
 | `make db-studio` | Prisma Studio |
 | `make clean` | Remove node_modules, dist, generated |
@@ -155,6 +156,9 @@ Run `make help` for the full list.
 | POST | `/api/treatments` | Create a treatment task |
 | PATCH, DELETE | `/api/treatments/:id` | Replace / delete a task |
 | PATCH | `/api/treatments/:id/status` | Mark done or not done `{ selesai }` |
+| GET, POST | `/api/sampling-bobot-ayam?kandangId=&dateStart=&dateEnd=` | List body weight samplings with uniformity / create |
+| GET | `/api/sampling-bobot-ayam/draft?kandangId=&tanggal=` | Age and living birds of a day |
+| GET, PUT, DELETE | `/api/sampling-bobot-ayam/:id` | Detail with weights / replace / delete |
 | GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |
 | GET | `/api/docs.json` | Raw OpenAPI 3.1 spec |
 

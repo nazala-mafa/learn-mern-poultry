@@ -70,6 +70,12 @@ export const PERMISSIONS = {
   POPULASI_CREATE: { id: 81, code: "populasi.create", name: "Create populasi ayam", group: "Populasi Ayam" },
   POPULASI_UPDATE: { id: 82, code: "populasi.update", name: "Update populasi ayam", group: "Populasi Ayam" },
   POPULASI_DELETE: { id: 83, code: "populasi.delete", name: "Delete populasi ayam", group: "Populasi Ayam" },
+
+  // Body weight sampling
+  SAMPLING_READ: { id: 90, code: "sampling.read", name: "View sampling bobot", group: "Sampling Bobot Ayam" },
+  SAMPLING_CREATE: { id: 91, code: "sampling.create", name: "Create sampling bobot", group: "Sampling Bobot Ayam" },
+  SAMPLING_UPDATE: { id: 92, code: "sampling.update", name: "Update sampling bobot", group: "Sampling Bobot Ayam" },
+  SAMPLING_DELETE: { id: 93, code: "sampling.delete", name: "Delete sampling bobot", group: "Sampling Bobot Ayam" },
 } as const satisfies Record<string, PermissionDef>;
 
 export type PermissionKey = keyof typeof PERMISSIONS;

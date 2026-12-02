@@ -78,7 +78,9 @@ export const ModelName = {
   PopulasiAyam: 'PopulasiAyam',
   AyamPindah: 'AyamPindah',
   AyamAfkir: 'AyamAfkir',
-  KarantinaAyam: 'KarantinaAyam'
+  KarantinaAyam: 'KarantinaAyam',
+  SamplingBobot: 'SamplingBobot',
+  SamplingBobotEkor: 'SamplingBobotEkor'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -470,6 +472,29 @@ export const KarantinaAyamScalarFieldEnum = {
 } as const
 
 export type KarantinaAyamScalarFieldEnum = (typeof KarantinaAyamScalarFieldEnum)[keyof typeof KarantinaAyamScalarFieldEnum]
+
+
+export const SamplingBobotScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  userCreatorId: 'userCreatorId',
+  tanggal: 'tanggal',
+  umurAyam: 'umurAyam',
+  jumlahAyam: 'jumlahAyam',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SamplingBobotScalarFieldEnum = (typeof SamplingBobotScalarFieldEnum)[keyof typeof SamplingBobotScalarFieldEnum]
+
+
+export const SamplingBobotEkorScalarFieldEnum = {
+  id: 'id',
+  samplingId: 'samplingId',
+  bobotKg: 'bobotKg'
+} as const
+
+export type SamplingBobotEkorScalarFieldEnum = (typeof SamplingBobotEkorScalarFieldEnum)[keyof typeof SamplingBobotEkorScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type TelurDetail, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Auth, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
+import { api, type TelurDetail, type SamplingDetail, type SamplingDraft, type SamplingRow, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Auth, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
@@ -145,5 +145,28 @@ export const useTelurDraft = (kandangId: number | undefined, tanggal: string) =>
   useQuery({
     queryKey: ["telur", "draft", kandangId, tanggal],
     queryFn: async () => (await api.get<TelurDraft>("/produksi-telur/draft", { params: { kandangId, tanggal } })).data,
+    enabled: kandangId !== undefined && tanggal !== "",
+  });
+
+export const useSamplingList = (params: Record<string, string | number>) =>
+  useQuery({
+    queryKey: ["sampling", "list", params],
+    queryFn: async () => (await api.get<ListResponse<SamplingRow, { total: number }>>("/sampling-bobot-ayam", { params })).data,
+    placeholderData: keepPreviousData,
+  });
+
+export const useSampling = (id: number | undefined) =>
+  useQuery({
+    queryKey: ["sampling", id],
+    queryFn: async () => (await api.get<SamplingDetail>(`/sampling-bobot-ayam/${id}`)).data,
+    enabled: id !== undefined,
+    // A background refetch must not replace what the user is typing.
+    refetchOnWindowFocus: false,
+  });
+
+export const useSamplingDraft = (kandangId: number | undefined, tanggal: string) =>
+  useQuery({
+    queryKey: ["sampling", "draft", kandangId, tanggal],
+    queryFn: async () => (await api.get<SamplingDraft>("/sampling-bobot-ayam/draft", { params: { kandangId, tanggal } })).data,
     enabled: kandangId !== undefined && tanggal !== "",
   });

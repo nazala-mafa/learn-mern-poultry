@@ -424,7 +424,9 @@ export const ModelName = {
   PopulasiAyam: 'PopulasiAyam',
   AyamPindah: 'AyamPindah',
   AyamAfkir: 'AyamAfkir',
-  KarantinaAyam: 'KarantinaAyam'
+  KarantinaAyam: 'KarantinaAyam',
+  SamplingBobot: 'SamplingBobot',
+  SamplingBobotEkor: 'SamplingBobotEkor'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -440,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "kandang" | "kandangUser" | "flock" | "pipa" | "jenisPakan" | "jenisTreatment" | "metodeTreatment" | "customerAyamAfkir" | "treatment" | "treatmentJadwal" | "treatmentJadwalFlock" | "perhitunganPakan" | "perhitunganPakanItem" | "pemberianPakanSisaPakan" | "produksiTelur" | "produksiTelurItem" | "pengadaanAyam" | "pengadaanAyamDistribusi" | "pengadaanAyamBerkas" | "populasiAyam" | "ayamPindah" | "ayamAfkir" | "karantinaAyam"
+    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "kandang" | "kandangUser" | "flock" | "pipa" | "jenisPakan" | "jenisTreatment" | "metodeTreatment" | "customerAyamAfkir" | "treatment" | "treatmentJadwal" | "treatmentJadwalFlock" | "perhitunganPakan" | "perhitunganPakanItem" | "pemberianPakanSisaPakan" | "produksiTelur" | "produksiTelurItem" | "pengadaanAyam" | "pengadaanAyamDistribusi" | "pengadaanAyamBerkas" | "populasiAyam" | "ayamPindah" | "ayamAfkir" | "karantinaAyam" | "samplingBobot" | "samplingBobotEkor"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2292,6 +2294,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SamplingBobot: {
+      payload: Prisma.$SamplingBobotPayload<ExtArgs>
+      fields: Prisma.SamplingBobotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SamplingBobotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SamplingBobotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload>
+        }
+        findFirst: {
+          args: Prisma.SamplingBobotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SamplingBobotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload>
+        }
+        findMany: {
+          args: Prisma.SamplingBobotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload>[]
+        }
+        create: {
+          args: Prisma.SamplingBobotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload>
+        }
+        createMany: {
+          args: Prisma.SamplingBobotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SamplingBobotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload>
+        }
+        update: {
+          args: Prisma.SamplingBobotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload>
+        }
+        deleteMany: {
+          args: Prisma.SamplingBobotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SamplingBobotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SamplingBobotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotPayload>
+        }
+        aggregate: {
+          args: Prisma.SamplingBobotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSamplingBobot>
+        }
+        groupBy: {
+          args: Prisma.SamplingBobotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SamplingBobotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SamplingBobotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SamplingBobotCountAggregateOutputType> | number
+        }
+      }
+    }
+    SamplingBobotEkor: {
+      payload: Prisma.$SamplingBobotEkorPayload<ExtArgs>
+      fields: Prisma.SamplingBobotEkorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SamplingBobotEkorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SamplingBobotEkorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload>
+        }
+        findFirst: {
+          args: Prisma.SamplingBobotEkorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SamplingBobotEkorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload>
+        }
+        findMany: {
+          args: Prisma.SamplingBobotEkorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload>[]
+        }
+        create: {
+          args: Prisma.SamplingBobotEkorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload>
+        }
+        createMany: {
+          args: Prisma.SamplingBobotEkorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SamplingBobotEkorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload>
+        }
+        update: {
+          args: Prisma.SamplingBobotEkorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload>
+        }
+        deleteMany: {
+          args: Prisma.SamplingBobotEkorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SamplingBobotEkorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SamplingBobotEkorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SamplingBobotEkorPayload>
+        }
+        aggregate: {
+          args: Prisma.SamplingBobotEkorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSamplingBobotEkor>
+        }
+        groupBy: {
+          args: Prisma.SamplingBobotEkorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SamplingBobotEkorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SamplingBobotEkorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SamplingBobotEkorCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2706,6 +2840,29 @@ export const KarantinaAyamScalarFieldEnum = {
 export type KarantinaAyamScalarFieldEnum = (typeof KarantinaAyamScalarFieldEnum)[keyof typeof KarantinaAyamScalarFieldEnum]
 
 
+export const SamplingBobotScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  userCreatorId: 'userCreatorId',
+  tanggal: 'tanggal',
+  umurAyam: 'umurAyam',
+  jumlahAyam: 'jumlahAyam',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SamplingBobotScalarFieldEnum = (typeof SamplingBobotScalarFieldEnum)[keyof typeof SamplingBobotScalarFieldEnum]
+
+
+export const SamplingBobotEkorScalarFieldEnum = {
+  id: 'id',
+  samplingId: 'samplingId',
+  bobotKg: 'bobotKg'
+} as const
+
+export type SamplingBobotEkorScalarFieldEnum = (typeof SamplingBobotEkorScalarFieldEnum)[keyof typeof SamplingBobotEkorScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3087,6 +3244,8 @@ export type GlobalOmitConfig = {
   ayamPindah?: Prisma.AyamPindahOmit
   ayamAfkir?: Prisma.AyamAfkirOmit
   karantinaAyam?: Prisma.KarantinaAyamOmit
+  samplingBobot?: Prisma.SamplingBobotOmit
+  samplingBobotEkor?: Prisma.SamplingBobotEkorOmit
 }
 
 /* Types for Logging */

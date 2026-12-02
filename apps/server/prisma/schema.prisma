@@ -24,6 +24,7 @@ model User {
   pakanCreated        PerhitunganPakan[]     @relation("PakanCreator")
   pakanExecuted       PerhitunganPakan[]     @relation("PakanExecutor")
   telurCreated        ProduksiTelur[]
+  samplingBobot       SamplingBobot[]
   pengadaanAyam       PengadaanAyam[]
   populasiAyam        PopulasiAyam[]
   ayamAfkir           AyamAfkir[]
@@ -93,6 +94,7 @@ model Kandang {
   treatments Treatment[]
   perhitunganPakan PerhitunganPakan[]
   produksiTelur ProduksiTelur[]
+  samplingBobot SamplingBobot[]
   pengadaanAyam PengadaanAyam[]
   populasiAyam  PopulasiAyam[]
   ayamAfkir     AyamAfkir[]
@@ -525,4 +527,36 @@ model KarantinaAyam {
 
   @@unique([kandangId, tanggal])
   @@map("karantina_ayam")
+}
+
+/// Weekly body weight sampling of one kandang.
+model SamplingBobot {
+  id            Int                 @id @default(autoincrement())
+  kandangId     Int                 @map("kandang_id")
+  userCreatorId Int?                @map("pencatat_user_id")
+  tanggal       DateTime            @db.Date
+  /// Weeks.
+  umurAyam      Int                 @map("umur")
+  /// Living birds on that day.
+  jumlahAyam    Int                 @map("jumlah_ayam_saat_ini")
+  createdAt     DateTime            @default(now()) @map("created_at")
+  updatedAt     DateTime            @updatedAt @map("updated_at")
+  kandang       Kandang             @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  userCreator   User?               @relation(fields: [userCreatorId], references: [id], onDelete: Restrict)
+  ekor          SamplingBobotEkor[]
+
+  @@unique([kandangId, tanggal])
+  @@index([tanggal])
+  @@map("sampling_bobot_ayam")
+}
+
+/// The weight of one sampled bird.
+model SamplingBobotEkor {
+  id         Int           @id @default(autoincrement())
+  samplingId Int           @map("sampling_bobot_ayam_id")
+  bobotKg    Decimal       @map("bobot_per_kg") @db.Decimal(8, 3)
+  sampling   SamplingBobot @relation(fields: [samplingId], references: [id], onDelete: Cascade)
+
+  @@index([samplingId])
+  @@map("sampling_bobot_ayam_per_ekor")
 }

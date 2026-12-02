@@ -182,3 +182,13 @@ export type AyamAfkir = Prisma.AyamAfkirModel
  * Daily care of the quarantined birds of one kandang. Egg weights are in grams.
  */
 export type KarantinaAyam = Prisma.KarantinaAyamModel
+/**
+ * Model SamplingBobot
+ * Weekly body weight sampling of one kandang.
+ */
+export type SamplingBobot = Prisma.SamplingBobotModel
+/**
+ * Model SamplingBobotEkor
+ * The weight of one sampled bird.
+ */
+export type SamplingBobotEkor = Prisma.SamplingBobotEkorModel
