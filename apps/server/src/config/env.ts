@@ -10,6 +10,8 @@ const envSchema = z.object({
   DATABASE_USER: z.string(),
   DATABASE_PASSWORD: z.string().default(""),
   DATABASE_NAME: z.string(),
+  UPLOAD_DIR: z.string().default("uploads"),
+  UPLOAD_MAX_SIZE_MB: z.coerce.number().positive().default(5),
 });
 
 export const env = envSchema.parse(process.env);

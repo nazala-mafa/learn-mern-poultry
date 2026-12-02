@@ -1,0 +1,51 @@
+/**
+ * Permission mapper — the single source of truth for every permission in the app.
+ *
+ * The `permissions` table is a mirror of this object (synced by `pnpm db:seed`).
+ * Rules:
+ *  - `id` is permanent: never change or reuse an id, only append new ones.
+ *  - `code` is what the code checks against (e.g. `requirePermission("user.read")`).
+ *  - To remove a permission, delete its entry; the seed removes the DB row too.
+ */
+export type PermissionDef = {
+  id: number;
+  code: string;
+  name: string;
+  group: string;
+  description?: string;
+};
+
+export const PERMISSIONS = {
+  // Users
+  USER_READ: { id: 1, code: "user.read", name: "View users", group: "User" },
+  USER_CREATE: { id: 2, code: "user.create", name: "Create users", group: "User" },
+  USER_UPDATE: { id: 3, code: "user.update", name: "Update users", group: "User" },
+  USER_DELETE: { id: 4, code: "user.delete", name: "Delete users", group: "User" },
+  USER_ASSIGN_ROLE: {
+    id: 5,
+    code: "user.assign_role",
+    name: "Assign roles to users",
+    group: "User",
+  },
+
+  // Roles & permissions (read-only: they are static data)
+  ROLE_READ: { id: 10, code: "role.read", name: "View roles & permissions", group: "Role" },
+
+  // Uploads
+  UPLOAD_CREATE: { id: 20, code: "upload.create", name: "Upload files", group: "Upload" },
+} as const satisfies Record<string, PermissionDef>;
+
+export type PermissionKey = keyof typeof PERMISSIONS;
+export type PermissionCode = (typeof PERMISSIONS)[PermissionKey]["code"];
+
+export const PERMISSION_LIST: readonly PermissionDef[] = Object.values(PERMISSIONS);
+export const PERMISSION_CODES = PERMISSION_LIST.map((p) => p.code) as [
+  PermissionCode,
+  ...PermissionCode[],
+];
+
+const byId = new Map(PERMISSION_LIST.map((p) => [p.id, p]));
+const byCode = new Map(PERMISSION_LIST.map((p) => [p.code, p]));
+
+export const permissionById = (id: number) => byId.get(id);
+export const permissionByCode = (code: string) => byCode.get(code);

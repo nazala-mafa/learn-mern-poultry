@@ -24,10 +24,13 @@ mern-poultry/
 │   │   ├── prisma.config.ts
 │   │   └── src/
 │   │       ├── config/env.ts    # .env validation (Zod)
-│   │       ├── lib/prisma.ts    # Prisma client + MySQL adapter
-│   │       ├── middlewares/     # error handler, 404
+│   │       ├── constants/       # static roles & permissions mappers
+│   │       ├── db/seed.ts       # syncs static roles & permissions to DB
 │   │       ├── docs/openapi.ts  # OpenAPI spec (Swagger)
-│   │       ├── routes/          # /api/health, /api/users
+│   │       ├── lib/prisma.ts    # Prisma client + MySQL adapter
+│   │       ├── mappers/         # DTO mappers (user, role)
+│   │       ├── middlewares/     # error handler, 404
+│   │       ├── routes/          # /api/health, /users, /uploads, /roles, /permissions
 │   │       ├── schemas/         # Zod schemas (validation + docs)
 │   │       ├── app.ts
 │   │       └── index.ts
@@ -76,6 +79,8 @@ pnpm dev
 | `CORS_ORIGIN` | `http://localhost:5173` |
 | `DATABASE_URL` | `mysql://root:1234@127.0.0.1:3306/learn_mern_poultry` |
 | `DATABASE_HOST` / `PORT` / `USER` / `PASSWORD` / `NAME` | used by the Prisma adapter at runtime |
+| `UPLOAD_DIR` | `uploads` |
+| `UPLOAD_MAX_SIZE_MB` | `5` |
 
 **`apps/web/.env`**
 
@@ -99,6 +104,7 @@ Run `make help` for the full list.
 | `make db-create` | Create the database |
 | `make db-migrate name=xxx` | Create/apply a migration |
 | `make db-deploy` | Apply migrations (production) |
+| `make db-seed` | Sync static roles & permissions to DB |
 | `make db-reset` | Reset the database (deletes all data) |
 | `make db-studio` | Prisma Studio |
 | `make clean` | Remove node_modules, dist, generated |
@@ -109,7 +115,15 @@ Run `make help` for the full list.
 | --- | --- | --- |
 | GET | `/api/health` | API and database status |
 | GET | `/api/users` | List users |
-| POST | `/api/users` | Create a user `{ email, name? }` |
+| POST | `/api/users` | Create a user `{ email, name?, password, avatarUri?, roles? }` |
+| GET | `/api/users/:id` | Get a user by id |
+| GET | `/api/users/:id/permissions` | Effective permission codes for a user |
+| PATCH | `/api/users/:id` | Update a user (partial) |
+| DELETE | `/api/users/:id` | Delete a user |
+| POST | `/api/uploads` | Upload a single file (`multipart/form-data`, field `file`) |
+| GET | `/api/roles` | List static roles & their permissions |
+| GET | `/api/roles/:code` | Get a single role by code |
+| GET | `/api/permissions` | List all static permissions |
 | GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |
 | GET | `/api/docs.json` | Raw OpenAPI 3.1 spec |
 

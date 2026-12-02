@@ -5,10 +5,46 @@ export const api = axios.create({
   withCredentials: true,
 });
 
+export type RoleSummary = {
+  id: number;
+  code: string;
+  name: string;
+};
+
+export type Role = RoleSummary & {
+  description: string | null;
+  permissions: string[];
+};
+
+export type Permission = {
+  id: number;
+  code: string;
+  name: string;
+  group: string;
+  description: string | null;
+};
+
 export type User = {
   id: number;
   email: string;
   name: string | null;
+  avatarUri: string | null;
+  roles: RoleSummary[];
   createdAt: string;
   updatedAt: string;
 };
+
+export type UploadResult = {
+  uri: string;
+  filename: string;
+  originalName: string;
+  mimetype: string;
+  size: number;
+};
+
+/** Upload a single file through the shared POST /uploads endpoint. */
+export async function uploadFile(file: File) {
+  const form = new FormData();
+  form.append("file", file);
+  return (await api.post<UploadResult>("/uploads", form)).data;
+}

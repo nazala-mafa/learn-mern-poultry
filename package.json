@@ -11,6 +11,7 @@
     "lint": "pnpm -r lint",
     "db:generate": "pnpm --filter server prisma:generate",
     "db:migrate": "pnpm --filter server prisma:migrate",
+    "db:seed": "pnpm --filter server db:seed",
     "db:studio": "pnpm --filter server prisma:studio"
   },
   "devDependencies": {

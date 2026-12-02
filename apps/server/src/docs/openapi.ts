@@ -1,7 +1,19 @@
 import { OpenAPIRegistry, OpenApiGeneratorV31 } from "@asteasolutions/zod-to-openapi";
 import { z } from "zod";
 import { env } from "../config/env.js";
-import { createUserSchema, userSchema } from "../schemas/user.js";
+import {
+  createUserSchema,
+  updateUserSchema,
+  userIdParamSchema,
+  userSchema,
+} from "../schemas/user.js";
+import { uploadSchema } from "../schemas/upload.js";
+import {
+  permissionCodeSchema,
+  permissionSchema,
+  roleCodeParamSchema,
+  roleSchema,
+} from "../schemas/role.js";
 
 const registry = new OpenAPIRegistry();
 
@@ -57,7 +69,119 @@ registry.registerPath({
   responses: {
     201: json(userSchema, "User created"),
     400: json(errorSchema, "Validation error"),
-    500: json(errorSchema, "Internal error (e.g. duplicate email)"),
+    409: json(errorSchema, "Email already in use"),
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/users/{id}",
+  tags: ["Users"],
+  summary: "Get a user by id",
+  request: { params: userIdParamSchema },
+  responses: {
+    200: json(userSchema, "The user"),
+    400: json(errorSchema, "Invalid id"),
+    404: json(errorSchema, "User not found"),
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/users/{id}/permissions",
+  tags: ["Users"],
+  summary: "Get a user's effective permission codes (union of all their roles)",
+  request: { params: userIdParamSchema },
+  responses: {
+    200: json(z.array(permissionCodeSchema), "Permission codes"),
+    400: json(errorSchema, "Invalid id"),
+    404: json(errorSchema, "User not found"),
+  },
+});
+
+registry.registerPath({
+  method: "patch",
+  path: "/users/{id}",
+  tags: ["Users"],
+  summary: "Update a user (partial; password is re-hashed if sent)",
+  request: {
+    params: userIdParamSchema,
+    body: { required: true, content: { "application/json": { schema: updateUserSchema } } },
+  },
+  responses: {
+    200: json(userSchema, "User updated"),
+    400: json(errorSchema, "Validation error"),
+    404: json(errorSchema, "User not found"),
+    409: json(errorSchema, "Email already in use"),
+  },
+});
+
+registry.registerPath({
+  method: "delete",
+  path: "/users/{id}",
+  tags: ["Users"],
+  summary: "Delete a user",
+  request: { params: userIdParamSchema },
+  responses: {
+    204: { description: "User deleted" },
+    400: json(errorSchema, "Invalid id"),
+    404: json(errorSchema, "User not found"),
+  },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/uploads",
+  tags: ["Uploads"],
+  summary: "Upload a single file (jpeg, png, webp, gif, pdf)",
+  description: `Generic upload endpoint used by every feature. Max ${env.UPLOAD_MAX_SIZE_MB} MB. Use the returned \`uri\` (e.g. as a user's \`avatarUri\`); the file is served at that path.`,
+  request: {
+    body: {
+      required: true,
+      content: {
+        "multipart/form-data": {
+          schema: z.object({ file: z.string().meta({ format: "binary" }) }),
+        },
+      },
+    },
+  },
+  responses: {
+    201: json(uploadSchema, "File stored"),
+    400: json(errorSchema, "Missing file"),
+    413: json(errorSchema, "File too large"),
+    415: json(errorSchema, "Unsupported file type"),
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/roles",
+  tags: ["Roles & Permissions"],
+  summary: "List roles with their permission codes (static data)",
+  responses: {
+    200: json(z.array(roleSchema), "List of roles"),
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/roles/{code}",
+  tags: ["Roles & Permissions"],
+  summary: "Get a role by code",
+  request: { params: roleCodeParamSchema },
+  responses: {
+    200: json(roleSchema, "The role"),
+    400: json(errorSchema, "Unknown role code"),
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/permissions",
+  tags: ["Roles & Permissions"],
+  summary: "List every permission in the app (static data)",
+  responses: {
+    200: json(z.array(permissionSchema), "List of permissions"),
   },
 });
 

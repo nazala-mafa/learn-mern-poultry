@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 .PHONY: help install setup env dev dev-server dev-web build lint typecheck \
-        db-create db-generate db-migrate db-deploy db-reset db-studio clean
+        db-create db-generate db-migrate db-deploy db-seed db-reset db-studio clean
 
 DB_HOST ?= 127.0.0.1
 DB_PORT ?= 3306
@@ -19,7 +19,7 @@ env: ## Copy .env.example to .env if .env is missing
 	@test -f apps/web/.env || cp apps/web/.env.example apps/web/.env
 	@echo ".env ready"
 
-setup: install env db-create db-migrate ## First-time setup: install, env, create DB, migrate
+setup: install env db-create db-migrate db-seed ## First-time setup: install, env, create DB, migrate, seed
 
 dev: ## Run server and web together
 	pnpm dev
@@ -51,6 +51,9 @@ db-migrate: ## Create/apply migrations (dev). Usage: make db-migrate name=add_ch
 
 db-deploy: ## Apply migrations (production)
 	pnpm --filter server exec prisma migrate deploy
+
+db-seed: ## Sync static roles & permissions into the database
+	pnpm db:seed
 
 db-reset: ## Reset the database (DELETES ALL DATA)
 	pnpm --filter server exec prisma migrate reset

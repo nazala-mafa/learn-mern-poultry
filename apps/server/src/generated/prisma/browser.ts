@@ -22,3 +22,24 @@ export * from './enums.js';
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Role
+ * Static data: rows are synced from src/constants/roles.ts by `pnpm db:seed`.
+ * `id` is NOT auto-incremented so the ids stay identical to the mapper.
+ */
+export type Role = Prisma.RoleModel
+/**
+ * Model Permission
+ * Static data: rows are synced from src/constants/permissions.ts by `pnpm db:seed`.
+ */
+export type Permission = Prisma.PermissionModel
+/**
+ * Model UserRole
+ * 
+ */
+export type UserRole = Prisma.UserRoleModel
+/**
+ * Model RolePermission
+ * Static data: synced from the `permissions` list of each role in src/constants/roles.ts.
+ */
+export type RolePermission = Prisma.RolePermissionModel

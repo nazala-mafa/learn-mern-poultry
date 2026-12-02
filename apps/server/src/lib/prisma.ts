@@ -12,4 +12,8 @@ const adapter = new PrismaMariaDb({
   allowPublicKeyRetrieval: true,
 });
 
-export const prisma = new PrismaClient({ adapter });
+export const prisma = new PrismaClient({
+  adapter,
+  // Never return password hashes unless a query explicitly opts in.
+  omit: { user: { password: true } },
+});
