@@ -11,6 +11,7 @@ import { FormField } from "@/components/form-modal";
 import { today } from "../treatment/month";
 import { errorMessage, formatKg, Message, OptionSelect, UserSelect } from "../pemberian-pakan/shared";
 import { LIST_HREF } from "./list";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 /** Add (no `id`) or edit the harvest of one kandang and day. */
@@ -21,13 +22,13 @@ export function TelurFormPage({ id }: { id?: number }) {
   return <TelurForm data={detail.data} />;
 }
 
-const COLUMNS: { key: keyof TelurJumlah; label: string; step: number }[] = [
-  { key: "jumlahBagus", label: t.eggs.goodCount, step: 1 },
-  { key: "beratBagus", label: t.eggs.goodKg, step: 0.001 },
-  { key: "jumlahPutih", label: t.eggs.whiteCount, step: 1 },
-  { key: "beratPutih", label: t.eggs.whiteKg, step: 0.001 },
-  { key: "jumlahReject", label: t.eggs.rejectCount, step: 1 },
-  { key: "beratReject", label: t.eggs.rejectKg, step: 0.001 },
+const COLUMNS: { key: keyof TelurJumlah; label: string; decimals: number }[] = [
+  { key: "jumlahBagus", label: t.eggs.goodCount, decimals: 0 },
+  { key: "beratBagus", label: t.eggs.goodKg, decimals: 3 },
+  { key: "jumlahPutih", label: t.eggs.whiteCount, decimals: 0 },
+  { key: "beratPutih", label: t.eggs.whiteKg, decimals: 3 },
+  { key: "jumlahReject", label: t.eggs.rejectCount, decimals: 0 },
+  { key: "beratReject", label: t.eggs.rejectKg, decimals: 3 },
 ];
 
 type CountKey = "umurAyam" | "jumlahAyam" | "jumlahAyamPengadaan";
@@ -84,14 +85,12 @@ function TelurForm({ data }: { data?: TelurDetail }) {
 
   const countInput = (key: CountKey, label: string) => (
     <FormField label={label} htmlFor={key}>
-      <Input
+      <NumberInput
         id={key}
-        type="number"
         required
         min={0}
-        step={1}
         value={count(key)}
-        onChange={(e) => setCounts((c) => ({ ...c, [key]: e.target.value }))}
+        onValueChange={(v) => setCounts((c) => ({ ...c, [key]: v }))}
       />
     </FormField>
   );
@@ -146,17 +145,16 @@ function TelurForm({ data }: { data?: TelurDetail }) {
                 {items.map((item) => (
                   <TableRow key={item.flockId}>
                     <TableCell>{item.flock}</TableCell>
-                    {COLUMNS.map(({ key, label, step }) => (
+                    {COLUMNS.map(({ key, label, decimals }) => (
                       <TableCell key={key}>
-                        <Input
-                          type="number"
+                        <NumberInput
                           min={0}
-                          step={step}
+                          decimals={decimals}
                           placeholder="0"
                           className="w-28"
                           aria-label={`${label} ${item.flock}`}
                           value={value(item.flockId, key)}
-                          onChange={(e) => setEdits((current) => ({ ...current, [`${item.flockId}:${key}`]: e.target.value }))}
+                          onValueChange={(v) => setEdits((current) => ({ ...current, [`${item.flockId}:${key}`]: v }))}
                         />
                       </TableCell>
                     ))}

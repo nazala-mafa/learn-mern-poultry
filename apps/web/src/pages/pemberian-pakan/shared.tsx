@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import axios from "axios";
 import { useUsers } from "@/lib/queries";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/form-modal";
+import { FormField, NoOptions } from "@/components/form-modal";
 import { t } from "@/lib/i18n";
 
 export const LIST_HREF = "#/pemberian-pakan";
@@ -47,6 +47,7 @@ export function OptionSelect({ id, label, options, value, onChange, optional, di
                 {o.nama}
               </SelectItem>
             ))}
+            {options.length === 0 && <NoOptions />}
           </SelectGroup>
         </SelectContent>
       </Select>

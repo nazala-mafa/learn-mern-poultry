@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DataTable } from "@/components/data-table";
-import { FormField, FormModal } from "@/components/form-modal";
+import { FormField, FormModal, NoOptions } from "@/components/form-modal";
 import { monthLabel, today } from "./month";
 import { t } from "@/lib/i18n";
 
@@ -47,6 +47,7 @@ function NewScheduleModal({ kandang, onClose }: { kandang: { id: number; nama: s
                   {k.nama}
                 </SelectItem>
               ))}
+              {kandang.length === 0 && <NoOptions />}
             </SelectGroup>
           </SelectContent>
         </Select>

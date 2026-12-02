@@ -76,6 +76,11 @@ export function FormModal({
 }
 
 /** Label plus control. Give the control the same `id` as `htmlFor`. */
+/** Shown inside a dropdown that has nothing to pick. */
+export function NoOptions() {
+  return <p className="text-muted-foreground px-3 py-2 text-sm">{t.common.noData}</p>;
+}
+
 export function FormField({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
   return (
     <div className="grid gap-2">

@@ -17,6 +17,7 @@ import { today } from "../treatment/month";
 import { dateLabel, errorMessage, Message, OptionSelect } from "../pemberian-pakan/shared";
 import { formatNumber, SaveModal, useModal } from "../master-kandang/kandang/shared";
 import { dateColumn, ListCard, numberColumn, QUERY_KEY, usePopulasiGet } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 const LIST_HREF = "#/populasi-ayam";
@@ -271,16 +272,14 @@ function PipaTable({ data, url, tanggal, isNew }: { data: Day; url: string; tang
   });
 
   const numberInput = (label: string, value: number, onChange: (n: number) => void) => (
-    <Input
-      type="number"
+    <NumberInput
       min={0}
-      step={1}
       className="w-24"
       aria-label={label}
       disabled={readOnly}
-      value={value || ""}
+      value={value ? String(value) : ""}
       placeholder="0"
-      onChange={(e) => onChange(Number(e.target.value))}
+      onValueChange={(v) => onChange(Number(v))}
     />
   );
 
@@ -303,64 +302,68 @@ function PipaTable({ data, url, tanggal, isNew }: { data: Day; url: string; tang
           {blocked && <p className="text-destructive text-sm">{blocked}</p>}
         </CardHeader>
         <CardContent className="min-w-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t.flock.label}</TableHead>
-                <TableHead>{t.chicken.pipe}</TableHead>
-                <TableHead>{t.chicken.before}</TableHead>
-                <TableHead>{t.chicken.after}</TableHead>
-                {COUNTS.map((c) => (
-                  <TableHead key={c.key}>{c.label}</TableHead>
-                ))}
-                <TableHead>{t.chicken.moveTo}</TableHead>
-                <TableHead>{t.chicken.moveCount}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((r) => (
-                <TableRow key={r.pipaId}>
-                  <TableCell>{r.flock}</TableCell>
-                  <TableCell>{r.pipa}</TableCell>
-                  <TableCell className="tabular-nums">{formatNumber(r.sehatSebelum)}</TableCell>
-                  <TableCell className={`tabular-nums ${after(r) < 0 ? "text-destructive" : ""}`}>{formatNumber(after(r))}</TableCell>
+          {rows.length === 0 ? (
+            <Message>{t.feeding.noPipe}</Message>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t.flock.label}</TableHead>
+                  <TableHead>{t.chicken.pipe}</TableHead>
+                  <TableHead>{t.chicken.before}</TableHead>
+                  <TableHead>{t.chicken.after}</TableHead>
                   {COUNTS.map((c) => (
-                    <TableCell key={c.key}>{numberInput(`${c.label} ${r.pipa}`, r[c.key], (n) => update(r.pipaId, { [c.key]: n }))}</TableCell>
+                    <TableHead key={c.key}>{c.label}</TableHead>
                   ))}
-                  <TableCell>
-                    <select
-                      className="border-input bg-background h-9 rounded-md border px-2 text-sm disabled:opacity-50"
-                      aria-label={`${t.chicken.moveTo} ${r.pipa}`}
-                      disabled={readOnly}
-                      value={r.tujuan}
-                      onChange={(e) => update(r.pipaId, { tujuan: e.target.value })}
-                    >
-                      <option value="">–</option>
-                      {rows
-                        .filter((o) => o.pipaId !== r.pipaId)
-                        .map((o) => (
-                          <option key={o.pipaId} value={o.pipaId}>
-                            {o.pipa}
-                          </option>
-                        ))}
-                    </select>
-                  </TableCell>
-                  <TableCell>{numberInput(`${t.chicken.moveCount} ${r.pipa}`, r.jumlahPindah, (n) => update(r.pipaId, { jumlahPindah: n }))}</TableCell>
+                  <TableHead>{t.chicken.moveTo}</TableHead>
+                  <TableHead>{t.chicken.moveCount}</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-            <TableFooter>
-              <TableRow>
-                <TableCell colSpan={2}>{t.common.total}</TableCell>
-                <TableCell>{total((r) => r.sehatSebelum)}</TableCell>
-                <TableCell>{total(after)}</TableCell>
-                {COUNTS.map((c) => (
-                  <TableCell key={c.key}>{total((r) => r[c.key])}</TableCell>
+              </TableHeader>
+              <TableBody>
+                {rows.map((r) => (
+                  <TableRow key={r.pipaId}>
+                    <TableCell>{r.flock}</TableCell>
+                    <TableCell>{r.pipa}</TableCell>
+                    <TableCell className="tabular-nums">{formatNumber(r.sehatSebelum)}</TableCell>
+                    <TableCell className={`tabular-nums ${after(r) < 0 ? "text-destructive" : ""}`}>{formatNumber(after(r))}</TableCell>
+                    {COUNTS.map((c) => (
+                      <TableCell key={c.key}>{numberInput(`${c.label} ${r.pipa}`, r[c.key], (n) => update(r.pipaId, { [c.key]: n }))}</TableCell>
+                    ))}
+                    <TableCell>
+                      <select
+                        className="border-input bg-background h-9 rounded-md border px-2 text-sm disabled:opacity-50"
+                        aria-label={`${t.chicken.moveTo} ${r.pipa}`}
+                        disabled={readOnly}
+                        value={r.tujuan}
+                        onChange={(e) => update(r.pipaId, { tujuan: e.target.value })}
+                      >
+                        <option value="">–</option>
+                        {rows
+                          .filter((o) => o.pipaId !== r.pipaId)
+                          .map((o) => (
+                            <option key={o.pipaId} value={o.pipaId}>
+                              {o.pipa}
+                            </option>
+                          ))}
+                      </select>
+                    </TableCell>
+                    <TableCell>{numberInput(`${t.chicken.moveCount} ${r.pipa}`, r.jumlahPindah, (n) => update(r.pipaId, { jumlahPindah: n }))}</TableCell>
+                  </TableRow>
                 ))}
-                <TableCell colSpan={2} />
-              </TableRow>
-            </TableFooter>
-          </Table>
+              </TableBody>
+              <TableFooter>
+                <TableRow>
+                  <TableCell colSpan={2}>{t.common.total}</TableCell>
+                  <TableCell>{total((r) => r.sehatSebelum)}</TableCell>
+                  <TableCell>{total(after)}</TableCell>
+                  {COUNTS.map((c) => (
+                    <TableCell key={c.key}>{total((r) => r[c.key])}</TableCell>
+                  ))}
+                  <TableCell colSpan={2} />
+                </TableRow>
+              </TableFooter>
+            </Table>
+          )}
         </CardContent>
       </Card>
       <div className="flex justify-end gap-2">

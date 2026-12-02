@@ -16,6 +16,7 @@ import { today } from "../treatment/month";
 import { errorMessage, Message, OptionSelect, dateLabel } from "../pemberian-pakan/shared";
 import { formatNumber, SaveModal, useModal } from "../master-kandang/kandang/shared";
 import { dateColumn, ListCard, numberColumn, QUERY_KEY, textColumn, usePopulasiGet } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 const LIST_HREF = "#/pengadaan-ayam";
@@ -154,16 +155,17 @@ function CreateForm() {
     onError: (err) => toast.error(errorMessage(err, t.common.saveFailed)),
   });
 
-  const field = (key: keyof typeof values, label: string, type = "number", extra: object = { min: 0 }) => (
+  const set = (key: keyof typeof values) => (value: string) => setValues((v) => ({ ...v, [key]: value }));
+
+  const field = (key: keyof typeof values, label: string, type = "text") => (
     <FormField label={label} htmlFor={key}>
-      <Input
-        id={key}
-        type={type}
-        required={key !== "catatan"}
-        {...(type === "number" ? extra : {})}
-        value={values[key]}
-        onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
-      />
+      <Input id={key} type={type} required={key !== "catatan"} value={values[key]} onChange={(e) => set(key)(e.target.value)} />
+    </FormField>
+  );
+
+  const numberField = (key: keyof typeof values, label: string, limits: { min?: number; allowNegative?: boolean } = { min: 0 }) => (
+    <FormField label={label} htmlFor={key}>
+      <NumberInput id={key} required {...limits} value={values[key]} onValueChange={set(key)} />
     </FormField>
   );
 
@@ -182,13 +184,13 @@ function CreateForm() {
         <CardContent className="grid gap-4 sm:grid-cols-2">
           {field("tanggal", t.chicken.arrivalDate, "date")}
           <OptionSelect id="kandang" label={t.nav.kandang} options={kandang.data?.data ?? []} value={kandangId} onChange={setKandangId} />
-          {field("umurAyam", t.chicken.ageWeeks)}
-          {field("penyesuaianHari", t.chicken.ageAdjust, "number", {})}
-          {field("jumlahDatang", t.chicken.arrived, "number", { min: 1 })}
-          {field("jumlahSakit", t.chicken.sick)}
-          {field("jumlahMati", t.chicken.dead)}
-          {field("kondisiAyam", t.chicken.condition, "text")}
-          {field("catatan", t.chicken.note, "text")}
+          {numberField("umurAyam", t.chicken.ageWeeks)}
+          {numberField("penyesuaianHari", t.chicken.ageAdjust, { allowNegative: true })}
+          {numberField("jumlahDatang", t.chicken.arrived, { min: 1 })}
+          {numberField("jumlahSakit", t.chicken.sick)}
+          {numberField("jumlahMati", t.chicken.dead)}
+          {field("kondisiAyam", t.chicken.condition)}
+          {field("catatan", t.chicken.note)}
         </CardContent>
       </Card>
       <div className="flex justify-end gap-2">
@@ -287,6 +289,7 @@ function EditForm({ data }: { data: Detail }) {
             </div>
           ),
         )}
+        {!canUpdate && !berkas.some((b) => b.jenis === jenis) && <p className="text-muted-foreground text-sm">{t.common.noData}</p>}
         {canUpdate && <Input type="file" accept={accept} aria-label={`${t.chicken.addFile} ${title}`} disabled={uploading} onChange={(e) => upload(jenis, e)} />}
       </CardContent>
     </Card>
@@ -342,38 +345,41 @@ function EditForm({ data }: { data: Detail }) {
           <CardTitle>{t.chicken.distribution}</CardTitle>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t.flock.label}</TableHead>
-                <TableHead>{t.chicken.pipe}</TableHead>
-                <TableHead>{t.chicken.capacity}</TableHead>
-                <TableHead>{t.chicken.housed}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.pipas.map((p) => (
-                <TableRow key={p.id}>
-                  <TableCell>{p.flock}</TableCell>
-                  <TableCell>{p.nama}</TableCell>
-                  <TableCell>{formatNumber(p.kapasitas)}</TableCell>
-                  <TableCell>
-                    <Input
-                      type="number"
-                      min={0}
-                      max={p.kapasitas}
-                      className="w-28"
-                      aria-label={`${t.chicken.housed} ${p.nama}`}
-                      title={p.locked ? t.chicken.locked : undefined}
-                      disabled={p.locked || !canUpdate}
-                      value={amounts[p.id] ?? ""}
-                      onChange={(e) => setAmounts((a) => ({ ...a, [p.id]: e.target.value }))}
-                    />
-                  </TableCell>
+          {data.pipas.length === 0 ? (
+            <Message>{t.feeding.noPipe}</Message>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t.flock.label}</TableHead>
+                  <TableHead>{t.chicken.pipe}</TableHead>
+                  <TableHead>{t.chicken.capacity}</TableHead>
+                  <TableHead>{t.chicken.housed}</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {data.pipas.map((p) => (
+                  <TableRow key={p.id}>
+                    <TableCell>{p.flock}</TableCell>
+                    <TableCell>{p.nama}</TableCell>
+                    <TableCell>{formatNumber(p.kapasitas)}</TableCell>
+                    <TableCell>
+                      <NumberInput
+                        min={0}
+                        max={p.kapasitas}
+                        className="w-28"
+                        aria-label={`${t.chicken.housed} ${p.nama}`}
+                        title={p.locked ? t.chicken.locked : undefined}
+                        disabled={p.locked || !canUpdate}
+                        value={amounts[p.id] ?? ""}
+                        onValueChange={(v) => setAmounts((a) => ({ ...a, [p.id]: v }))}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </CardContent>
       </Card>
 

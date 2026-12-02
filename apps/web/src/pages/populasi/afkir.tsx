@@ -10,6 +10,7 @@ import { FormField } from "@/components/form-modal";
 import { dateLabel } from "../pemberian-pakan/shared";
 import { formatNumber, SaveModal, useModal } from "../master-kandang/kandang/shared";
 import { dateColumn, ListCard, numberColumn, QUERY_KEY, textColumn } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 type Row = {
@@ -85,7 +86,7 @@ function EditModal({ row, onClose }: { row: Row; onClose: () => void }) {
         </datalist>
       </FormField>
       <FormField label={t.chicken.price} htmlFor="harga">
-        <Input id="harga" type="number" min={0} step="0.01" value={harga} onChange={(e) => setHarga(e.target.value)} />
+        <NumberInput id="harga" min={0} decimals={2} value={harga} onValueChange={setHarga} />
       </FormField>
       <FormField label={t.chicken.cause} htmlFor="penyebab">
         <Input id="penyebab" required maxLength={500} value={penyebab} onChange={(e) => setPenyebab(e.target.value)} />

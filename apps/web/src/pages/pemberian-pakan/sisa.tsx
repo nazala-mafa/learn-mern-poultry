@@ -6,10 +6,10 @@ import { api, type PakanDetail } from "@/lib/api";
 import { usePakan } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { SaveModal } from "../master-kandang/kandang/shared";
 import { dateLabel, errorMessage, formatKg, LIST_HREF, Message, UserSelect } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 /** Records the feeding of one calculation: who did it and what was left per flock. */
@@ -116,15 +116,14 @@ function SisaForm({ data }: { data: PakanDetail }) {
                     <TableCell className="text-right">{formatKg((f.kg * pagi) / 100)}</TableCell>
                     <TableCell className="text-right">{formatKg((f.kg * sore) / 100)}</TableCell>
                     <TableCell>
-                      <Input
-                        type="number"
+                      <NumberInput
                         required
                         min={0}
-                        step={0.01}
+                        decimals={2}
                         className="w-28"
                         aria-label={t.feeding.leftoverFor(f.nama)}
                         value={sisa[f.flockId]}
-                        onChange={(e) => setSisa((s) => ({ ...s, [f.flockId]: e.target.value }))}
+                        onValueChange={(v) => setSisa((s) => ({ ...s, [f.flockId]: v }))}
                       />
                     </TableCell>
                     <TableCell className="text-right">{formatKg(f.kg - Number(sisa[f.flockId]))}</TableCell>

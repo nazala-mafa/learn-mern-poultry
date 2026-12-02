@@ -2,6 +2,9 @@
 export const id = {
   locale: "id-ID",
   common: {
+    invalidNumber: "Angka tidak valid",
+    minNumber: (min: string) => `Nilai minimal ${min}`,
+    maxNumber: (max: string) => `Nilai maksimal ${max}`,
     forbidden: "Anda tidak memiliki akses ke halaman ini.",
     add: (name: string) => `Tambah ${name}`,
     edit: "Edit",

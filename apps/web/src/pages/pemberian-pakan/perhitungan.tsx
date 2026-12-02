@@ -12,6 +12,7 @@ import { FormField } from "@/components/form-modal";
 import { SaveModal } from "../master-kandang/kandang/shared";
 import { today } from "../treatment/month";
 import { errorMessage, formatKg, LIST_HREF, Message, OptionSelect } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 /** Add (no `id`) or edit the calculation of one kandang and day. */
@@ -103,14 +104,11 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
 
   const input = (key: "tanggal" | "waktuPagi" | "waktuSore" | "proporsiPagi" | "proporsiSore", label: string, type: string) => (
     <FormField label={label} htmlFor={key}>
-      <Input
-        id={key}
-        type={type}
-        required
-        {...(type === "number" && { min: 0, max: 100, step: 0.01 })}
-        value={form[key]}
-        onChange={(e) => set(key)(e.target.value)}
-      />
+      {type === "number" ? (
+        <NumberInput id={key} required min={0} max={100} decimals={2} value={form[key]} onValueChange={set(key)} />
+      ) : (
+        <Input id={key} type={type} required value={form[key]} onChange={(e) => set(key)(e.target.value)} />
+      )}
     </FormField>
   );
 
@@ -137,7 +135,7 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
             />
             <OptionSelect id="jenis" label={t.nav.feedType} options={jenisPakan.data?.data ?? []} value={form.jenisPakanId} onChange={set("jenisPakanId")} />
             <FormField label={t.feeding.ageWeeks} htmlFor="umur">
-              <Input id="umur" type="number" required min={0} max={1000} value={umurAyam} onChange={(e) => setUmurEdit(e.target.value)} />
+              <NumberInput id="umur" required min={0} max={1000} value={umurAyam} onValueChange={setUmurEdit} />
             </FormField>
             {input("proporsiPagi", t.feeding.morningShare, "number")}
             {input("waktuPagi", t.feeding.morningTime, "time")}
@@ -153,7 +151,7 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
           <CardHeader className="flex flex-wrap items-center justify-between gap-3">
             <CardTitle>{t.feeding.perPipe}</CardTitle>
             <div className="flex gap-2">
-              <Input type="number" min={0} aria-label={t.feeding.gramsAll} placeholder={t.feeding.grams} className="w-36" value={bulk} onChange={(e) => setBulk(e.target.value)} />
+              <NumberInput aria-label={t.feeding.gramsAll} placeholder={t.feeding.grams} className="w-36" value={bulk} onValueChange={setBulk} />
               <Button
                 type="button"
                 variant="outline"
@@ -193,15 +191,13 @@ function PerhitunganForm({ data }: { data?: PakanDetail }) {
                       <TableCell>{item.pipa}</TableCell>
                       {(["jumlahAyam", "perEkor"] as const).map((key) => (
                         <TableCell key={key}>
-                          <Input
-                            type="number"
+                          <NumberInput
                             required
                             min={0}
-                            step={1}
                             className="w-28"
                             aria-label={(key === "perEkor" ? t.feeding.gramsFor : t.feeding.chickensFor)(item.pipa)}
                             value={values[item.pipaId][key]}
-                            onChange={(e) => setValue(item.pipaId, key, e.target.value)}
+                            onValueChange={(v) => setValue(item.pipaId, key, v)}
                           />
                         </TableCell>
                       ))}

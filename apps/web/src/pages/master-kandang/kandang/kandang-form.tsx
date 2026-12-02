@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { api, type Kandang } from "@/lib/api";
 import { useStrains, useUsers } from "@/lib/queries";
-import { FormField } from "@/components/form-modal";
+import { FormField, NoOptions } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SaveModal } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -20,14 +21,11 @@ function TextField(props: { id: string; label: string; value: string; onChange: 
   const { id, label, value, onChange, number: max } = props;
   return (
     <FormField label={label} htmlFor={id}>
-      <Input
-        id={id}
-        required
-        {...(max ? { type: "number", min: 1, max, step: 1 } : { maxLength: 100, pattern: ".*\\S.*" })}
-        placeholder={t.common.enter(label)}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-      />
+      {max ? (
+        <NumberInput id={id} required min={1} max={max} placeholder={t.common.enter(label)} value={value} onValueChange={onChange} />
+      ) : (
+        <Input id={id} required maxLength={100} pattern=".*\\S.*" placeholder={t.common.enter(label)} value={value} onChange={(e) => onChange(e.target.value)} />
+      )}
     </FormField>
   );
 }
@@ -84,6 +82,7 @@ export function KandangForm({ kandang, onClose }: { kandang: Kandang | null; onC
                   {s.name}
                 </SelectItem>
               ))}
+              {strains.data?.data.length === 0 && <NoOptions />}
             </SelectGroup>
           </SelectContent>
         </Select>

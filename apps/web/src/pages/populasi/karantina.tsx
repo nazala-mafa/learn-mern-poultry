@@ -11,20 +11,22 @@ import { today } from "../treatment/month";
 import { dateLabel, OptionSelect } from "../pemberian-pakan/shared";
 import { SaveModal, useModal } from "../master-kandang/kandang/shared";
 import { dateColumn, ListCard, numberColumn, QUERY_KEY, textColumn, usePopulasiGet } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
+// [key, label, decimals]
 const NUMBERS = [
-  ["ayamMati", t.chicken.dead, 1],
-  ["ayamAfkir", t.chicken.culled, 1],
-  ["pemberianPakan", t.chicken.feed, 0.01],
-  ["sisaPakan", t.chicken.feedLeft, 0.01],
-  ["telurBagus", t.chicken.eggGood, 1],
-  ["telurRetak", t.chicken.eggCracked, 1],
-  ["telurRusak", t.chicken.eggBroken, 1],
-  ["beratBagus", t.chicken.weightGood, 1],
-  ["beratRetak", t.chicken.weightCracked, 1],
-  ["beratRusak", t.chicken.weightBroken, 1],
-  ["jumlahDiobati", t.chicken.treated, 1],
+  ["ayamMati", t.chicken.dead, 0],
+  ["ayamAfkir", t.chicken.culled, 0],
+  ["pemberianPakan", t.chicken.feed, 2],
+  ["sisaPakan", t.chicken.feedLeft, 2],
+  ["telurBagus", t.chicken.eggGood, 0],
+  ["telurRetak", t.chicken.eggCracked, 0],
+  ["telurRusak", t.chicken.eggBroken, 0],
+  ["beratBagus", t.chicken.weightGood, 0],
+  ["beratRetak", t.chicken.weightCracked, 0],
+  ["beratRusak", t.chicken.weightBroken, 0],
+  ["jumlahDiobati", t.chicken.treated, 0],
 ] as const;
 
 const TEXTS = [
@@ -124,11 +126,11 @@ function KarantinaModal({ row, onClose }: { row: Row | null; onClose: () => void
           <Input id="tanggal" type="date" required disabled={!!row} value={tanggal} onChange={(e) => setTanggal(e.target.value)} />
         </FormField>
         <FormField label={t.chicken.totalQuarantine} htmlFor="total">
-          <Input id="total" type="number" min={0} required disabled={!!row} value={totalValue} onChange={(e) => setTotal(e.target.value)} />
+          <NumberInput id="total" min={0} required disabled={!!row} value={totalValue} onValueChange={setTotal} />
         </FormField>
-        {NUMBERS.map(([key, label, step]) => (
+        {NUMBERS.map(([key, label, decimals]) => (
           <FormField key={key} label={label} htmlFor={key}>
-            <Input id={key} type="number" min={0} step={step} placeholder="0" value={values[key]} onChange={(e) => set(key, e.target.value)} />
+            <NumberInput id={key} min={0} decimals={decimals} placeholder="0" value={values[key]} onValueChange={(v) => set(key, v)} />
           </FormField>
         ))}
         {TEXTS.map(([key, label]) => (

@@ -13,6 +13,7 @@ import { FormField } from "@/components/form-modal";
 import { today } from "../treatment/month";
 import { errorMessage, Message, OptionSelect } from "../pemberian-pakan/shared";
 import { LIST_HREF } from "./list";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 /** Add (no `id`) or edit one sampling. */
@@ -71,14 +72,12 @@ function SamplingForm({ data }: { data?: SamplingDetail }) {
 
   const countInput = (key: CountKey, label: string) => (
     <FormField label={label} htmlFor={key}>
-      <Input
+      <NumberInput
         id={key}
-        type="number"
         required
         min={0}
-        step={1}
         value={count(key)}
-        onChange={(e) => setCounts((c) => ({ ...c, [key]: e.target.value }))}
+        onValueChange={(v) => setCounts((c) => ({ ...c, [key]: v }))}
       />
     </FormField>
   );
@@ -141,17 +140,16 @@ function SamplingForm({ data }: { data?: SamplingDetail }) {
                 <TableRow key={bird.key}>
                   <TableCell>{index + 1}</TableCell>
                   <TableCell>
-                    <Input
-                      type="number"
+                    <NumberInput
                       min={0.001}
                       max={20}
-                      step={0.001}
+                      decimals={3}
                       className="w-40"
                       aria-label={`${t.sampling.weight} ${index + 1}`}
                       // A row just added takes the cursor, so weights can be typed one after another.
                       autoFocus={bird.key > 0 && bird.value === ""}
                       value={bird.value}
-                      onChange={(e) => setBirds((list) => list.map((b) => (b.key === bird.key ? { ...b, value: e.target.value } : b)))}
+                      onValueChange={(value) => setBirds((list) => list.map((b) => (b.key === bird.key ? { ...b, value } : b)))}
                       onKeyDown={(e) => {
                         if (e.key !== "Enter") return;
                         e.preventDefault();

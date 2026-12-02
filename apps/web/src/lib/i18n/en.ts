@@ -3,6 +3,9 @@ import type { Dictionary } from ".";
 export const en: Dictionary = {
   locale: "en-GB",
   common: {
+    invalidNumber: "Invalid number",
+    minNumber: (min: string) => `Minimum value is ${min}`,
+    maxNumber: (max: string) => `Maximum value is ${max}`,
     forbidden: "You do not have access to this page.",
     add: (name) => `Add ${name}`,
     edit: "Edit",

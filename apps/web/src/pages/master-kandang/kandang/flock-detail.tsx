@@ -10,6 +10,7 @@ import { FormField } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatNumber, InfoCard, SaveModal, useModal } from "./shared";
+import { NumberInput } from "@/components/number-input";
 import { t } from "@/lib/i18n";
 
 function PipaForm({ url, pipa, onClose }: { url: string; pipa: Pipa | null; onClose: () => void }) {
@@ -27,15 +28,13 @@ function PipaForm({ url, pipa, onClose }: { url: string; pipa: Pipa | null; onCl
         <Input id="nama-pipa" required maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} />
       </FormField>
       <FormField label={t.pipe.capacity} htmlFor="kapasitas">
-        <Input
+        <NumberInput
           id="kapasitas"
-          type="number"
           required
           min={1}
           max={100000}
-          step={1}
           value={kapasitas}
-          onChange={(e) => setKapasitas(e.target.value)}
+          onValueChange={setKapasitas}
         />
       </FormField>
     </SaveModal>

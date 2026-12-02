@@ -7,7 +7,7 @@ import { useMasterList } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FormField } from "@/components/form-modal";
+import { FormField, NoOptions } from "@/components/form-modal";
 import { SaveModal } from "../master-kandang/kandang/shared";
 import { dayLabel } from "./month";
 import { t } from "@/lib/i18n";
@@ -32,6 +32,7 @@ function MasterSelect({ id, label, options, value, onChange }: {
                 {o.nama}
               </SelectItem>
             ))}
+            {options.length === 0 && <NoOptions />}
           </SelectGroup>
         </SelectContent>
       </Select>
