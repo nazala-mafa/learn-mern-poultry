@@ -1,17 +1,12 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
   flexRender,
   getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
   useReactTable,
   type Column,
   type ColumnDef,
-  type ColumnFiltersState,
   type ColumnOrderState,
   type RowData,
-  type SortingState,
   type VisibilityState,
 } from "@tanstack/react-table";
 import {
@@ -34,14 +29,16 @@ import {
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { PAGE_SIZES, type TableQuery } from "@/lib/table-query";
 
 declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData extends RowData, TValue> {
     /** Column name in the filter and column menus. Defaults to the column id. */
     label?: string;
-    /** Adds a dropdown filter. The column's value (or one of its array items) must equal the choice. */
-    filterOptions?: string[];
+    /** Adds a dropdown filter, sent to the server as `<column id>=<value>` or `filterKey=<value>`. */
+    filterOptions?: { value: string; label: string }[];
+    filterKey?: string;
   }
 }
 
@@ -52,16 +49,20 @@ const NUMBER_WIDTH = 56;
 const ALL = "__all__";
 
 type DataTableProps<TData> = {
-  /** Use `accessorKey`/`accessorFn` for anything that should be searchable or sortable. */
+  /** Sortable columns need `accessorKey`/`accessorFn`; their id is sent as `sort`. */
   columns: ColumnDef<TData>[];
+  /** The rows of the current page. Searching, filtering, sorting and paging happen on the server. */
   data: TData[];
+  /** Number of matching items across all pages. */
+  total: number;
+  query: TableQuery;
+  onQueryChange: (patch: Partial<TableQuery>, options?: { replace?: boolean }) => void;
   /** Icon buttons for one row, shown in the pinned action column. */
   actions?: (row: TData) => ReactNode;
   /** Column ids that stay on the left (after the number) while scrolling horizontally. */
   frozenColumns?: string[];
   isLoading?: boolean;
   emptyMessage?: string;
-  pageSize?: number;
 };
 
 const columnLabel = <TData,>(column: Column<TData>) => column.columnDef.meta?.label ?? column.id;
@@ -85,18 +86,28 @@ function pinProps<TData>(column: Column<TData>): { className: string; style: CSS
 export function DataTable<TData>({
   columns,
   data,
+  total,
+  query,
+  onQueryChange,
   actions,
   frozenColumns = [],
   isLoading,
   emptyMessage = "No data.",
-  pageSize = 10,
 }: DataTableProps<TData>) {
-  const [search, setSearch] = useState("");
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  // Text still being typed; it reaches the URL (and the server) after a short pause.
+  const [draft, setDraft] = useState<string | null>(null);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [columnOrder, setColumnOrder] = useState<ColumnOrderState>([]);
-  const [pagination, setPagination] = useState({ pageIndex: 0, pageSize });
+
+  useEffect(() => {
+    if (draft === null) return;
+    const timer = setTimeout(() => {
+      onQueryChange({ search: draft }, { replace: true });
+      setDraft(null);
+    }, 300);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only typing restarts the timer
+  }, [draft]);
 
   const allColumns: ColumnDef<TData>[] = [
     {
@@ -104,19 +115,10 @@ export function DataTable<TData>({
       header: "No.",
       size: NUMBER_WIDTH,
       enableHiding: false,
-      // Position within the filtered and sorted result, continuing across pages.
-      cell: ({ row, table }) => table.getPrePaginationRowModel().rows.findIndex((r) => r.id === row.id) + 1,
+      // Continues across pages.
+      cell: ({ row }) => (query.page - 1) * query.perPage + row.index + 1,
     },
-    ...columns.map(
-      (column) =>
-        ({
-          filterFn: (row, id, value) => {
-            const cell = row.getValue(id);
-            return Array.isArray(cell) ? cell.includes(value) : cell === value;
-          },
-          ...column,
-        }) as ColumnDef<TData>,
-    ),
+    ...columns,
     ...(actions
       ? [
           {
@@ -133,35 +135,32 @@ export function DataTable<TData>({
     data,
     columns: allColumns,
     state: {
-      globalFilter: search,
-      sorting,
-      columnFilters,
+      sorting: query.sort ? [{ id: query.sort, desc: query.order === "desc" }] : [],
       columnVisibility,
       columnOrder,
-      pagination,
       columnPinning: { left: [NUMBER_ID, ...frozenColumns], right: [ACTIONS_ID] },
     },
-    onGlobalFilterChange: setSearch,
-    onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
+    manualSorting: true,
+    // Toggle ascending -> descending -> default order, the same for every column type.
+    sortDescFirst: false,
+    onSortingChange: (updater) => {
+      const current = query.sort ? [{ id: query.sort, desc: query.order === "desc" }] : [];
+      const [next] = typeof updater === "function" ? updater(current) : updater;
+      onQueryChange({ sort: next?.id, order: next?.desc ? "desc" : "asc" });
+    },
     onColumnVisibilityChange: setColumnVisibility,
     onColumnOrderChange: setColumnOrder,
-    onPaginationChange: setPagination,
-    globalFilterFn: "includesString",
-    // The default only searches columns whose first value is a string, which skips nullable ones.
-    getColumnCanGlobalFilter: () => true,
-    // Keep the current page when data is refetched; it is clamped below.
-    autoResetPageIndex: false,
     getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
   });
 
-  const resetPage = () => setPagination((p) => ({ ...p, pageIndex: 0 }));
+  const pageCount = Math.max(Math.ceil(total / query.perPage), 1);
 
-  const pageCount = Math.max(table.getPageCount(), 1);
-  if (pagination.pageIndex >= pageCount) setPagination((p) => ({ ...p, pageIndex: pageCount - 1 }));
+  const setFilter = (key: string, value: string) => {
+    const filters = { ...query.filters };
+    if (value === ALL) delete filters[key];
+    else filters[key] = value;
+    onQueryChange({ filters });
+  };
 
   // Columns the user may hide and reorder (everything except number and actions).
   const movable = table.getAllLeafColumns().filter((c) => c.id !== NUMBER_ID && c.id !== ACTIONS_ID);
@@ -182,22 +181,17 @@ export function DataTable<TData>({
           aria-label="Search"
           placeholder="Search…"
           className="w-full sm:w-64"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            resetPage();
-          }}
+          maxLength={100}
+          value={draft ?? query.search}
+          onChange={(e) => setDraft(e.target.value)}
         />
         {movable
           .filter((c) => c.columnDef.meta?.filterOptions)
           .map((column) => (
             <Select
               key={column.id}
-              value={(column.getFilterValue() as string | undefined) ?? ALL}
-              onValueChange={(value) => {
-                column.setFilterValue(value === ALL ? undefined : value);
-                resetPage();
-              }}
+              value={query.filters[column.columnDef.meta!.filterKey ?? column.id] ?? ALL}
+              onValueChange={(value) => setFilter(column.columnDef.meta!.filterKey ?? column.id, value)}
             >
               <SelectTrigger aria-label={`Filter by ${columnLabel(column)}`} className="min-w-40">
                 <SelectValue />
@@ -206,8 +200,8 @@ export function DataTable<TData>({
                 <SelectGroup>
                   <SelectItem value={ALL}>{columnLabel(column)}: all</SelectItem>
                   {column.columnDef.meta!.filterOptions!.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -315,36 +309,34 @@ export function DataTable<TData>({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className="text-muted-foreground">{table.getFilteredRowModel().rows.length} items</span>
+        <span className="text-muted-foreground">{total} items</span>
         <div className="flex items-center gap-2">
           <Select
-            value={String(pagination.pageSize)}
-            onValueChange={(value) => setPagination({ pageIndex: 0, pageSize: Number(value) })}
+            value={String(query.perPage)}
+            onValueChange={(value) => onQueryChange({ perPage: Number(value) })}
           >
             <SelectTrigger size="sm" aria-label="Rows per page">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">
               <SelectGroup>
-                {[...new Set([pageSize, 10, 25, 50])]
-                  .sort((a, b) => a - b)
-                  .map((size) => (
-                    <SelectItem key={size} value={String(size)}>
-                      {size} / page
-                    </SelectItem>
-                  ))}
+                {PAGE_SIZES.map((size) => (
+                  <SelectItem key={size} value={String(size)}>
+                    {size} / page
+                  </SelectItem>
+                ))}
               </SelectGroup>
             </SelectContent>
           </Select>
           <span>
-            Page {pagination.pageIndex + 1} of {pageCount}
+            Page {query.page} of {pageCount}
           </span>
           <Button
             size="icon-sm"
             variant="outline"
             aria-label="Previous page"
-            disabled={!table.getCanPreviousPage()}
-            onClick={() => table.previousPage()}
+            disabled={query.page <= 1}
+            onClick={() => onQueryChange({ page: query.page - 1 })}
           >
             <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={2} />
           </Button>
@@ -352,8 +344,8 @@ export function DataTable<TData>({
             size="icon-sm"
             variant="outline"
             aria-label="Next page"
-            disabled={!table.getCanNextPage()}
-            onClick={() => table.nextPage()}
+            disabled={query.page >= pageCount}
+            onClick={() => onQueryChange({ page: query.page + 1 })}
           >
             <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} />
           </Button>

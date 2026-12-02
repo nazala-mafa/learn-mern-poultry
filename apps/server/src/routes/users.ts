@@ -2,10 +2,9 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { prisma } from "../lib/prisma.js";
 import { toListResponse, toPageArgs } from "../lib/list.js";
-import { listQuerySchema } from "../schemas/list.js";
 import { ROLE_LIST, roleByCode, permissionsOfRoles } from "../constants/roles.js";
 import { toUserDto, userInclude } from "../mappers/user.js";
-import { createUserSchema, updateUserSchema, userIdParamSchema, type UserSummary } from "../schemas/user.js";
+import { createUserSchema, updateUserSchema, userIdParamSchema, userListQuerySchema, type UserSummary } from "../schemas/user.js";
 
 const hashPassword = (password: string) => bcrypt.hash(password, 10);
 
@@ -36,13 +35,24 @@ export const usersRouter = Router();
 
 // List
 usersRouter.get("/", async (req, res) => {
-  const query = listQuerySchema.parse(req.query);
-  const [users, summary] = await Promise.all([
-    prisma.user.findMany({ orderBy: { id: "desc" }, include: userInclude, ...toPageArgs(query) }),
+  const query = userListQuerySchema.parse(req.query);
+  const { search, role, sort, order } = query;
+  const where = {
+    ...(search && { OR: [{ name: { contains: search } }, { email: { contains: search } }] }),
+    ...(role && { roles: { some: { roleId: roleByCode(role)!.id } } }),
+  };
+  const [users, total, summary] = await Promise.all([
+    prisma.user.findMany({
+      where,
+      // `id` breaks ties so items do not move between pages.
+      orderBy: sort ? [{ [sort]: order }, { id: "desc" as const }] : { id: "desc" },
+      include: userInclude,
+      ...toPageArgs(query),
+    }),
+    prisma.user.count({ where }),
     getUserSummary(),
   ]);
-  // No list filters yet, so the number of matching users equals the overall total.
-  res.json(toListResponse(users.map(toUserDto), summary.total, query, summary));
+  res.json(toListResponse(users.map(toUserDto), total, query, summary));
 });
 
 // Create

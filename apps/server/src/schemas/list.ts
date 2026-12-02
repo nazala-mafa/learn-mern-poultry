@@ -1,9 +1,11 @@
 import { z } from "zod";
 
-/** Query params shared by every list endpoint. Without them the whole list is returned. */
+/** Query params shared by every list endpoint. Without `page`/`perPage` the whole list is returned. */
 export const listQuerySchema = z.object({
   page: z.coerce.number().int().positive().optional().meta({ example: 1 }),
   perPage: z.coerce.number().int().positive().max(100).optional().meta({ example: 10 }),
+  search: z.string().trim().max(100).optional().meta({ example: "budi" }),
+  order: z.enum(["asc", "desc"]).default("asc").meta({ description: "Direction of `sort`" }),
 });
 
 export const listMetaSchema = z
@@ -19,5 +21,5 @@ export const listMetaSchema = z
 export const listResponseSchema = <T extends z.ZodType, S extends z.ZodType>(item: T, summary: S) =>
   z.object({ data: z.array(item), meta: listMetaSchema, summary });
 
-export type ListQuery = z.infer<typeof listQuerySchema>;
+export type ListQuery = Pick<z.infer<typeof listQuerySchema>, "page" | "perPage">;
 export type ListMeta = z.infer<typeof listMetaSchema>;

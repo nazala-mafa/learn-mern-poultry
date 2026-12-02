@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { DashboardPage } from "@/pages/dashboard";
 import { RolesPage } from "@/pages/roles";
 import { UsersPage } from "@/pages/users";
+import { subscribeHash } from "@/lib/table-query";
 
 export type Route = { path: string; title: string; icon: ReactNode; page: ReactNode };
 
@@ -28,13 +29,8 @@ export const routes: [Route, ...Route[]] = [
   },
 ];
 
-const subscribe = (onChange: () => void) => {
-  window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
-};
-
 /** Current page, derived from the URL hash. Unknown hashes fall back to the dashboard. */
 export function useRoute(): Route {
-  const hash = useSyncExternalStore(subscribe, () => window.location.hash);
-  return routes.find((r) => r.path === hash) ?? routes[0];
+  const path = useSyncExternalStore(subscribeHash, () => window.location.hash.split("?")[0]);
+  return routes.find((r) => r.path === path) ?? routes[0];
 }

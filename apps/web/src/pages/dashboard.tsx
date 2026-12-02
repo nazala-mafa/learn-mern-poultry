@@ -3,11 +3,11 @@ import { useHealth, useRoles, useUsers } from "@/lib/queries";
 
 export function DashboardPage() {
   const health = useHealth();
-  const users = useUsers();
+  const users = useUsers({ perPage: 1 }); // only the summary is needed
   const roles = useRoles();
 
   const stats = [
-    { label: "Users", value: users.data?.meta.total ?? "—", href: "#/users" },
+    { label: "Users", value: users.data?.summary.total ?? "—", href: "#/users" },
     { label: "Roles", value: roles.data?.length ?? "—", href: "#/roles" },
     {
       label: "API",

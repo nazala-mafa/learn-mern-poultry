@@ -7,8 +7,9 @@ import {
   userIdParamSchema,
   userSchema,
   userSummarySchema,
+  userListQuerySchema,
 } from "../schemas/user.js";
-import { listQuerySchema, listResponseSchema } from "../schemas/list.js";
+import { listResponseSchema } from "../schemas/list.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -56,7 +57,7 @@ registry.registerPath({
   tags: ["Users"],
   summary: "List users (newest first)",
   description: "Returns every user unless `page` or `perPage` is sent.",
-  request: { query: listQuerySchema },
+  request: { query: userListQuerySchema },
   responses: {
     200: json(listResponseSchema(userSchema, userSummarySchema), "List of users"),
     400: json(errorSchema, "Invalid query"),

@@ -114,7 +114,7 @@ Run `make help` for the full list.
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | GET | `/api/health` | API and database status |
-| GET | `/api/users?page=&perPage=` | List users as `{ data, meta, summary }` |
+| GET | `/api/users?page=&perPage=&search=&sort=&order=&role=` | List users as `{ data, meta, summary }` |
 | POST | `/api/users` | Create a user `{ email, name?, password, avatarUri?, roles? }` |
 | GET | `/api/users/:id` | Get a user by id |
 | GET | `/api/users/:id/permissions` | Effective permission codes for a user |

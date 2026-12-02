@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { listQuerySchema } from "./list.js";
 import { roleCodeSchema, roleSummarySchema } from "./role.js";
 
 export const createUserSchema = z
@@ -54,6 +55,11 @@ export const userSchema = z
     updatedAt: z.iso.datetime(),
   })
   .meta({ id: "User" });
+
+export const userListQuerySchema = listQuerySchema.extend({
+  sort: z.enum(["name", "email", "createdAt"]).optional().meta({ description: "Default: newest first" }),
+  role: roleCodeSchema.optional(),
+});
 
 export const userSummarySchema = z
   .object({

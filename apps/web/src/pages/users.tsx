@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
 import axios from "axios";
@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 import { api, uploadFile, type User } from "@/lib/api";
 import { useRoles, useUsers } from "@/lib/queries";
+import { toParams, useTableQuery } from "@/lib/table-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/data-table";
@@ -56,9 +57,10 @@ const columns: ColumnDef<User>[] = [
     header: "Created",
     meta: { label: "Created" },
     cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString(),
-    enableGlobalFilter: false,
   },
 ];
+
+const tableOptions = { sortable: ["name", "email", "createdAt"], filters: ["role"] };
 
 export function UsersPage() {
   const queryClient = useQueryClient();
@@ -72,8 +74,17 @@ export function UsersPage() {
   const [removeAvatar, setRemoveAvatar] = useState(false);
   const [deleting, setDeleting] = useState<User | null>(null);
 
-  const users = useUsers();
+  const [query, setQuery] = useTableQuery(tableOptions);
+  const users = useUsers({ ...toParams(query), page: query.page, perPage: query.perPage });
   const roles = useRoles();
+
+  // E.g. the last item of the last page was deleted: step back to a page that exists.
+  const totalPages = users.isPlaceholderData ? undefined : users.data?.meta.totalPages;
+  useEffect(() => {
+    if (totalPages !== undefined && query.page > Math.max(totalPages, 1)) {
+      setQuery({ page: Math.max(totalPages, 1) }, { replace: true });
+    }
+  }, [totalPages, query.page, setQuery]);
 
   const toggleRole = (code: string) => {
     setSelectedRoles((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
@@ -153,12 +164,23 @@ export function UsersPage() {
       <CardContent className="min-w-0">
         <DataTable
           columns={columns.map((c) =>
-            c.id === "roles" ? { ...c, meta: { ...c.meta, filterOptions: roles.data?.map((r) => r.name) ?? [] } } : c,
+            c.id === "roles"
+              ? {
+                  ...c,
+                  meta: {
+                    ...c.meta,
+                    filterKey: "role",
+                    filterOptions: roles.data?.map((r) => ({ value: r.code, label: r.name })) ?? [],
+                  },
+                }
+              : c,
           )}
           data={users.data?.data ?? []}
+          total={users.data?.meta.total ?? 0}
+          query={query}
+          onQueryChange={setQuery}
           isLoading={users.isLoading}
           emptyMessage={users.isError ? "Failed to load users." : "No users found."}
-          frozenColumns={["name"]}
           actions={(u) => (
             <>
               <Button

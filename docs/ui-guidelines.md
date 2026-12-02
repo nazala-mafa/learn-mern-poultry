@@ -34,13 +34,14 @@ Form tambah dan edit ditampilkan dalam **modal**.
 
 | Komponen | File | Kegunaan |
 | --- | --- | --- |
-| `DataTable` | `apps/web/src/components/data-table.tsx` | Datatable dengan semua fitur di atas. Search, filter, sort, dan pagination diproses di browser. |
+| `DataTable` | `apps/web/src/components/data-table.tsx` | Datatable dengan semua fitur di atas. Search, filter, sort, dan pagination diproses di server; state-nya disimpan di query URL lewat `useTableQuery` (`apps/web/src/lib/table-query.ts`). |
 | `FormModal`, `FormField` | `apps/web/src/components/form-modal.tsx` | Modal form untuk tambah, edit, dan konfirmasi hapus |
 
 Contoh pemakaian ada di `apps/web/src/pages/users.tsx`.
 
 Props penting `DataTable`:
 
-- `columns`: definisi kolom TanStack Table. `meta.label` untuk nama kolom di menu, `meta.filterOptions` untuk filter dropdown.
+- `columns`: definisi kolom TanStack Table. `meta.label` untuk nama kolom di menu, `meta.filterOptions` (`{ value, label }`) dan `meta.filterKey` untuk filter dropdown.
+- `total`, `query`, `onQueryChange`: jumlah data, state dari `useTableQuery`, dan pengubahnya.
 - `actions`: tombol ikon per baris.
 - `frozenColumns`: id kolom yang di-freeze di kiri. Beri `size` pada kolom tersebut.
