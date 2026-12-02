@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { toast } from "sonner";
+import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,16 +18,23 @@ export function LoginPage() {
   const login = useMutation({
     mutationFn: () => api.post("/auth/login", { email, password }),
     // A reload drops everything cached for a previous account.
-    onSuccess: () => window.location.reload(),
+    onSuccess: () => {
+      if (window.location.hash === "#/login") window.location.hash = "#/";
+      window.location.reload();
+    },
     onError: (err) =>
       toast.error(axios.isAxiosError(err) && err.response?.status === 401 ? t.auth.wrongCredentials : t.auth.loginFailed),
   });
 
   return (
-    <main className="flex min-h-svh items-center justify-center p-4">
+    <main className="flex min-h-svh flex-col items-center justify-center gap-4 p-4">
+      <img src="/brand/mascot.webp" alt="" className="size-36" />
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>MERN Poultry</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <BrandLogo className="size-8" />
+            MERN Poultry
+          </CardTitle>
           <CardDescription>{t.auth.description}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -47,6 +55,9 @@ export function LoginPage() {
               {t.auth.login}
             </Button>
           </form>
+          <Button variant="link" className="mt-2 w-full" asChild>
+            <a href="#/">{t.common.back}</a>
+          </Button>
         </CardContent>
       </Card>
     </main>

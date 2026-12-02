@@ -452,4 +452,18 @@ export const id = {
     spraying: "Penyemprotan",
     vaccine: "Vaksin",
   },
+  landing: {
+    title: "Kelola peternakan ayam petelur dalam satu tempat",
+    subtitle: "Catat populasi, produksi telur, pakan, dan kesehatan ayam, lalu pantau performa tiap kandang.",
+    featuresTitle: "Yang bisa Anda kelola",
+    ctaTitle: "Siap mencatat data hari ini?",
+    features: {
+      kandang: { title: "Kandang", text: "Data kandang dan ringkasan performa mingguan." },
+      populasi: { title: "Populasi", text: "Pengadaan, karantina, dan ayam afkir." },
+      telur: { title: "Produksi telur", text: "Pencatatan hasil telur harian per kandang." },
+      pakan: { title: "Pemberian pakan", text: "Perhitungan pakan dan sisa pakan." },
+      sampling: { title: "Sampling bobot", text: "Hasil timbang ayam sampel." },
+      treatment: { title: "Treatment", text: "Jadwal dan pencatatan obat, vaksin, serta penyemprotan." },
+    },
+  },
 };

@@ -1,3 +1,6 @@
+import { useSyncExternalStore } from "react";
+import { subscribeHash } from "@/lib/table-query";
+import { LandingPage } from "@/pages/landing";
 import { useCan } from "@/lib/permissions";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ModeToggle } from "@/components/mode-toggle";
@@ -14,9 +17,12 @@ export default function App() {
   const route = useRoute();
   const auth = useAuth();
   const can = useCan();
+  // The route alone does not change between "#/" and "#/login", so follow the hash itself.
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash);
 
   if (auth.isPending) return <p className="text-muted-foreground p-4 text-sm">{t.common.loading}</p>;
-  if (!auth.data) return <LoginPage />;
+  // Visitors get the landing page at the root; deep links go straight to the login form.
+  if (!auth.data) return hash === "" || hash === "#/" ? <LandingPage /> : <LoginPage />;
 
   return (
     <SidebarProvider>

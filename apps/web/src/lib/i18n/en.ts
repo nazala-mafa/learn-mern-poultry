@@ -451,4 +451,18 @@ export const en: Dictionary = {
     spraying: "Spraying",
     vaccine: "Vaccine",
   },
+  landing: {
+    title: "Run your layer farm from one place",
+    subtitle: "Record flock, egg production, feed and health data, then follow how each house performs.",
+    featuresTitle: "What you can manage",
+    ctaTitle: "Ready to record today's data?",
+    features: {
+      kandang: { title: "Houses", text: "House data and a weekly performance summary." },
+      populasi: { title: "Flock", text: "Procurement, quarantine and culled birds." },
+      telur: { title: "Egg production", text: "Daily egg output for each house." },
+      pakan: { title: "Feeding", text: "Feed calculation and leftover feed." },
+      sampling: { title: "Weight sampling", text: "Weighing results of sampled birds." },
+      treatment: { title: "Treatment", text: "Schedules and records for medication, vaccines and spraying." },
+    },
+  },
 };

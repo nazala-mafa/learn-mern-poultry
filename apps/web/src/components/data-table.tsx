@@ -301,7 +301,19 @@ export function DataTable<TData>({
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getVisibleLeafColumns().length} className="text-muted-foreground text-center">
-                  {isLoading ? t.common.loading : emptyMessage}
+                  {isLoading ? (
+                    t.common.loading
+                  ) : (
+                    // Sticky keeps the picture in view when the table scrolls sideways.
+                    <div className="sticky left-0 grid w-[min(100%,18rem)] justify-items-center gap-2 py-4">
+                      <img
+                        src={`/brand/${emptyMessage === t.common.loadFailed ? "error" : "empty"}-state.webp`}
+                        alt=""
+                        className="size-32"
+                      />
+                      {emptyMessage}
+                    </div>
+                  )}
                 </TableCell>
               </TableRow>
             )}
