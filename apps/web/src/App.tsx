@@ -1,4 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar";
+import { ModeToggle } from "@/components/mode-toggle";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -21,6 +22,7 @@ export default function App() {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
+          <ModeToggle className="ml-auto" />
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">{route.page}</div>
       </SidebarInset>
