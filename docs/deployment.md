@@ -13,7 +13,7 @@ Tab **Secrets**:
 | `VPS_PORT` | `22` | Port SSH |
 | `VPS_SSH_KEY` | isi file private key | Seluruh isi, termasuk baris `BEGIN` dan `END` |
 
-Tab **Variables**:
+Tab **Variables** (boleh juga disimpan sebagai secret):
 
 | Key | Contoh value | Keterangan |
 |---|---|---|

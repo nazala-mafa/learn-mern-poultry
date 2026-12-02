@@ -64,7 +64,7 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
           IMAGE: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
-          APP_DOMAIN: ${{ vars.APP_DOMAIN }}
+          APP_DOMAIN: ${{ vars.APP_DOMAIN || secrets.APP_DOMAIN }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
@@ -74,7 +74,7 @@ jobs:
           script_stop: true
           script: |
             set -eu
-            : "${APP_DOMAIN:?Set repository variable APP_DOMAIN}"
+            : "${APP_DOMAIN:?Set APP_DOMAIN (repository variable atau secret)}"
 
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
             docker pull "$IMAGE"
