@@ -2,17 +2,18 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
 import axios from "axios";
-import { Add01Icon, Delete02Icon, PencilEdit02Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, Delete02Icon, PencilEdit02Icon, UserSwitchIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 import { api, uploadFile, type User } from "@/lib/api";
-import { useRoles, useUsers } from "@/lib/queries";
+import { useAuth, useRoles, useUsers } from "@/lib/queries";
 import { toParams, useClampPage, useTableQuery } from "@/lib/table-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/data-table";
 import { FormField, FormModal } from "@/components/form-modal";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/password-input";
 import { t } from "@/lib/i18n";
 
 const errorMessage = (err: unknown, fallback: string) =>
@@ -78,6 +79,8 @@ export function UsersPage() {
   const [query, setQuery] = useTableQuery(tableOptions);
   const users = useUsers({ ...toParams(query), page: query.page, perPage: query.perPage });
   const roles = useRoles();
+  const auth = useAuth().data;
+  const canImpersonate = auth?.permissions.includes("user.impersonate") && !auth.impersonator;
 
   useClampPage(users.isPlaceholderData ? undefined : users.data?.meta.totalPages, query.page, setQuery);
 
@@ -144,6 +147,16 @@ export function UsersPage() {
     onError: (err) => toast.error(errorMessage(err, t.users.deleteFailed)),
   });
 
+  const impersonate = useMutation({
+    mutationFn: (id: number) => api.post(`/auth/impersonate/${id}`),
+    // A reload drops everything cached for the previous account.
+    onSuccess: () => {
+      window.location.hash = "#/";
+      window.location.reload();
+    },
+    onError: (err) => toast.error(errorMessage(err, t.users.impersonateFailed)),
+  });
+
   return (
     <Card className="min-w-0">
       <CardHeader className="flex flex-wrap items-start justify-between gap-3">
@@ -178,6 +191,18 @@ export function UsersPage() {
           emptyMessage={users.isError ? t.users.loadFailed : t.users.empty}
           actions={(u) => (
             <>
+              {canImpersonate && u.id !== auth?.user.id ? (
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t.users.impersonateName(u.email)}
+                  title={t.users.impersonate}
+                  disabled={impersonate.isPending}
+                  onClick={() => impersonate.mutate(u.id)}
+                >
+                  <HugeiconsIcon icon={UserSwitchIcon} strokeWidth={2} />
+                </Button>
+              ) : null}
               <Button
                 size="icon-sm"
                 variant="ghost"
@@ -217,9 +242,8 @@ export function UsersPage() {
           <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
         </FormField>
         <FormField label={t.users.password} htmlFor="password">
-          <Input
+          <PasswordInput
             id="password"
-            type="password"
             required={!editing}
             minLength={8}
             placeholder={editing ? t.users.keepPassword : undefined}

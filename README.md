@@ -69,6 +69,13 @@ pnpm db:migrate
 pnpm dev
 ```
 
+To log in to the web app, create an administrator:
+
+```bash
+pnpm db:seed
+ADMIN_EMAIL=you@example.com ADMIN_PASSWORD=change-me-123 pnpm --filter server db:create-admin
+```
+
 ## Environment variables
 
 **`apps/server/.env`**
@@ -80,6 +87,7 @@ pnpm dev
 | `DATABASE_URL` | `mysql://root:1234@127.0.0.1:3306/learn_mern_poultry` |
 | `DATABASE_HOST` / `PORT` / `USER` / `PASSWORD` / `NAME` | used by the Prisma adapter at runtime |
 | `SPMS_DATABASE_NAME` | `md25_spms` (strain data, read-only) |
+| `SESSION_SECRET` | at least 32 random characters, signs the session cookie |
 | `UPLOAD_DIR` | `uploads` |
 | `UPLOAD_MAX_SIZE_MB` | `5` |
 
@@ -116,6 +124,10 @@ Run `make help` for the full list.
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | GET | `/api/health` | API and database status |
+| POST | `/api/auth/login`, `/api/auth/logout` | Log in `{ email, password }` / log out |
+| GET | `/api/auth/me` | Logged in account, permissions and impersonator |
+| POST | `/api/auth/impersonate/:id` | Act as another user (needs `user.impersonate`) |
+| DELETE | `/api/auth/impersonate` | Return to your own account |
 | GET | `/api/users?page=&perPage=&search=&sort=&order=&role=` | List users as `{ data, meta, summary }` |
 | POST | `/api/users` | Create a user `{ email, name?, password, avatarUri?, roles? }` |
 | GET | `/api/users/:id` | Get a user by id |

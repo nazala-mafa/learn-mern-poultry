@@ -1,10 +1,21 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type TelurDetail, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
+import { api, type TelurDetail, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Auth, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
     queryKey: ["health"],
     queryFn: async () => (await api.get<{ status: string; db: string }>("/health")).data,
+  });
+
+/** The logged in account; `null` when logged out. */
+export const useAuth = () =>
+  useQuery({
+    queryKey: ["auth"],
+    queryFn: async () => {
+      const res = await api.get<Auth>("/auth/me", { validateStatus: (s) => s === 200 || s === 401 });
+      return res.status === 200 ? res.data : null;
+    },
+    retry: false,
   });
 
 export const useUsers = (params: Record<string, string | number>) =>

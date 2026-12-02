@@ -12,6 +12,8 @@ const envSchema = z.object({
   DATABASE_NAME: z.string(),
   // Source database of the strain master data (same server and credentials, read-only).
   SPMS_DATABASE_NAME: z.string().regex(/^\w+$/).default("md25_spms"),
+  // Signs the session cookie. Changing it logs everyone out.
+  SESSION_SECRET: z.string().min(32),
   UPLOAD_DIR: z.string().default("uploads"),
   UPLOAD_MAX_SIZE_MB: z.coerce.number().positive().default(5),
 });

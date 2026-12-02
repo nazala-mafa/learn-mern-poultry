@@ -3,10 +3,18 @@ import { ModeToggle } from "@/components/mode-toggle";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { ImpersonationBanner } from "@/components/impersonation-banner";
+import { useAuth } from "@/lib/queries";
 import { useRoute } from "@/lib/routes";
+import { LoginPage } from "@/pages/login";
+import { t } from "@/lib/i18n";
 
 export default function App() {
   const route = useRoute();
+  const auth = useAuth();
+
+  if (auth.isPending) return <p className="text-muted-foreground p-4 text-sm">{t.common.loading}</p>;
+  if (!auth.data) return <LoginPage />;
 
   return (
     <SidebarProvider>
@@ -24,6 +32,7 @@ export default function App() {
           </Breadcrumb>
           <ModeToggle className="ml-auto" />
         </header>
+        <ImpersonationBanner />
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">{route.page}</div>
       </SidebarInset>
     </SidebarProvider>

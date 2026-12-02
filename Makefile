@@ -16,6 +16,7 @@ install: ## Install all dependencies (pnpm)
 
 env: ## Copy .env.example to .env if .env is missing
 	@test -f apps/server/.env || cp apps/server/.env.example apps/server/.env
+	@grep -q '^SESSION_SECRET=.' apps/server/.env || printf '\nSESSION_SECRET=%s\n' "$$(openssl rand -hex 32)" >> apps/server/.env
 	@test -f apps/web/.env || cp apps/web/.env.example apps/web/.env
 	@echo ".env ready"
 

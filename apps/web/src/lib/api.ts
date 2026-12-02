@@ -34,6 +34,13 @@ export type User = {
   updatedAt: string;
 };
 
+export type Auth = {
+  user: User;
+  permissions: string[];
+  /** The real account while impersonating. */
+  impersonator: User | null;
+};
+
 /** Response shape of list endpoints (see docs/api-conventions.md). */
 export type ListResponse<TItem, TSummary> = {
   data: TItem[];

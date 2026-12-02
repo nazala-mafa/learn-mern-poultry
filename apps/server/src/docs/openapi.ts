@@ -23,6 +23,7 @@ import {
   pipaParamSchema,
   updateKandangSchema,
 } from "../schemas/master-kandang/kandang.js";
+import { authSchema, loginSchema } from "../schemas/auth.js";
 import { listResponseSchema } from "../schemas/list.js";
 import {
   customerInputSchema,
@@ -123,6 +124,26 @@ registry.registerPath({
     500: json(errorSchema, "Database unreachable"),
   },
 });
+
+for (const [method, path, summary, request, status] of [
+  ["post", "/auth/login", "Log in and receive the session cookie", { body: { required: true, content: { "application/json": { schema: loginSchema } } } }, 200],
+  ["post", "/auth/logout", "Log out", {}, 204],
+  ["get", "/auth/me", "The logged in account", {}, 200],
+  ["post", "/auth/impersonate/{id}", "Act as another user (needs `user.impersonate`)", { params: userIdParamSchema }, 200],
+  ["delete", "/auth/impersonate", "Return to your own account", {}, 200],
+] as const) {
+  registry.registerPath({
+    method, path, tags: ["Auth"], summary, request,
+    responses: {
+      [status]: status === 200 ? json(authSchema, "Success") : { description: "Success" },
+      400: json(errorSchema, "Validation error"),
+      401: json(errorSchema, "Not logged in or wrong credentials"),
+      403: json(errorSchema, "Not allowed"),
+      404: json(errorSchema, "User not found"),
+      409: json(errorSchema, "Not possible in the current session"),
+    },
+  });
+}
 
 registry.registerPath({
   method: "get",

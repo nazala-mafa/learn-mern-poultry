@@ -27,6 +27,7 @@ export const PERMISSIONS = {
     name: "Assign roles to users",
     group: "User",
   },
+  USER_IMPERSONATE: { id: 6, code: "user.impersonate", name: "Impersonate users", group: "User" },
 
   // Roles & permissions (read-only: they are static data)
   ROLE_READ: { id: 10, code: "role.read", name: "View roles & permissions", group: "Role" },
