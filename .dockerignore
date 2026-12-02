@@ -1,0 +1,10 @@
+.git
+.github
+design
+docs
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/uploads
+apps/server/src/generated

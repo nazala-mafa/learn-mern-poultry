@@ -15,6 +15,8 @@ const envSchema = z.object({
   // Signs the session cookie. Changing it logs everyone out.
   SESSION_SECRET: z.string().min(32),
   UPLOAD_DIR: z.string().default("uploads"),
+  // Built web app to serve alongside the API (production image). Unset in development.
+  WEB_DIR: z.string().optional(),
   UPLOAD_MAX_SIZE_MB: z.coerce.number().positive().default(5),
 });
 
