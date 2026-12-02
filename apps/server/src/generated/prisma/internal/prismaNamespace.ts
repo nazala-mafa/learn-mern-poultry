@@ -409,7 +409,10 @@ export const ModelName = {
   JenisPakan: 'JenisPakan',
   JenisTreatment: 'JenisTreatment',
   MetodeTreatment: 'MetodeTreatment',
-  CustomerAyamAfkir: 'CustomerAyamAfkir'
+  CustomerAyamAfkir: 'CustomerAyamAfkir',
+  Treatment: 'Treatment',
+  TreatmentJadwal: 'TreatmentJadwal',
+  TreatmentJadwalFlock: 'TreatmentJadwalFlock'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -425,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "kandang" | "kandangUser" | "flock" | "pipa" | "jenisPakan" | "jenisTreatment" | "metodeTreatment" | "customerAyamAfkir"
+    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "kandang" | "kandangUser" | "flock" | "pipa" | "jenisPakan" | "jenisTreatment" | "metodeTreatment" | "customerAyamAfkir" | "treatment" | "treatmentJadwal" | "treatmentJadwalFlock"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1287,6 +1290,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Treatment: {
+      payload: Prisma.$TreatmentPayload<ExtArgs>
+      fields: Prisma.TreatmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TreatmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        update: {
+          args: Prisma.TreatmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TreatmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatment>
+        }
+        groupBy: {
+          args: Prisma.TreatmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentJadwal: {
+      payload: Prisma.$TreatmentJadwalPayload<ExtArgs>
+      fields: Prisma.TreatmentJadwalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentJadwalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentJadwalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentJadwalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentJadwalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentJadwalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentJadwalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentJadwalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TreatmentJadwalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload>
+        }
+        update: {
+          args: Prisma.TreatmentJadwalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentJadwalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentJadwalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TreatmentJadwalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentJadwalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentJadwal>
+        }
+        groupBy: {
+          args: Prisma.TreatmentJadwalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentJadwalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentJadwalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentJadwalCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentJadwalFlock: {
+      payload: Prisma.$TreatmentJadwalFlockPayload<ExtArgs>
+      fields: Prisma.TreatmentJadwalFlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentJadwalFlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentJadwalFlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentJadwalFlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentJadwalFlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentJadwalFlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentJadwalFlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentJadwalFlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TreatmentJadwalFlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload>
+        }
+        update: {
+          args: Prisma.TreatmentJadwalFlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentJadwalFlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentJadwalFlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TreatmentJadwalFlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentJadwalFlockPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentJadwalFlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentJadwalFlock>
+        }
+        groupBy: {
+          args: Prisma.TreatmentJadwalFlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentJadwalFlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentJadwalFlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentJadwalFlockCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1428,6 +1629,7 @@ export type JenisPakanScalarFieldEnum = (typeof JenisPakanScalarFieldEnum)[keyof
 export const JenisTreatmentScalarFieldEnum = {
   id: 'id',
   nama: 'nama',
+  warna: 'warna',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1457,6 +1659,52 @@ export const CustomerAyamAfkirScalarFieldEnum = {
 } as const
 
 export type CustomerAyamAfkirScalarFieldEnum = (typeof CustomerAyamAfkirScalarFieldEnum)[keyof typeof CustomerAyamAfkirScalarFieldEnum]
+
+
+export const TreatmentScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  tanggal: 'tanggal',
+  userCreatorId: 'userCreatorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentScalarFieldEnum = (typeof TreatmentScalarFieldEnum)[keyof typeof TreatmentScalarFieldEnum]
+
+
+export const TreatmentJadwalScalarFieldEnum = {
+  id: 'id',
+  treatmentId: 'treatmentId',
+  jenisTreatmentId: 'jenisTreatmentId',
+  metodeTreatmentId: 'metodeTreatmentId',
+  merkOvk: 'merkOvk',
+  area: 'area',
+  dosis: 'dosis',
+  waktu: 'waktu',
+  executedAt: 'executedAt',
+  executedById: 'executedById',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  alasanBatal: 'alasanBatal',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentJadwalScalarFieldEnum = (typeof TreatmentJadwalScalarFieldEnum)[keyof typeof TreatmentJadwalScalarFieldEnum]
+
+
+export const TreatmentJadwalFlockScalarFieldEnum = {
+  id: 'id',
+  treatmentJadwalId: 'treatmentJadwalId',
+  flockId: 'flockId',
+  executedAt: 'executedAt',
+  executedById: 'executedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentJadwalFlockScalarFieldEnum = (typeof TreatmentJadwalFlockScalarFieldEnum)[keyof typeof TreatmentJadwalFlockScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1533,7 +1781,8 @@ export type JenisPakanOrderByRelevanceFieldEnum = (typeof JenisPakanOrderByRelev
 
 
 export const JenisTreatmentOrderByRelevanceFieldEnum = {
-  nama: 'nama'
+  nama: 'nama',
+  warna: 'warna'
 } as const
 
 export type JenisTreatmentOrderByRelevanceFieldEnum = (typeof JenisTreatmentOrderByRelevanceFieldEnum)[keyof typeof JenisTreatmentOrderByRelevanceFieldEnum]
@@ -1554,6 +1803,16 @@ export const CustomerAyamAfkirOrderByRelevanceFieldEnum = {
 } as const
 
 export type CustomerAyamAfkirOrderByRelevanceFieldEnum = (typeof CustomerAyamAfkirOrderByRelevanceFieldEnum)[keyof typeof CustomerAyamAfkirOrderByRelevanceFieldEnum]
+
+
+export const TreatmentJadwalOrderByRelevanceFieldEnum = {
+  merkOvk: 'merkOvk',
+  area: 'area',
+  dosis: 'dosis',
+  alasanBatal: 'alasanBatal'
+} as const
+
+export type TreatmentJadwalOrderByRelevanceFieldEnum = (typeof TreatmentJadwalOrderByRelevanceFieldEnum)[keyof typeof TreatmentJadwalOrderByRelevanceFieldEnum]
 
 
 
@@ -1760,6 +2019,9 @@ export type GlobalOmitConfig = {
   jenisTreatment?: Prisma.JenisTreatmentOmit
   metodeTreatment?: Prisma.MetodeTreatmentOmit
   customerAyamAfkir?: Prisma.CustomerAyamAfkirOmit
+  treatment?: Prisma.TreatmentOmit
+  treatmentJadwal?: Prisma.TreatmentJadwalOmit
+  treatmentJadwalFlock?: Prisma.TreatmentJadwalFlockOmit
 }
 
 /* Types for Logging */

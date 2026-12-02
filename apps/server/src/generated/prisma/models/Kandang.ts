@@ -222,6 +222,7 @@ export type KandangWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Kandang"> | Date | string
   users?: Prisma.KandangUserListRelationFilter
   flocks?: Prisma.FlockListRelationFilter
+  treatments?: Prisma.TreatmentListRelationFilter
 }
 
 export type KandangOrderByWithRelationInput = {
@@ -232,6 +233,7 @@ export type KandangOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   users?: Prisma.KandangUserOrderByRelationAggregateInput
   flocks?: Prisma.FlockOrderByRelationAggregateInput
+  treatments?: Prisma.TreatmentOrderByRelationAggregateInput
   _relevance?: Prisma.KandangOrderByRelevanceInput
 }
 
@@ -246,6 +248,7 @@ export type KandangWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Kandang"> | Date | string
   users?: Prisma.KandangUserListRelationFilter
   flocks?: Prisma.FlockListRelationFilter
+  treatments?: Prisma.TreatmentListRelationFilter
 }, "id">
 
 export type KandangOrderByWithAggregationInput = {
@@ -279,6 +282,7 @@ export type KandangCreateInput = {
   updatedAt?: Date | string
   users?: Prisma.KandangUserCreateNestedManyWithoutKandangInput
   flocks?: Prisma.FlockCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUncheckedCreateInput = {
@@ -289,6 +293,7 @@ export type KandangUncheckedCreateInput = {
   updatedAt?: Date | string
   users?: Prisma.KandangUserUncheckedCreateNestedManyWithoutKandangInput
   flocks?: Prisma.FlockUncheckedCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUpdateInput = {
@@ -298,6 +303,7 @@ export type KandangUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUpdateManyWithoutKandangNestedInput
   flocks?: Prisma.FlockUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangUncheckedUpdateInput = {
@@ -308,6 +314,7 @@ export type KandangUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUncheckedUpdateManyWithoutKandangNestedInput
   flocks?: Prisma.FlockUncheckedUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangCreateManyInput = {
@@ -406,12 +413,27 @@ export type KandangUpdateOneRequiredWithoutFlocksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.KandangUpdateToOneWithWhereWithoutFlocksInput, Prisma.KandangUpdateWithoutFlocksInput>, Prisma.KandangUncheckedUpdateWithoutFlocksInput>
 }
 
+export type KandangCreateNestedOneWithoutTreatmentsInput = {
+  create?: Prisma.XOR<Prisma.KandangCreateWithoutTreatmentsInput, Prisma.KandangUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.KandangCreateOrConnectWithoutTreatmentsInput
+  connect?: Prisma.KandangWhereUniqueInput
+}
+
+export type KandangUpdateOneRequiredWithoutTreatmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.KandangCreateWithoutTreatmentsInput, Prisma.KandangUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.KandangCreateOrConnectWithoutTreatmentsInput
+  upsert?: Prisma.KandangUpsertWithoutTreatmentsInput
+  connect?: Prisma.KandangWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KandangUpdateToOneWithWhereWithoutTreatmentsInput, Prisma.KandangUpdateWithoutTreatmentsInput>, Prisma.KandangUncheckedUpdateWithoutTreatmentsInput>
+}
+
 export type KandangCreateWithoutUsersInput = {
   strainId: number
   nama: string
   createdAt?: Date | string
   updatedAt?: Date | string
   flocks?: Prisma.FlockCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUncheckedCreateWithoutUsersInput = {
@@ -421,6 +443,7 @@ export type KandangUncheckedCreateWithoutUsersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   flocks?: Prisma.FlockUncheckedCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutKandangInput
 }
 
 export type KandangCreateOrConnectWithoutUsersInput = {
@@ -445,6 +468,7 @@ export type KandangUpdateWithoutUsersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flocks?: Prisma.FlockUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangUncheckedUpdateWithoutUsersInput = {
@@ -454,6 +478,7 @@ export type KandangUncheckedUpdateWithoutUsersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flocks?: Prisma.FlockUncheckedUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangCreateWithoutFlocksInput = {
@@ -462,6 +487,7 @@ export type KandangCreateWithoutFlocksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.KandangUserCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutKandangInput
 }
 
 export type KandangUncheckedCreateWithoutFlocksInput = {
@@ -471,6 +497,7 @@ export type KandangUncheckedCreateWithoutFlocksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.KandangUserUncheckedCreateNestedManyWithoutKandangInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutKandangInput
 }
 
 export type KandangCreateOrConnectWithoutFlocksInput = {
@@ -495,6 +522,7 @@ export type KandangUpdateWithoutFlocksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutKandangNestedInput
 }
 
 export type KandangUncheckedUpdateWithoutFlocksInput = {
@@ -504,6 +532,61 @@ export type KandangUncheckedUpdateWithoutFlocksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.KandangUserUncheckedUpdateManyWithoutKandangNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutKandangNestedInput
+}
+
+export type KandangCreateWithoutTreatmentsInput = {
+  strainId: number
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.KandangUserCreateNestedManyWithoutKandangInput
+  flocks?: Prisma.FlockCreateNestedManyWithoutKandangInput
+}
+
+export type KandangUncheckedCreateWithoutTreatmentsInput = {
+  id?: number
+  strainId: number
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.KandangUserUncheckedCreateNestedManyWithoutKandangInput
+  flocks?: Prisma.FlockUncheckedCreateNestedManyWithoutKandangInput
+}
+
+export type KandangCreateOrConnectWithoutTreatmentsInput = {
+  where: Prisma.KandangWhereUniqueInput
+  create: Prisma.XOR<Prisma.KandangCreateWithoutTreatmentsInput, Prisma.KandangUncheckedCreateWithoutTreatmentsInput>
+}
+
+export type KandangUpsertWithoutTreatmentsInput = {
+  update: Prisma.XOR<Prisma.KandangUpdateWithoutTreatmentsInput, Prisma.KandangUncheckedUpdateWithoutTreatmentsInput>
+  create: Prisma.XOR<Prisma.KandangCreateWithoutTreatmentsInput, Prisma.KandangUncheckedCreateWithoutTreatmentsInput>
+  where?: Prisma.KandangWhereInput
+}
+
+export type KandangUpdateToOneWithWhereWithoutTreatmentsInput = {
+  where?: Prisma.KandangWhereInput
+  data: Prisma.XOR<Prisma.KandangUpdateWithoutTreatmentsInput, Prisma.KandangUncheckedUpdateWithoutTreatmentsInput>
+}
+
+export type KandangUpdateWithoutTreatmentsInput = {
+  strainId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.KandangUserUpdateManyWithoutKandangNestedInput
+  flocks?: Prisma.FlockUpdateManyWithoutKandangNestedInput
+}
+
+export type KandangUncheckedUpdateWithoutTreatmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  strainId?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.KandangUserUncheckedUpdateManyWithoutKandangNestedInput
+  flocks?: Prisma.FlockUncheckedUpdateManyWithoutKandangNestedInput
 }
 
 
@@ -514,11 +597,13 @@ export type KandangUncheckedUpdateWithoutFlocksInput = {
 export type KandangCountOutputType = {
   users: number
   flocks: number
+  treatments: number
 }
 
 export type KandangCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | KandangCountOutputTypeCountUsersArgs
   flocks?: boolean | KandangCountOutputTypeCountFlocksArgs
+  treatments?: boolean | KandangCountOutputTypeCountTreatmentsArgs
 }
 
 /**
@@ -545,6 +630,13 @@ export type KandangCountOutputTypeCountFlocksArgs<ExtArgs extends runtime.Types.
   where?: Prisma.FlockWhereInput
 }
 
+/**
+ * KandangCountOutputType without action
+ */
+export type KandangCountOutputTypeCountTreatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentWhereInput
+}
+
 
 export type KandangSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -554,6 +646,7 @@ export type KandangSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   users?: boolean | Prisma.Kandang$usersArgs<ExtArgs>
   flocks?: boolean | Prisma.Kandang$flocksArgs<ExtArgs>
+  treatments?: boolean | Prisma.Kandang$treatmentsArgs<ExtArgs>
   _count?: boolean | Prisma.KandangCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["kandang"]>
 
@@ -571,6 +664,7 @@ export type KandangOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type KandangInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Kandang$usersArgs<ExtArgs>
   flocks?: boolean | Prisma.Kandang$flocksArgs<ExtArgs>
+  treatments?: boolean | Prisma.Kandang$treatmentsArgs<ExtArgs>
   _count?: boolean | Prisma.KandangCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -579,6 +673,7 @@ export type $KandangPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     users: Prisma.$KandangUserPayload<ExtArgs>[]
     flocks: Prisma.$FlockPayload<ExtArgs>[]
+    treatments: Prisma.$TreatmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -931,6 +1026,7 @@ export interface Prisma__KandangClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   users<T extends Prisma.Kandang$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kandang$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KandangUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   flocks<T extends Prisma.Kandang$flocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kandang$flocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  treatments<T extends Prisma.Kandang$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kandang$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1358,6 +1454,30 @@ export type Kandang$flocksArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.FlockScalarFieldEnum | Prisma.FlockScalarFieldEnum[]
+}
+
+/**
+ * Kandang.treatments
+ */
+export type Kandang$treatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Treatment
+   */
+  select?: Prisma.TreatmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Treatment
+   */
+  omit?: Prisma.TreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentInclude<ExtArgs> | null
+  where?: Prisma.TreatmentWhereInput
+  orderBy?: Prisma.TreatmentOrderByWithRelationInput | Prisma.TreatmentOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentScalarFieldEnum | Prisma.TreatmentScalarFieldEnum[]
 }
 
 /**

@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type User, type UserSummary } from "@/lib/api";
+import { api, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type ListResponse, type Permission, type Role, type RoleListSummary, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
 
 export const useHealth = () =>
   useQuery({
@@ -71,4 +71,18 @@ export const useMasterList = <TItem, TSummary = { total: number }>(
     queryKey: [resource, params],
     queryFn: async () => (await api.get<ListResponse<TItem, TSummary>>(`/master-kandang/${resource}`, { params })).data,
     placeholderData: keepPreviousData,
+  });
+
+// Every treatment query starts with "treatment", so one invalidation refreshes list and calendar.
+export const useTreatmentList = (params: Record<string, string | number>) =>
+  useQuery({
+    queryKey: ["treatment", "list", params],
+    queryFn: async () => (await api.get<ListResponse<TreatmentBulan, { total: number }>>("/treatments", { params })).data,
+    placeholderData: keepPreviousData,
+  });
+
+export const useTreatmentMonth = (kandangId: number, bulan: string) =>
+  useQuery({
+    queryKey: ["treatment", kandangId, bulan],
+    queryFn: async () => (await api.get<TreatmentMonth>(`/treatments/calendar/${kandangId}/${bulan}`)).data,
   });

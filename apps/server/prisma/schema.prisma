@@ -17,6 +17,10 @@ model User {
   updatedAt DateTime   @updatedAt @map("updated_at")
   roles     UserRole[]
   kandangs  KandangUser[]
+  treatmentsCreated   Treatment[]            @relation("TreatmentCreator")
+  treatmentsExecuted  TreatmentJadwal[]      @relation("TreatmentExecutor")
+  treatmentsCancelled TreatmentJadwal[]      @relation("TreatmentCanceller")
+  treatmentFlocks     TreatmentJadwalFlock[] @relation("TreatmentFlockExecutor")
 
   @@map("users")
 }
@@ -79,6 +83,7 @@ model Kandang {
   updatedAt DateTime      @updatedAt @map("updated_at")
   users     KandangUser[]
   flocks    Flock[]
+  treatments Treatment[]
 
   @@index([strainId])
   @@map("kandangs")
@@ -101,7 +106,8 @@ model Flock {
   kandangId Int     @map("kandang_id")
   nama      String  @db.VarChar(120)
   kandang   Kandang @relation(fields: [kandangId], references: [id], onDelete: Cascade)
-  pipas     Pipa[]
+  pipas      Pipa[]
+  treatments TreatmentJadwalFlock[]
 
   @@index([kandangId])
   @@map("flocks")
@@ -130,8 +136,11 @@ model JenisPakan {
 model JenisTreatment {
   id        Int      @id @default(autoincrement())
   nama      String   @unique @db.VarChar(100)
+  /// `#rrggbb`, used as the background of its tasks in the treatment calendar.
+  warna     String   @default("#94a3b8") @db.VarChar(7)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+  treatments TreatmentJadwal[]
 
   @@map("jenis_treatment")
 }
@@ -141,6 +150,7 @@ model MetodeTreatment {
   nama      String   @unique @db.VarChar(100)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+  treatments TreatmentJadwal[]
 
   @@map("metode_treatment")
 }
@@ -157,4 +167,70 @@ model CustomerAyamAfkir {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("customer_ayam_afkir")
+}
+
+// The three treatment tables mirror md25_spms (without `peternakan_id`: this app has a single farm).
+
+/// Header: the treatments of one kandang on one day.
+model Treatment {
+  id            Int               @id @default(autoincrement())
+  kandangId     Int               @map("kandang_id")
+  tanggal       DateTime          @db.Date
+  /// Null until the app has login.
+  userCreatorId Int?              @map("user_creator_id")
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+  kandang       Kandang           @relation(fields: [kandangId], references: [id], onDelete: Restrict)
+  userCreator   User?             @relation("TreatmentCreator", fields: [userCreatorId], references: [id], onDelete: Restrict)
+  jadwal        TreatmentJadwal[]
+
+  @@index([kandangId, tanggal])
+  @@map("treatment")
+}
+
+/// One scheduled task, with its execution and cancellation.
+model TreatmentJadwal {
+  id                Int                    @id @default(autoincrement())
+  treatmentId       Int                    @map("treatment_id")
+  jenisTreatmentId  Int                    @map("jenis_treatment_id")
+  metodeTreatmentId Int                    @map("metode_treatment_id")
+  merkOvk           String                 @map("merk_ovk") @db.VarChar(255)
+  area              String?                @db.VarChar(255)
+  dosis             String?                @db.VarChar(255)
+  waktu             DateTime               @db.Time(0)
+  /// Time of day only, as in SPMS.
+  executedAt        DateTime?              @map("executed_at") @db.Time(0)
+  executedById      Int?                   @map("executed_by")
+  cancelledAt       DateTime?              @map("cancelled_at")
+  cancelledById     Int?                   @map("cancelled_by")
+  alasanBatal       String?                @map("alasan_batal") @db.Text
+  createdAt         DateTime               @default(now()) @map("created_at")
+  updatedAt         DateTime               @updatedAt @map("updated_at")
+  treatment         Treatment              @relation(fields: [treatmentId], references: [id], onDelete: Restrict)
+  jenis             JenisTreatment         @relation(fields: [jenisTreatmentId], references: [id], onDelete: Restrict)
+  metode            MetodeTreatment        @relation(fields: [metodeTreatmentId], references: [id], onDelete: Restrict)
+  executedBy        User?                  @relation("TreatmentExecutor", fields: [executedById], references: [id], onDelete: Restrict)
+  cancelledBy       User?                  @relation("TreatmentCanceller", fields: [cancelledById], references: [id], onDelete: Restrict)
+  /// No rows means every flock of the kandang.
+  flocks            TreatmentJadwalFlock[]
+
+  @@index([treatmentId])
+  @@map("treatment_jadwal")
+}
+
+model TreatmentJadwalFlock {
+  id                Int             @id @default(autoincrement())
+  treatmentJadwalId Int             @map("treatment_jadwal_id")
+  flockId           Int             @map("flock_id")
+  executedAt        DateTime?       @map("executed_at") @db.Time(0)
+  executedById      Int?            @map("executed_by")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+  jadwal            TreatmentJadwal @relation(fields: [treatmentJadwalId], references: [id], onDelete: Cascade)
+  flock             Flock           @relation(fields: [flockId], references: [id], onDelete: Restrict)
+  executedBy        User?           @relation("TreatmentFlockExecutor", fields: [executedById], references: [id], onDelete: Restrict)
+
+  @@index([treatmentJadwalId])
+  @@index([flockId])
+  @@map("treatment_jadwal_flock")
 }

@@ -208,6 +208,7 @@ export type MetodeTreatmentWhereInput = {
   nama?: Prisma.StringFilter<"MetodeTreatment"> | string
   createdAt?: Prisma.DateTimeFilter<"MetodeTreatment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MetodeTreatment"> | Date | string
+  treatments?: Prisma.TreatmentJadwalListRelationFilter
 }
 
 export type MetodeTreatmentOrderByWithRelationInput = {
@@ -215,6 +216,7 @@ export type MetodeTreatmentOrderByWithRelationInput = {
   nama?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  treatments?: Prisma.TreatmentJadwalOrderByRelationAggregateInput
   _relevance?: Prisma.MetodeTreatmentOrderByRelevanceInput
 }
 
@@ -226,6 +228,7 @@ export type MetodeTreatmentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MetodeTreatmentWhereInput | Prisma.MetodeTreatmentWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"MetodeTreatment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MetodeTreatment"> | Date | string
+  treatments?: Prisma.TreatmentJadwalListRelationFilter
 }, "id" | "nama">
 
 export type MetodeTreatmentOrderByWithAggregationInput = {
@@ -254,6 +257,7 @@ export type MetodeTreatmentCreateInput = {
   nama: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  treatments?: Prisma.TreatmentJadwalCreateNestedManyWithoutMetodeInput
 }
 
 export type MetodeTreatmentUncheckedCreateInput = {
@@ -261,12 +265,14 @@ export type MetodeTreatmentUncheckedCreateInput = {
   nama: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  treatments?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutMetodeInput
 }
 
 export type MetodeTreatmentUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  treatments?: Prisma.TreatmentJadwalUpdateManyWithoutMetodeNestedInput
 }
 
 export type MetodeTreatmentUncheckedUpdateInput = {
@@ -274,6 +280,7 @@ export type MetodeTreatmentUncheckedUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  treatments?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutMetodeNestedInput
 }
 
 export type MetodeTreatmentCreateManyInput = {
@@ -331,6 +338,96 @@ export type MetodeTreatmentSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
+export type MetodeTreatmentScalarRelationFilter = {
+  is?: Prisma.MetodeTreatmentWhereInput
+  isNot?: Prisma.MetodeTreatmentWhereInput
+}
+
+export type MetodeTreatmentCreateNestedOneWithoutTreatmentsInput = {
+  create?: Prisma.XOR<Prisma.MetodeTreatmentCreateWithoutTreatmentsInput, Prisma.MetodeTreatmentUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.MetodeTreatmentCreateOrConnectWithoutTreatmentsInput
+  connect?: Prisma.MetodeTreatmentWhereUniqueInput
+}
+
+export type MetodeTreatmentUpdateOneRequiredWithoutTreatmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.MetodeTreatmentCreateWithoutTreatmentsInput, Prisma.MetodeTreatmentUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.MetodeTreatmentCreateOrConnectWithoutTreatmentsInput
+  upsert?: Prisma.MetodeTreatmentUpsertWithoutTreatmentsInput
+  connect?: Prisma.MetodeTreatmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MetodeTreatmentUpdateToOneWithWhereWithoutTreatmentsInput, Prisma.MetodeTreatmentUpdateWithoutTreatmentsInput>, Prisma.MetodeTreatmentUncheckedUpdateWithoutTreatmentsInput>
+}
+
+export type MetodeTreatmentCreateWithoutTreatmentsInput = {
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type MetodeTreatmentUncheckedCreateWithoutTreatmentsInput = {
+  id?: number
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type MetodeTreatmentCreateOrConnectWithoutTreatmentsInput = {
+  where: Prisma.MetodeTreatmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.MetodeTreatmentCreateWithoutTreatmentsInput, Prisma.MetodeTreatmentUncheckedCreateWithoutTreatmentsInput>
+}
+
+export type MetodeTreatmentUpsertWithoutTreatmentsInput = {
+  update: Prisma.XOR<Prisma.MetodeTreatmentUpdateWithoutTreatmentsInput, Prisma.MetodeTreatmentUncheckedUpdateWithoutTreatmentsInput>
+  create: Prisma.XOR<Prisma.MetodeTreatmentCreateWithoutTreatmentsInput, Prisma.MetodeTreatmentUncheckedCreateWithoutTreatmentsInput>
+  where?: Prisma.MetodeTreatmentWhereInput
+}
+
+export type MetodeTreatmentUpdateToOneWithWhereWithoutTreatmentsInput = {
+  where?: Prisma.MetodeTreatmentWhereInput
+  data: Prisma.XOR<Prisma.MetodeTreatmentUpdateWithoutTreatmentsInput, Prisma.MetodeTreatmentUncheckedUpdateWithoutTreatmentsInput>
+}
+
+export type MetodeTreatmentUpdateWithoutTreatmentsInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type MetodeTreatmentUncheckedUpdateWithoutTreatmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type MetodeTreatmentCountOutputType
+ */
+
+export type MetodeTreatmentCountOutputType = {
+  treatments: number
+}
+
+export type MetodeTreatmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  treatments?: boolean | MetodeTreatmentCountOutputTypeCountTreatmentsArgs
+}
+
+/**
+ * MetodeTreatmentCountOutputType without action
+ */
+export type MetodeTreatmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MetodeTreatmentCountOutputType
+   */
+  select?: Prisma.MetodeTreatmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MetodeTreatmentCountOutputType without action
+ */
+export type MetodeTreatmentCountOutputTypeCountTreatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentJadwalWhereInput
+}
 
 
 export type MetodeTreatmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -338,6 +435,8 @@ export type MetodeTreatmentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   nama?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  treatments?: boolean | Prisma.MetodeTreatment$treatmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.MetodeTreatmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["metodeTreatment"]>
 
 
@@ -350,10 +449,16 @@ export type MetodeTreatmentSelectScalar = {
 }
 
 export type MetodeTreatmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama" | "createdAt" | "updatedAt", ExtArgs["result"]["metodeTreatment"]>
+export type MetodeTreatmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  treatments?: boolean | Prisma.MetodeTreatment$treatmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.MetodeTreatmentCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $MetodeTreatmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "MetodeTreatment"
-  objects: {}
+  objects: {
+    treatments: Prisma.$TreatmentJadwalPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nama: string
@@ -699,6 +804,7 @@ readonly fields: MetodeTreatmentFieldRefs;
  */
 export interface Prisma__MetodeTreatmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  treatments<T extends Prisma.MetodeTreatment$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MetodeTreatment$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -749,6 +855,10 @@ export type MetodeTreatmentFindUniqueArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
+  /**
    * Filter, which MetodeTreatment to fetch.
    */
   where: Prisma.MetodeTreatmentWhereUniqueInput
@@ -767,6 +877,10 @@ export type MetodeTreatmentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.E
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
+  /**
    * Filter, which MetodeTreatment to fetch.
    */
   where: Prisma.MetodeTreatmentWhereUniqueInput
@@ -784,6 +898,10 @@ export type MetodeTreatmentFindFirstArgs<ExtArgs extends runtime.Types.Extension
    * Omit specific fields from the MetodeTreatment
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
   /**
    * Filter, which MetodeTreatment to fetch.
    */
@@ -833,6 +951,10 @@ export type MetodeTreatmentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ex
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
+  /**
    * Filter, which MetodeTreatment to fetch.
    */
   where?: Prisma.MetodeTreatmentWhereInput
@@ -880,6 +1002,10 @@ export type MetodeTreatmentFindManyArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the MetodeTreatment
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
   /**
    * Filter, which MetodeTreatments to fetch.
    */
@@ -929,6 +1055,10 @@ export type MetodeTreatmentCreateArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
+  /**
    * The data needed to create a MetodeTreatment.
    */
   data: Prisma.XOR<Prisma.MetodeTreatmentCreateInput, Prisma.MetodeTreatmentUncheckedCreateInput>
@@ -957,6 +1087,10 @@ export type MetodeTreatmentUpdateArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the MetodeTreatment
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
   /**
    * The data needed to update a MetodeTreatment.
    */
@@ -998,6 +1132,10 @@ export type MetodeTreatmentUpsertArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
+  /**
    * The filter to search for the MetodeTreatment to update in case it exists.
    */
   where: Prisma.MetodeTreatmentWhereUniqueInput
@@ -1024,6 +1162,10 @@ export type MetodeTreatmentDeleteArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
+  /**
    * Filter which MetodeTreatment to delete.
    */
   where: Prisma.MetodeTreatmentWhereUniqueInput
@@ -1044,6 +1186,30 @@ export type MetodeTreatmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * MetodeTreatment.treatments
+ */
+export type MetodeTreatment$treatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TreatmentJadwal
+   */
+  select?: Prisma.TreatmentJadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TreatmentJadwal
+   */
+  omit?: Prisma.TreatmentJadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentJadwalInclude<ExtArgs> | null
+  where?: Prisma.TreatmentJadwalWhereInput
+  orderBy?: Prisma.TreatmentJadwalOrderByWithRelationInput | Prisma.TreatmentJadwalOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentJadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentJadwalScalarFieldEnum | Prisma.TreatmentJadwalScalarFieldEnum[]
+}
+
+/**
  * MetodeTreatment without action
  */
 export type MetodeTreatmentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1055,4 +1221,8 @@ export type MetodeTreatmentDefaultArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the MetodeTreatment
    */
   omit?: Prisma.MetodeTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MetodeTreatmentInclude<ExtArgs> | null
 }

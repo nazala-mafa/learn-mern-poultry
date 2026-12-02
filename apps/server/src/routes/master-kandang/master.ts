@@ -4,22 +4,23 @@ import { prisma } from "../../lib/prisma.js";
 import {
   customerInputSchema,
   customerListQuerySchema,
+  jenisTreatmentInputSchema,
   masterIdParamSchema,
   masterInputSchema,
   masterListQuerySchema,
 } from "../../schemas/master-kandang/master.js";
 
-/** The calls shared by the name-only master tables; their Prisma delegates all satisfy it. */
+/** The calls shared by the simple master tables; their Prisma delegates all satisfy it. */
 type NameDelegate = {
   findMany(args: object): Promise<unknown[]>;
   count(args?: object): Promise<number>;
-  create(args: { data: { nama: string } }): Promise<unknown>;
-  update(args: { where: { id: number }; data: { nama: string } }): Promise<unknown>;
+  create(args: { data: object }): Promise<unknown>;
+  update(args: { where: { id: number }; data: object }): Promise<unknown>;
   delete(args: { where: { id: number } }): Promise<unknown>;
 };
 
-/** CRUD router for a master table that only has a name. */
-const nameRouter = (model: NameDelegate) => {
+/** CRUD router for a master table that is identified by its name. */
+const nameRouter = (model: NameDelegate, inputSchema: { parse(body: unknown): object } = masterInputSchema) => {
   const router = Router();
 
   router.get("/", async (req, res) => {
@@ -34,12 +35,12 @@ const nameRouter = (model: NameDelegate) => {
   });
 
   router.post("/", async (req, res) => {
-    res.status(201).json(await model.create({ data: masterInputSchema.parse(req.body) }));
+    res.status(201).json(await model.create({ data: inputSchema.parse(req.body) }));
   });
 
   router.patch("/:id", async (req, res) => {
     const { id } = masterIdParamSchema.parse(req.params);
-    res.json(await model.update({ where: { id }, data: masterInputSchema.parse(req.body) }));
+    res.json(await model.update({ where: { id }, data: inputSchema.parse(req.body) }));
   });
 
   router.delete("/:id", async (req, res) => {
@@ -52,7 +53,7 @@ const nameRouter = (model: NameDelegate) => {
 };
 
 export const jenisPakanRouter = nameRouter(prisma.jenisPakan as unknown as NameDelegate);
-export const jenisTreatmentRouter = nameRouter(prisma.jenisTreatment as unknown as NameDelegate);
+export const jenisTreatmentRouter = nameRouter(prisma.jenisTreatment as unknown as NameDelegate, jenisTreatmentInputSchema);
 export const metodeTreatmentRouter = nameRouter(prisma.metodeTreatment as unknown as NameDelegate);
 
 export const customerAyamAfkirRouter = Router();

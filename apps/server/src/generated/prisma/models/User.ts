@@ -234,6 +234,10 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   roles?: Prisma.UserRoleListRelationFilter
   kandangs?: Prisma.KandangUserListRelationFilter
+  treatmentsCreated?: Prisma.TreatmentListRelationFilter
+  treatmentsExecuted?: Prisma.TreatmentJadwalListRelationFilter
+  treatmentsCancelled?: Prisma.TreatmentJadwalListRelationFilter
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -246,6 +250,10 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   roles?: Prisma.UserRoleOrderByRelationAggregateInput
   kandangs?: Prisma.KandangUserOrderByRelationAggregateInput
+  treatmentsCreated?: Prisma.TreatmentOrderByRelationAggregateInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalOrderByRelationAggregateInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalOrderByRelationAggregateInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -262,6 +270,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   roles?: Prisma.UserRoleListRelationFilter
   kandangs?: Prisma.KandangUserListRelationFilter
+  treatmentsCreated?: Prisma.TreatmentListRelationFilter
+  treatmentsExecuted?: Prisma.TreatmentJadwalListRelationFilter
+  treatmentsCancelled?: Prisma.TreatmentJadwalListRelationFilter
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -301,6 +313,10 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -313,6 +329,10 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
 }
 
 export type UserUpdateInput = {
@@ -324,6 +344,10 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -336,6 +360,10 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -416,6 +444,11 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -464,6 +497,70 @@ export type UserUpdateOneRequiredWithoutKandangsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutKandangsInput, Prisma.UserUpdateWithoutKandangsInput>, Prisma.UserUncheckedUpdateWithoutKandangsInput>
 }
 
+export type UserCreateNestedOneWithoutTreatmentsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCreatedInput, Prisma.UserUncheckedCreateWithoutTreatmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutTreatmentsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCreatedInput, Prisma.UserUncheckedCreateWithoutTreatmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutTreatmentsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTreatmentsCreatedInput, Prisma.UserUpdateWithoutTreatmentsCreatedInput>, Prisma.UserUncheckedUpdateWithoutTreatmentsCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutTreatmentsExecutedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsExecutedInput, Prisma.UserUncheckedCreateWithoutTreatmentsExecutedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentsExecutedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutTreatmentsCancelledInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCancelledInput, Prisma.UserUncheckedCreateWithoutTreatmentsCancelledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentsCancelledInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutTreatmentsExecutedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsExecutedInput, Prisma.UserUncheckedCreateWithoutTreatmentsExecutedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentsExecutedInput
+  upsert?: Prisma.UserUpsertWithoutTreatmentsExecutedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTreatmentsExecutedInput, Prisma.UserUpdateWithoutTreatmentsExecutedInput>, Prisma.UserUncheckedUpdateWithoutTreatmentsExecutedInput>
+}
+
+export type UserUpdateOneWithoutTreatmentsCancelledNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCancelledInput, Prisma.UserUncheckedCreateWithoutTreatmentsCancelledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentsCancelledInput
+  upsert?: Prisma.UserUpsertWithoutTreatmentsCancelledInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTreatmentsCancelledInput, Prisma.UserUpdateWithoutTreatmentsCancelledInput>, Prisma.UserUncheckedUpdateWithoutTreatmentsCancelledInput>
+}
+
+export type UserCreateNestedOneWithoutTreatmentFlocksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentFlocksInput, Prisma.UserUncheckedCreateWithoutTreatmentFlocksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentFlocksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutTreatmentFlocksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTreatmentFlocksInput, Prisma.UserUncheckedCreateWithoutTreatmentFlocksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTreatmentFlocksInput
+  upsert?: Prisma.UserUpsertWithoutTreatmentFlocksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTreatmentFlocksInput, Prisma.UserUpdateWithoutTreatmentFlocksInput>, Prisma.UserUncheckedUpdateWithoutTreatmentFlocksInput>
+}
+
 export type UserCreateWithoutRolesInput = {
   email: string
   name?: string | null
@@ -472,6 +569,10 @@ export type UserCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -483,6 +584,10 @@ export type UserUncheckedCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -509,6 +614,10 @@ export type UserUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -520,6 +629,10 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
 }
 
 export type UserCreateWithoutKandangsInput = {
@@ -530,6 +643,10 @@ export type UserCreateWithoutKandangsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
 }
 
 export type UserUncheckedCreateWithoutKandangsInput = {
@@ -541,6 +658,10 @@ export type UserUncheckedCreateWithoutKandangsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
 }
 
 export type UserCreateOrConnectWithoutKandangsInput = {
@@ -567,6 +688,10 @@ export type UserUpdateWithoutKandangsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutKandangsInput = {
@@ -578,6 +703,306 @@ export type UserUncheckedUpdateWithoutKandangsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+}
+
+export type UserCreateWithoutTreatmentsCreatedInput = {
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+}
+
+export type UserUncheckedCreateWithoutTreatmentsCreatedInput = {
+  id?: number
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+}
+
+export type UserCreateOrConnectWithoutTreatmentsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCreatedInput, Prisma.UserUncheckedCreateWithoutTreatmentsCreatedInput>
+}
+
+export type UserUpsertWithoutTreatmentsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutTreatmentsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCreatedInput, Prisma.UserUncheckedCreateWithoutTreatmentsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTreatmentsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutTreatmentsCreatedInput>
+}
+
+export type UserUpdateWithoutTreatmentsCreatedInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTreatmentsCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+}
+
+export type UserCreateWithoutTreatmentsExecutedInput = {
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+}
+
+export type UserUncheckedCreateWithoutTreatmentsExecutedInput = {
+  id?: number
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+}
+
+export type UserCreateOrConnectWithoutTreatmentsExecutedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsExecutedInput, Prisma.UserUncheckedCreateWithoutTreatmentsExecutedInput>
+}
+
+export type UserCreateWithoutTreatmentsCancelledInput = {
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockCreateNestedManyWithoutExecutedByInput
+}
+
+export type UserUncheckedCreateWithoutTreatmentsCancelledInput = {
+  id?: number
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedCreateNestedManyWithoutExecutedByInput
+}
+
+export type UserCreateOrConnectWithoutTreatmentsCancelledInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCancelledInput, Prisma.UserUncheckedCreateWithoutTreatmentsCancelledInput>
+}
+
+export type UserUpsertWithoutTreatmentsExecutedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentsExecutedInput, Prisma.UserUncheckedUpdateWithoutTreatmentsExecutedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsExecutedInput, Prisma.UserUncheckedCreateWithoutTreatmentsExecutedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTreatmentsExecutedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentsExecutedInput, Prisma.UserUncheckedUpdateWithoutTreatmentsExecutedInput>
+}
+
+export type UserUpdateWithoutTreatmentsExecutedInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTreatmentsExecutedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+}
+
+export type UserUpsertWithoutTreatmentsCancelledInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentsCancelledInput, Prisma.UserUncheckedUpdateWithoutTreatmentsCancelledInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentsCancelledInput, Prisma.UserUncheckedCreateWithoutTreatmentsCancelledInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTreatmentsCancelledInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentsCancelledInput, Prisma.UserUncheckedUpdateWithoutTreatmentsCancelledInput>
+}
+
+export type UserUpdateWithoutTreatmentsCancelledInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUpdateManyWithoutExecutedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTreatmentsCancelledInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentFlocks?: Prisma.TreatmentJadwalFlockUncheckedUpdateManyWithoutExecutedByNestedInput
+}
+
+export type UserCreateWithoutTreatmentFlocksInput = {
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalCreateNestedManyWithoutCancelledByInput
+}
+
+export type UserUncheckedCreateWithoutTreatmentFlocksInput = {
+  id?: number
+  email: string
+  name?: string | null
+  password: string
+  avatarUri?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  kandangs?: Prisma.KandangUserUncheckedCreateNestedManyWithoutUserInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedCreateNestedManyWithoutUserCreatorInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutExecutedByInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutCancelledByInput
+}
+
+export type UserCreateOrConnectWithoutTreatmentFlocksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentFlocksInput, Prisma.UserUncheckedCreateWithoutTreatmentFlocksInput>
+}
+
+export type UserUpsertWithoutTreatmentFlocksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentFlocksInput, Prisma.UserUncheckedUpdateWithoutTreatmentFlocksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTreatmentFlocksInput, Prisma.UserUncheckedCreateWithoutTreatmentFlocksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTreatmentFlocksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTreatmentFlocksInput, Prisma.UserUncheckedUpdateWithoutTreatmentFlocksInput>
+}
+
+export type UserUpdateWithoutTreatmentFlocksInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUpdateManyWithoutCancelledByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTreatmentFlocksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUri?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  kandangs?: Prisma.KandangUserUncheckedUpdateManyWithoutUserNestedInput
+  treatmentsCreated?: Prisma.TreatmentUncheckedUpdateManyWithoutUserCreatorNestedInput
+  treatmentsExecuted?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutExecutedByNestedInput
+  treatmentsCancelled?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutCancelledByNestedInput
 }
 
 
@@ -588,11 +1013,19 @@ export type UserUncheckedUpdateWithoutKandangsInput = {
 export type UserCountOutputType = {
   roles: number
   kandangs: number
+  treatmentsCreated: number
+  treatmentsExecuted: number
+  treatmentsCancelled: number
+  treatmentFlocks: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | UserCountOutputTypeCountRolesArgs
   kandangs?: boolean | UserCountOutputTypeCountKandangsArgs
+  treatmentsCreated?: boolean | UserCountOutputTypeCountTreatmentsCreatedArgs
+  treatmentsExecuted?: boolean | UserCountOutputTypeCountTreatmentsExecutedArgs
+  treatmentsCancelled?: boolean | UserCountOutputTypeCountTreatmentsCancelledArgs
+  treatmentFlocks?: boolean | UserCountOutputTypeCountTreatmentFlocksArgs
 }
 
 /**
@@ -619,6 +1052,34 @@ export type UserCountOutputTypeCountKandangsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.KandangUserWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTreatmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTreatmentsExecutedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentJadwalWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTreatmentsCancelledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentJadwalWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTreatmentFlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentJadwalFlockWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -630,6 +1091,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   kandangs?: boolean | Prisma.User$kandangsArgs<ExtArgs>
+  treatmentsCreated?: boolean | Prisma.User$treatmentsCreatedArgs<ExtArgs>
+  treatmentsExecuted?: boolean | Prisma.User$treatmentsExecutedArgs<ExtArgs>
+  treatmentsCancelled?: boolean | Prisma.User$treatmentsCancelledArgs<ExtArgs>
+  treatmentFlocks?: boolean | Prisma.User$treatmentFlocksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -649,6 +1114,10 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   kandangs?: boolean | Prisma.User$kandangsArgs<ExtArgs>
+  treatmentsCreated?: boolean | Prisma.User$treatmentsCreatedArgs<ExtArgs>
+  treatmentsExecuted?: boolean | Prisma.User$treatmentsExecutedArgs<ExtArgs>
+  treatmentsCancelled?: boolean | Prisma.User$treatmentsCancelledArgs<ExtArgs>
+  treatmentFlocks?: boolean | Prisma.User$treatmentFlocksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -657,6 +1126,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     roles: Prisma.$UserRolePayload<ExtArgs>[]
     kandangs: Prisma.$KandangUserPayload<ExtArgs>[]
+    treatmentsCreated: Prisma.$TreatmentPayload<ExtArgs>[]
+    treatmentsExecuted: Prisma.$TreatmentJadwalPayload<ExtArgs>[]
+    treatmentsCancelled: Prisma.$TreatmentJadwalPayload<ExtArgs>[]
+    treatmentFlocks: Prisma.$TreatmentJadwalFlockPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1008,6 +1481,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   roles<T extends Prisma.User$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   kandangs<T extends Prisma.User$kandangsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$kandangsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KandangUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  treatmentsCreated<T extends Prisma.User$treatmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$treatmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  treatmentsExecuted<T extends Prisma.User$treatmentsExecutedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$treatmentsExecutedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  treatmentsCancelled<T extends Prisma.User$treatmentsCancelledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$treatmentsCancelledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  treatmentFlocks<T extends Prisma.User$treatmentFlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$treatmentFlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalFlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1437,6 +1914,102 @@ export type User$kandangsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.KandangUserScalarFieldEnum | Prisma.KandangUserScalarFieldEnum[]
+}
+
+/**
+ * User.treatmentsCreated
+ */
+export type User$treatmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Treatment
+   */
+  select?: Prisma.TreatmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Treatment
+   */
+  omit?: Prisma.TreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentInclude<ExtArgs> | null
+  where?: Prisma.TreatmentWhereInput
+  orderBy?: Prisma.TreatmentOrderByWithRelationInput | Prisma.TreatmentOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentScalarFieldEnum | Prisma.TreatmentScalarFieldEnum[]
+}
+
+/**
+ * User.treatmentsExecuted
+ */
+export type User$treatmentsExecutedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TreatmentJadwal
+   */
+  select?: Prisma.TreatmentJadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TreatmentJadwal
+   */
+  omit?: Prisma.TreatmentJadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentJadwalInclude<ExtArgs> | null
+  where?: Prisma.TreatmentJadwalWhereInput
+  orderBy?: Prisma.TreatmentJadwalOrderByWithRelationInput | Prisma.TreatmentJadwalOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentJadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentJadwalScalarFieldEnum | Prisma.TreatmentJadwalScalarFieldEnum[]
+}
+
+/**
+ * User.treatmentsCancelled
+ */
+export type User$treatmentsCancelledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TreatmentJadwal
+   */
+  select?: Prisma.TreatmentJadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TreatmentJadwal
+   */
+  omit?: Prisma.TreatmentJadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentJadwalInclude<ExtArgs> | null
+  where?: Prisma.TreatmentJadwalWhereInput
+  orderBy?: Prisma.TreatmentJadwalOrderByWithRelationInput | Prisma.TreatmentJadwalOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentJadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentJadwalScalarFieldEnum | Prisma.TreatmentJadwalScalarFieldEnum[]
+}
+
+/**
+ * User.treatmentFlocks
+ */
+export type User$treatmentFlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TreatmentJadwalFlock
+   */
+  select?: Prisma.TreatmentJadwalFlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TreatmentJadwalFlock
+   */
+  omit?: Prisma.TreatmentJadwalFlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentJadwalFlockInclude<ExtArgs> | null
+  where?: Prisma.TreatmentJadwalFlockWhereInput
+  orderBy?: Prisma.TreatmentJadwalFlockOrderByWithRelationInput | Prisma.TreatmentJadwalFlockOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentJadwalFlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentJadwalFlockScalarFieldEnum | Prisma.TreatmentJadwalFlockScalarFieldEnum[]
 }
 
 /**

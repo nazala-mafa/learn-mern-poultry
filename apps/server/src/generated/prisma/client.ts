@@ -107,3 +107,18 @@ export type MetodeTreatment = Prisma.MetodeTreatmentModel
  * 
  */
 export type CustomerAyamAfkir = Prisma.CustomerAyamAfkirModel
+/**
+ * Model Treatment
+ * Header: the treatments of one kandang on one day.
+ */
+export type Treatment = Prisma.TreatmentModel
+/**
+ * Model TreatmentJadwal
+ * One scheduled task, with its execution and cancellation.
+ */
+export type TreatmentJadwal = Prisma.TreatmentJadwalModel
+/**
+ * Model TreatmentJadwalFlock
+ * 
+ */
+export type TreatmentJadwalFlock = Prisma.TreatmentJadwalFlockModel

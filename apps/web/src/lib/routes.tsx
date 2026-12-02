@@ -1,5 +1,5 @@
 import { useSyncExternalStore, type ReactNode } from "react";
-import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, InjectionIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon } from "@hugeicons/core-free-icons";
+import { DashboardSquare01Icon, WarehouseIcon, DnaIcon, Leaf01Icon, MedicineBottle01Icon, Calendar03Icon, InjectionIcon, UserGroupIcon, UserMultipleIcon, UserShield01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { KandangPage } from "@/pages/master-kandang/kandang";
 import { DashboardPage } from "@/pages/dashboard";
@@ -7,6 +7,7 @@ import { RolesPage } from "@/pages/roles";
 import { StrainsPage } from "@/pages/master-kandang/strains";
 import { CustomerAyamAfkirPage } from "@/pages/master-kandang/customer-ayam-afkir";
 import { JenisPakanPage, JenisTreatmentPage, MetodeTreatmentPage } from "@/pages/master-kandang/name-pages";
+import { TreatmentPage } from "@/pages/treatment";
 import { UsersPage } from "@/pages/users";
 import { subscribeHash } from "@/lib/table-query";
 
@@ -20,6 +21,12 @@ export const routes: [Route, ...Route[]] = [
     title: "Dashboard",
     icon: <HugeiconsIcon icon={DashboardSquare01Icon} strokeWidth={2} />,
     page: <DashboardPage />,
+  },
+  {
+    path: "#/treatment",
+    title: "Treatment",
+    icon: <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />,
+    page: <TreatmentPage />,
   },
   {
     path: "#/master-kandang/strains",

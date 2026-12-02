@@ -94,9 +94,37 @@ export type KandangListSummary = { total: number };
 
 export type Master = { id: number; nama: string; createdAt: string; updatedAt: string };
 
+export type JenisTreatment = Master & { warna: string };
+
 export type CustomerAyamAfkir = Master & {
   telepon: string | null;
   alamat: string | null;
   catatan: string | null;
   aktif: boolean;
+};
+
+/** One row of the treatment index: a kandang in a month (`YYYY-MM`). */
+export type TreatmentBulan = { kandangId: number; kandang: string; bulan: string; total: number; selesai: number };
+
+export type TreatmentInput = {
+  kandangId: number;
+  tanggal: string;
+  waktu: string;
+  jenisId: number;
+  metodeId: number;
+  merkOvk: string;
+  area: string | null;
+  dosis: string | null;
+  /** Empty means every flock. */
+  flockIds: number[];
+};
+
+export type Treatment = TreatmentInput & { id: number; jenis: string; jenisWarna: string; metode: string; /** `HH:mm` the task was done, or null. */
+  executedAt: string | null };
+
+export type TreatmentMonth = {
+  kandang: { id: number; nama: string };
+  bulan: string;
+  flocks: { id: number; nama: string }[];
+  items: Treatment[];
 };

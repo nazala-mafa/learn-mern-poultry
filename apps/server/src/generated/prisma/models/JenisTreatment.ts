@@ -37,6 +37,7 @@ export type JenisTreatmentSumAggregateOutputType = {
 export type JenisTreatmentMinAggregateOutputType = {
   id: number | null
   nama: string | null
+  warna: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +45,7 @@ export type JenisTreatmentMinAggregateOutputType = {
 export type JenisTreatmentMaxAggregateOutputType = {
   id: number | null
   nama: string | null
+  warna: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -51,6 +53,7 @@ export type JenisTreatmentMaxAggregateOutputType = {
 export type JenisTreatmentCountAggregateOutputType = {
   id: number
   nama: number
+  warna: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -68,6 +71,7 @@ export type JenisTreatmentSumAggregateInputType = {
 export type JenisTreatmentMinAggregateInputType = {
   id?: true
   nama?: true
+  warna?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -75,6 +79,7 @@ export type JenisTreatmentMinAggregateInputType = {
 export type JenisTreatmentMaxAggregateInputType = {
   id?: true
   nama?: true
+  warna?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +87,7 @@ export type JenisTreatmentMaxAggregateInputType = {
 export type JenisTreatmentCountAggregateInputType = {
   id?: true
   nama?: true
+  warna?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -176,6 +182,7 @@ export type JenisTreatmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type JenisTreatmentGroupByOutputType = {
   id: number
   nama: string
+  warna: string
   createdAt: Date
   updatedAt: Date
   _count: JenisTreatmentCountAggregateOutputType | null
@@ -206,15 +213,19 @@ export type JenisTreatmentWhereInput = {
   NOT?: Prisma.JenisTreatmentWhereInput | Prisma.JenisTreatmentWhereInput[]
   id?: Prisma.IntFilter<"JenisTreatment"> | number
   nama?: Prisma.StringFilter<"JenisTreatment"> | string
+  warna?: Prisma.StringFilter<"JenisTreatment"> | string
   createdAt?: Prisma.DateTimeFilter<"JenisTreatment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"JenisTreatment"> | Date | string
+  treatments?: Prisma.TreatmentJadwalListRelationFilter
 }
 
 export type JenisTreatmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  warna?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  treatments?: Prisma.TreatmentJadwalOrderByRelationAggregateInput
   _relevance?: Prisma.JenisTreatmentOrderByRelevanceInput
 }
 
@@ -224,13 +235,16 @@ export type JenisTreatmentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.JenisTreatmentWhereInput | Prisma.JenisTreatmentWhereInput[]
   OR?: Prisma.JenisTreatmentWhereInput[]
   NOT?: Prisma.JenisTreatmentWhereInput | Prisma.JenisTreatmentWhereInput[]
+  warna?: Prisma.StringFilter<"JenisTreatment"> | string
   createdAt?: Prisma.DateTimeFilter<"JenisTreatment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"JenisTreatment"> | Date | string
+  treatments?: Prisma.TreatmentJadwalListRelationFilter
 }, "id" | "nama">
 
 export type JenisTreatmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  warna?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.JenisTreatmentCountOrderByAggregateInput
@@ -246,45 +260,56 @@ export type JenisTreatmentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.JenisTreatmentScalarWhereWithAggregatesInput | Prisma.JenisTreatmentScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"JenisTreatment"> | number
   nama?: Prisma.StringWithAggregatesFilter<"JenisTreatment"> | string
+  warna?: Prisma.StringWithAggregatesFilter<"JenisTreatment"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"JenisTreatment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"JenisTreatment"> | Date | string
 }
 
 export type JenisTreatmentCreateInput = {
   nama: string
+  warna?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  treatments?: Prisma.TreatmentJadwalCreateNestedManyWithoutJenisInput
 }
 
 export type JenisTreatmentUncheckedCreateInput = {
   id?: number
   nama: string
+  warna?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  treatments?: Prisma.TreatmentJadwalUncheckedCreateNestedManyWithoutJenisInput
 }
 
 export type JenisTreatmentUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
+  warna?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  treatments?: Prisma.TreatmentJadwalUpdateManyWithoutJenisNestedInput
 }
 
 export type JenisTreatmentUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nama?: Prisma.StringFieldUpdateOperationsInput | string
+  warna?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  treatments?: Prisma.TreatmentJadwalUncheckedUpdateManyWithoutJenisNestedInput
 }
 
 export type JenisTreatmentCreateManyInput = {
   id?: number
   nama: string
+  warna?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type JenisTreatmentUpdateManyMutationInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
+  warna?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -292,6 +317,7 @@ export type JenisTreatmentUpdateManyMutationInput = {
 export type JenisTreatmentUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nama?: Prisma.StringFieldUpdateOperationsInput | string
+  warna?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -305,6 +331,7 @@ export type JenisTreatmentOrderByRelevanceInput = {
 export type JenisTreatmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  warna?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -316,6 +343,7 @@ export type JenisTreatmentAvgOrderByAggregateInput = {
 export type JenisTreatmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  warna?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -323,6 +351,7 @@ export type JenisTreatmentMaxOrderByAggregateInput = {
 export type JenisTreatmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  warna?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -331,13 +360,110 @@ export type JenisTreatmentSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
+export type JenisTreatmentScalarRelationFilter = {
+  is?: Prisma.JenisTreatmentWhereInput
+  isNot?: Prisma.JenisTreatmentWhereInput
+}
+
+export type JenisTreatmentCreateNestedOneWithoutTreatmentsInput = {
+  create?: Prisma.XOR<Prisma.JenisTreatmentCreateWithoutTreatmentsInput, Prisma.JenisTreatmentUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.JenisTreatmentCreateOrConnectWithoutTreatmentsInput
+  connect?: Prisma.JenisTreatmentWhereUniqueInput
+}
+
+export type JenisTreatmentUpdateOneRequiredWithoutTreatmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.JenisTreatmentCreateWithoutTreatmentsInput, Prisma.JenisTreatmentUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.JenisTreatmentCreateOrConnectWithoutTreatmentsInput
+  upsert?: Prisma.JenisTreatmentUpsertWithoutTreatmentsInput
+  connect?: Prisma.JenisTreatmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JenisTreatmentUpdateToOneWithWhereWithoutTreatmentsInput, Prisma.JenisTreatmentUpdateWithoutTreatmentsInput>, Prisma.JenisTreatmentUncheckedUpdateWithoutTreatmentsInput>
+}
+
+export type JenisTreatmentCreateWithoutTreatmentsInput = {
+  nama: string
+  warna?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JenisTreatmentUncheckedCreateWithoutTreatmentsInput = {
+  id?: number
+  nama: string
+  warna?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JenisTreatmentCreateOrConnectWithoutTreatmentsInput = {
+  where: Prisma.JenisTreatmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.JenisTreatmentCreateWithoutTreatmentsInput, Prisma.JenisTreatmentUncheckedCreateWithoutTreatmentsInput>
+}
+
+export type JenisTreatmentUpsertWithoutTreatmentsInput = {
+  update: Prisma.XOR<Prisma.JenisTreatmentUpdateWithoutTreatmentsInput, Prisma.JenisTreatmentUncheckedUpdateWithoutTreatmentsInput>
+  create: Prisma.XOR<Prisma.JenisTreatmentCreateWithoutTreatmentsInput, Prisma.JenisTreatmentUncheckedCreateWithoutTreatmentsInput>
+  where?: Prisma.JenisTreatmentWhereInput
+}
+
+export type JenisTreatmentUpdateToOneWithWhereWithoutTreatmentsInput = {
+  where?: Prisma.JenisTreatmentWhereInput
+  data: Prisma.XOR<Prisma.JenisTreatmentUpdateWithoutTreatmentsInput, Prisma.JenisTreatmentUncheckedUpdateWithoutTreatmentsInput>
+}
+
+export type JenisTreatmentUpdateWithoutTreatmentsInput = {
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  warna?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JenisTreatmentUncheckedUpdateWithoutTreatmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  warna?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type JenisTreatmentCountOutputType
+ */
+
+export type JenisTreatmentCountOutputType = {
+  treatments: number
+}
+
+export type JenisTreatmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  treatments?: boolean | JenisTreatmentCountOutputTypeCountTreatmentsArgs
+}
+
+/**
+ * JenisTreatmentCountOutputType without action
+ */
+export type JenisTreatmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JenisTreatmentCountOutputType
+   */
+  select?: Prisma.JenisTreatmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * JenisTreatmentCountOutputType without action
+ */
+export type JenisTreatmentCountOutputTypeCountTreatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentJadwalWhereInput
+}
 
 
 export type JenisTreatmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nama?: boolean
+  warna?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  treatments?: boolean | Prisma.JenisTreatment$treatmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.JenisTreatmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jenisTreatment"]>
 
 
@@ -345,18 +471,29 @@ export type JenisTreatmentSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type JenisTreatmentSelectScalar = {
   id?: boolean
   nama?: boolean
+  warna?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type JenisTreatmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama" | "createdAt" | "updatedAt", ExtArgs["result"]["jenisTreatment"]>
+export type JenisTreatmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama" | "warna" | "createdAt" | "updatedAt", ExtArgs["result"]["jenisTreatment"]>
+export type JenisTreatmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  treatments?: boolean | Prisma.JenisTreatment$treatmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.JenisTreatmentCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $JenisTreatmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "JenisTreatment"
-  objects: {}
+  objects: {
+    treatments: Prisma.$TreatmentJadwalPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nama: string
+    /**
+     * `#rrggbb`, used as the background of its tasks in the treatment calendar.
+     */
+    warna: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["jenisTreatment"]>
@@ -699,6 +836,7 @@ readonly fields: JenisTreatmentFieldRefs;
  */
 export interface Prisma__JenisTreatmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  treatments<T extends Prisma.JenisTreatment$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JenisTreatment$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentJadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -730,6 +868,7 @@ export interface Prisma__JenisTreatmentClient<T, Null = never, ExtArgs extends r
 export interface JenisTreatmentFieldRefs {
   readonly id: Prisma.FieldRef<"JenisTreatment", 'Int'>
   readonly nama: Prisma.FieldRef<"JenisTreatment", 'String'>
+  readonly warna: Prisma.FieldRef<"JenisTreatment", 'String'>
   readonly createdAt: Prisma.FieldRef<"JenisTreatment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"JenisTreatment", 'DateTime'>
 }
@@ -749,6 +888,10 @@ export type JenisTreatmentFindUniqueArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
+  /**
    * Filter, which JenisTreatment to fetch.
    */
   where: Prisma.JenisTreatmentWhereUniqueInput
@@ -767,6 +910,10 @@ export type JenisTreatmentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Ex
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
+  /**
    * Filter, which JenisTreatment to fetch.
    */
   where: Prisma.JenisTreatmentWhereUniqueInput
@@ -784,6 +931,10 @@ export type JenisTreatmentFindFirstArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the JenisTreatment
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
   /**
    * Filter, which JenisTreatment to fetch.
    */
@@ -833,6 +984,10 @@ export type JenisTreatmentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ext
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
+  /**
    * Filter, which JenisTreatment to fetch.
    */
   where?: Prisma.JenisTreatmentWhereInput
@@ -880,6 +1035,10 @@ export type JenisTreatmentFindManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the JenisTreatment
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
   /**
    * Filter, which JenisTreatments to fetch.
    */
@@ -929,6 +1088,10 @@ export type JenisTreatmentCreateArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
+  /**
    * The data needed to create a JenisTreatment.
    */
   data: Prisma.XOR<Prisma.JenisTreatmentCreateInput, Prisma.JenisTreatmentUncheckedCreateInput>
@@ -957,6 +1120,10 @@ export type JenisTreatmentUpdateArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the JenisTreatment
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
   /**
    * The data needed to update a JenisTreatment.
    */
@@ -998,6 +1165,10 @@ export type JenisTreatmentUpsertArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
+  /**
    * The filter to search for the JenisTreatment to update in case it exists.
    */
   where: Prisma.JenisTreatmentWhereUniqueInput
@@ -1024,6 +1195,10 @@ export type JenisTreatmentDeleteArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
+  /**
    * Filter which JenisTreatment to delete.
    */
   where: Prisma.JenisTreatmentWhereUniqueInput
@@ -1044,6 +1219,30 @@ export type JenisTreatmentDeleteManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * JenisTreatment.treatments
+ */
+export type JenisTreatment$treatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TreatmentJadwal
+   */
+  select?: Prisma.TreatmentJadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TreatmentJadwal
+   */
+  omit?: Prisma.TreatmentJadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentJadwalInclude<ExtArgs> | null
+  where?: Prisma.TreatmentJadwalWhereInput
+  orderBy?: Prisma.TreatmentJadwalOrderByWithRelationInput | Prisma.TreatmentJadwalOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentJadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentJadwalScalarFieldEnum | Prisma.TreatmentJadwalScalarFieldEnum[]
+}
+
+/**
  * JenisTreatment without action
  */
 export type JenisTreatmentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1055,4 +1254,8 @@ export type JenisTreatmentDefaultArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the JenisTreatment
    */
   omit?: Prisma.JenisTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JenisTreatmentInclude<ExtArgs> | null
 }

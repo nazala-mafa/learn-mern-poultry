@@ -106,6 +106,7 @@ Run `make help` for the full list.
 | `make db-migrate name=xxx` | Create/apply a migration |
 | `make db-deploy` | Apply migrations (production) |
 | `make db-seed` | Sync static roles & permissions to DB |
+| `pnpm --filter server db:import-treatments` | Copy the treatment history from the SPMS database (safe to re-run) |
 | `make db-reset` | Reset the database (deletes all data) |
 | `make db-studio` | Prisma Studio |
 | `make clean` | Remove node_modules, dist, generated |
@@ -136,6 +137,11 @@ Run `make help` for the full list.
 | GET, POST | `/api/master-kandang/jenis-pakan`, `/api/master-kandang/jenis-treatment`, `/api/master-kandang/metode-treatment` | List / create master data `{ nama }` |
 | GET, POST | `/api/master-kandang/customer-ayam-afkir?aktif=` | List / create `{ nama, telepon?, alamat?, catatan?, aktif? }` |
 | PATCH, DELETE | the four master data paths above + `/:id` | Update / delete |
+| GET | `/api/treatments?page=&perPage=&search=&sort=&order=&kandangId=` | Months that have treatments, per kandang |
+| GET | `/api/treatments/calendar/:kandangId/:bulan` | Treatments of a kandang in one month (`YYYY-MM`) |
+| POST | `/api/treatments` | Create a treatment task |
+| PATCH, DELETE | `/api/treatments/:id` | Replace / delete a task |
+| PATCH | `/api/treatments/:id/status` | Mark done or not done `{ selesai }` |
 | GET | `/api/docs` | Swagger UI (interactive API docs and "Try it out") |
 | GET | `/api/docs.json` | Raw OpenAPI 3.1 spec |
 

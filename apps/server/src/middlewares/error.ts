@@ -21,6 +21,10 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
       res.status(404).json({ message: "Record not found" });
       return;
     }
+    if (err.code === "P2003") {
+      res.status(409).json({ message: "This record is still in use" });
+      return;
+    }
     if (err.code === "P2002") {
       res.status(409).json({ message: "A record with this value already exists" });
       return;

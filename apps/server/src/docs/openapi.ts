@@ -29,12 +29,25 @@ import {
   customerListQuerySchema,
   customerListSummarySchema,
   customerSchema,
+  jenisTreatmentInputSchema,
+  jenisTreatmentSchema,
   masterIdParamSchema,
   masterInputSchema,
   masterListQuerySchema,
   masterListSummarySchema,
   masterSchema,
 } from "../schemas/master-kandang/master.js";
+import {
+  treatmentBulanSchema,
+  treatmentInputSchema,
+  treatmentListQuerySchema,
+  treatmentListSummarySchema,
+  treatmentMonthParamSchema,
+  treatmentMonthSchema,
+  treatmentSchema,
+  treatmentStatusSchema,
+  treatmentIdParamSchema,
+} from "../schemas/treatment.js";
 import { uploadSchema } from "../schemas/upload.js";
 import {
   permissionCodeSchema,
@@ -302,7 +315,7 @@ kandangPath("delete", "/master-kandang/kandang/{id}/flocks/{flockId}/pipas/{pipa
 
 for (const [path, menu, label, item, input, query, summary] of [
   ["/master-kandang/jenis-pakan", "Jenis Pakan", "jenis pakan", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
-  ["/master-kandang/jenis-treatment", "Jenis Treatment", "jenis treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
+  ["/master-kandang/jenis-treatment", "Jenis Treatment", "jenis treatment", jenisTreatmentSchema, jenisTreatmentInputSchema, masterListQuerySchema, masterListSummarySchema],
   ["/master-kandang/metode-treatment", "Metode Treatment", "metode treatment", masterSchema, masterInputSchema, masterListQuerySchema, masterListSummarySchema],
   ["/master-kandang/customer-ayam-afkir", "Customer Ayam Afkir", "customer ayam afkir", customerSchema, customerInputSchema, customerListQuerySchema, customerListSummarySchema],
 ] as const) {
@@ -327,6 +340,24 @@ for (const [path, menu, label, item, input, query, summary] of [
     method: "delete", path: `${path}/{id}`, tags, summary: `Delete ${label}`,
     request: { params: masterIdParamSchema },
     responses: { 204: { description: "Deleted" }, 404: missing },
+  });
+}
+
+for (const [method, path, summary, request, status, schema] of [
+  ["get", "/treatments", "List months that have treatments, per kandang", { query: treatmentListQuerySchema }, 200, listResponseSchema(treatmentBulanSchema, treatmentListSummarySchema)],
+  ["get", "/treatments/calendar/{kandangId}/{bulan}", "Treatments of a kandang in one month", { params: treatmentMonthParamSchema }, 200, treatmentMonthSchema],
+  ["post", "/treatments", "Create a treatment", { body: body(treatmentInputSchema) }, 201, treatmentSchema],
+  ["patch", "/treatments/{id}", "Replace a treatment", { params: treatmentIdParamSchema, body: body(treatmentInputSchema) }, 200, treatmentSchema],
+  ["patch", "/treatments/{id}/status", "Mark a treatment done or not done", { params: treatmentIdParamSchema, body: body(treatmentStatusSchema) }, 200, treatmentSchema],
+  ["delete", "/treatments/{id}", "Delete a treatment", { params: treatmentIdParamSchema }, 204, undefined],
+] as const) {
+  registry.registerPath({
+    method, path, tags: ["Treatment"], summary, request,
+    responses: {
+      [status]: schema ? json(schema, "Success") : { description: "Success" },
+      400: json(errorSchema, "Validation error"),
+      404: json(errorSchema, "Not found"),
+    },
   });
 }
 

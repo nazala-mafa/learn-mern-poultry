@@ -20,6 +20,14 @@ export const masterListQuerySchema = listQuerySchema.extend({
 
 export const masterListSummarySchema = z.object({ total: z.int() }).meta({ id: "MasterListSummary" });
 
+export const jenisTreatmentInputSchema = masterInputSchema
+  .extend({
+    warna: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Warna harus berformat #rrggbb").optional().meta({ example: "#22c55e" }),
+  })
+  .meta({ id: "JenisTreatmentInput" });
+
+export const jenisTreatmentSchema = masterSchema.extend({ warna: z.string() }).meta({ id: "JenisTreatment" });
+
 export const customerInputSchema = z
   .object({
     nama: nama.meta({ example: "UD Sumber Rejeki" }),

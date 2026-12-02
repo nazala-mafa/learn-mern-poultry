@@ -45,6 +45,12 @@ export const PERMISSIONS = {
   MASTER_CREATE: { id: 41, code: "master.create", name: "Create master data", group: "Master Data" },
   MASTER_UPDATE: { id: 42, code: "master.update", name: "Update master data", group: "Master Data" },
   MASTER_DELETE: { id: 43, code: "master.delete", name: "Delete master data", group: "Master Data" },
+
+  // Treatment schedule and execution
+  TREATMENT_READ: { id: 50, code: "treatment.read", name: "View treatments", group: "Treatment" },
+  TREATMENT_CREATE: { id: 51, code: "treatment.create", name: "Create treatments", group: "Treatment" },
+  TREATMENT_UPDATE: { id: 52, code: "treatment.update", name: "Update treatments", group: "Treatment" },
+  TREATMENT_DELETE: { id: 53, code: "treatment.delete", name: "Delete treatments", group: "Treatment" },
 } as const satisfies Record<string, PermissionDef>;
 
 export type PermissionKey = keyof typeof PERMISSIONS;

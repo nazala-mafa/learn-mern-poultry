@@ -63,7 +63,10 @@ export const ModelName = {
   JenisPakan: 'JenisPakan',
   JenisTreatment: 'JenisTreatment',
   MetodeTreatment: 'MetodeTreatment',
-  CustomerAyamAfkir: 'CustomerAyamAfkir'
+  CustomerAyamAfkir: 'CustomerAyamAfkir',
+  Treatment: 'Treatment',
+  TreatmentJadwal: 'TreatmentJadwal',
+  TreatmentJadwalFlock: 'TreatmentJadwalFlock'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -184,6 +187,7 @@ export type JenisPakanScalarFieldEnum = (typeof JenisPakanScalarFieldEnum)[keyof
 export const JenisTreatmentScalarFieldEnum = {
   id: 'id',
   nama: 'nama',
+  warna: 'warna',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -213,6 +217,52 @@ export const CustomerAyamAfkirScalarFieldEnum = {
 } as const
 
 export type CustomerAyamAfkirScalarFieldEnum = (typeof CustomerAyamAfkirScalarFieldEnum)[keyof typeof CustomerAyamAfkirScalarFieldEnum]
+
+
+export const TreatmentScalarFieldEnum = {
+  id: 'id',
+  kandangId: 'kandangId',
+  tanggal: 'tanggal',
+  userCreatorId: 'userCreatorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentScalarFieldEnum = (typeof TreatmentScalarFieldEnum)[keyof typeof TreatmentScalarFieldEnum]
+
+
+export const TreatmentJadwalScalarFieldEnum = {
+  id: 'id',
+  treatmentId: 'treatmentId',
+  jenisTreatmentId: 'jenisTreatmentId',
+  metodeTreatmentId: 'metodeTreatmentId',
+  merkOvk: 'merkOvk',
+  area: 'area',
+  dosis: 'dosis',
+  waktu: 'waktu',
+  executedAt: 'executedAt',
+  executedById: 'executedById',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  alasanBatal: 'alasanBatal',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentJadwalScalarFieldEnum = (typeof TreatmentJadwalScalarFieldEnum)[keyof typeof TreatmentJadwalScalarFieldEnum]
+
+
+export const TreatmentJadwalFlockScalarFieldEnum = {
+  id: 'id',
+  treatmentJadwalId: 'treatmentJadwalId',
+  flockId: 'flockId',
+  executedAt: 'executedAt',
+  executedById: 'executedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentJadwalFlockScalarFieldEnum = (typeof TreatmentJadwalFlockScalarFieldEnum)[keyof typeof TreatmentJadwalFlockScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -289,7 +339,8 @@ export type JenisPakanOrderByRelevanceFieldEnum = (typeof JenisPakanOrderByRelev
 
 
 export const JenisTreatmentOrderByRelevanceFieldEnum = {
-  nama: 'nama'
+  nama: 'nama',
+  warna: 'warna'
 } as const
 
 export type JenisTreatmentOrderByRelevanceFieldEnum = (typeof JenisTreatmentOrderByRelevanceFieldEnum)[keyof typeof JenisTreatmentOrderByRelevanceFieldEnum]
@@ -310,4 +361,14 @@ export const CustomerAyamAfkirOrderByRelevanceFieldEnum = {
 } as const
 
 export type CustomerAyamAfkirOrderByRelevanceFieldEnum = (typeof CustomerAyamAfkirOrderByRelevanceFieldEnum)[keyof typeof CustomerAyamAfkirOrderByRelevanceFieldEnum]
+
+
+export const TreatmentJadwalOrderByRelevanceFieldEnum = {
+  merkOvk: 'merkOvk',
+  area: 'area',
+  dosis: 'dosis',
+  alasanBatal: 'alasanBatal'
+} as const
+
+export type TreatmentJadwalOrderByRelevanceFieldEnum = (typeof TreatmentJadwalOrderByRelevanceFieldEnum)[keyof typeof TreatmentJadwalOrderByRelevanceFieldEnum]
 
