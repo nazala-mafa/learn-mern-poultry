@@ -68,3 +68,22 @@ export const kandangListQuerySchema = listQuerySchema.extend({
 });
 
 export const kandangListSummarySchema = z.object({ total: z.int() }).meta({ id: "KandangListSummary" });
+
+const total = z.int().min(0);
+
+export const kandangDeleteImpactSchema = z
+  .object({
+    flock: total,
+    pipa: total,
+    anakKandang: total.meta({ description: "Assignments only, the user accounts stay" }),
+    treatment: total,
+    pemberianPakan: total,
+    produksiTelur: total,
+    pengadaan: total,
+    berkas: total,
+    populasi: total.meta({ description: "Days with a record" }),
+    afkir: total,
+    karantina: total,
+    sampling: total,
+  })
+  .meta({ id: "KandangDeleteImpact" });

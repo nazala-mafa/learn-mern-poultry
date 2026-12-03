@@ -20,6 +20,8 @@ type FormModalProps = {
   onSubmit: () => void;
   /** Disables the buttons and blocks closing while saving. */
   isPending?: boolean;
+  /** Blocks submitting, e.g. while something the user must see is still loading. */
+  submitDisabled?: boolean;
   submitLabel?: string;
   pendingLabel?: string;
   submitVariant?: "default" | "destructive";
@@ -35,6 +37,7 @@ export function FormModal({
   description,
   onSubmit,
   isPending = false,
+  submitDisabled = false,
   submitLabel = t.common.save,
   pendingLabel = t.common.saving,
   submitVariant = "default",
@@ -65,7 +68,7 @@ export function FormModal({
             <Button type="button" variant="outline" disabled={isPending} onClick={() => handleOpenChange(false)}>
               {t.common.cancel}
             </Button>
-            <Button type="submit" variant={submitVariant} disabled={isPending}>
+            <Button type="submit" variant={submitVariant} disabled={isPending || submitDisabled}>
               {isPending ? pendingLabel : submitLabel}
             </Button>
           </DialogFooter>

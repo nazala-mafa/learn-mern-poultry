@@ -39,7 +39,7 @@ export const PERMISSIONS = {
   KANDANG_READ: { id: 30, code: "kandang.read", name: "View kandang", group: "Kandang" },
   KANDANG_CREATE: { id: 31, code: "kandang.create", name: "Create kandang", group: "Kandang" },
   KANDANG_UPDATE: { id: 32, code: "kandang.update", name: "Update kandang", group: "Kandang" },
-  KANDANG_DELETE: { id: 33, code: "kandang.delete", name: "Delete pipa", group: "Kandang" },
+  KANDANG_DELETE: { id: 33, code: "kandang.delete", name: "Delete kandang & pipa", group: "Kandang" },
 
   // Master data: jenis pakan, jenis & metode treatment, customer ayam afkir
   MASTER_READ: { id: 40, code: "master.read", name: "View master data", group: "Master Data" },

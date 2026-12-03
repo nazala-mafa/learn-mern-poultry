@@ -2,6 +2,7 @@ import { requirePermission } from "../../middlewares/auth.js";
 import { Router } from "express";
 import { prisma } from "../../lib/prisma.js";
 import { generateFlocks } from "../../lib/generate-flocks.js";
+import { deleteKandang, kandangDeleteImpact } from "../../lib/delete-kandang.js";
 import { toListResponse, toPageArgs } from "../../lib/list.js";
 import { strainsById } from "../../lib/spms-strains.js";
 import {
@@ -123,6 +124,16 @@ kandangRouter.patch("/:id", requirePermission("kandang.update"), async (req, res
     include,
   });
   res.json(await toKandangDetailDto(kandang));
+});
+
+// Delete, with every record of the kandang. The impact is what the confirmation shows.
+kandangRouter.get("/:id/delete-impact", requirePermission("kandang.delete"), async (req, res) => {
+  res.json(await kandangDeleteImpact(idParamSchema.parse(req.params).id));
+});
+
+kandangRouter.delete("/:id", requirePermission("kandang.delete"), async (req, res) => {
+  await deleteKandang(idParamSchema.parse(req.params).id);
+  res.status(204).end();
 });
 
 // Flocks. Every `where` includes the parent ids so a child of another kandang is a 404.

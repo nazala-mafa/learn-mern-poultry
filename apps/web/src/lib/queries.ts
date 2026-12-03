@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type DashboardKandang, type TelurDetail, type SamplingDetail, type SamplingDraft, type SamplingRow, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Auth, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
+import { api, type DashboardKandang, type TelurDetail, type SamplingDetail, type SamplingDraft, type SamplingRow, type TelurDraft, type TelurRow, type FlockDetail, type Kandang, type KandangDeleteImpact, type KandangDetail, type KandangListSummary, type PakanDetail, type PakanDraft, type PakanRow, type ListResponse, type Permission, type Role, type RoleListSummary, type Auth, type Strain, type StrainMetric, type TreatmentBulan, type TreatmentMonth, type User, type UserSummary } from "@/lib/api";
 
 /** The logged in account; `null` when logged out. */
 export const useAuth = () =>
@@ -61,6 +61,14 @@ export const useKandang = (id: number) =>
   useQuery({
     queryKey: ["kandang", id],
     queryFn: async () => (await api.get<KandangDetail>(`/master-kandang/kandang/${id}`)).data,
+  });
+
+// Outside the "kandang" key so a deleted kandang is not refetched, and never cached: the counts must be current.
+export const useKandangDeleteImpact = (id: number) =>
+  useQuery({
+    queryKey: ["kandang-delete-impact", id],
+    queryFn: async () => (await api.get<KandangDeleteImpact>(`/master-kandang/kandang/${id}/delete-impact`)).data,
+    gcTime: 0,
   });
 
 export const useFlock = (kandangId: number, flockId: number) =>

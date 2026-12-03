@@ -1,6 +1,6 @@
 import { useCan } from "@/lib/permissions";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Add01Icon, PencilEdit02Icon, ViewIcon } from "@hugeicons/core-free-icons";
+import { Add01Icon, Delete02Icon, PencilEdit02Icon, ViewIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Kandang } from "@/lib/api";
 import { useKandangList, useStrains } from "@/lib/queries";
@@ -8,6 +8,7 @@ import { toParams, useClampPage, useTableQuery } from "@/lib/table-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/data-table";
+import { DeleteKandang } from "./delete-kandang";
 import { KandangForm } from "./kandang-form";
 import { formatNumber, useModal } from "./shared";
 import { t } from "@/lib/i18n";
@@ -20,6 +21,7 @@ export function KandangListPage() {
   const kandang = useKandangList({ ...toParams(query), page: query.page, perPage: query.perPage });
   const strains = useStrains();
   const form = useModal<Kandang>();
+  const remove = useModal<Kandang>();
 
   useClampPage(kandang.isPlaceholderData ? undefined : kandang.data?.meta.totalPages, query.page, setQuery);
 
@@ -76,11 +78,15 @@ export function KandangListPage() {
               {can("kandang.update") && <Button size="icon-sm" variant="ghost" aria-label={t.common.editName(k.nama)} title={t.common.edit} onClick={() => form.open(k)}>
                 <HugeiconsIcon icon={PencilEdit02Icon} strokeWidth={2} />
               </Button>}
+              {can("kandang.delete") && <Button size="icon-sm" variant="destructive" aria-label={t.common.deleteName(k.nama)} title={t.common.delete} onClick={() => remove.open(k)}>
+                <HugeiconsIcon icon={Delete02Icon} strokeWidth={2} />
+              </Button>}
             </>
           )}
         />
       </CardContent>
       {form.state && <KandangForm kandang={form.state.item} onClose={form.close} />}
+      {remove.state?.item && <DeleteKandang kandang={remove.state.item} onClose={remove.close} />}
     </Card>
   );
 }

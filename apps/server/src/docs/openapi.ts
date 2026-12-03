@@ -15,6 +15,7 @@ import {
   flockInputSchema,
   flockParamSchema,
   idParamSchema,
+  kandangDeleteImpactSchema,
   kandangDetailSchema,
   kandangListQuerySchema,
   kandangListSummarySchema,
@@ -366,6 +367,9 @@ kandangPath("post", "/master-kandang/kandang", "Create a kandang, optionally gen
 kandangPath("get", "/master-kandang/kandang/{id}", "Get a kandang with its flocks", { params: idParamSchema }, 200, kandangDetailSchema);
 kandangPath("patch", "/master-kandang/kandang/{id}", "Update a kandang",
   { params: idParamSchema, body: body(updateKandangSchema) }, 200, kandangDetailSchema);
+kandangPath("get", "/master-kandang/kandang/{id}/delete-impact", "Count the records that deleting a kandang removes",
+  { params: idParamSchema }, 200, kandangDeleteImpactSchema);
+kandangPath("delete", "/master-kandang/kandang/{id}", "Delete a kandang and all of its records", { params: idParamSchema }, 204);
 kandangPath("post", "/master-kandang/kandang/{id}/flocks", "Add a flock",
   { params: idParamSchema, body: body(flockInputSchema) }, 201);
 kandangPath("get", "/master-kandang/kandang/{id}/flocks/{flockId}", "Get a flock with its pipa",

@@ -93,6 +93,13 @@ export type Kandang = {
 
 export type KandangDetail = Kandang & { flocks: { id: number; nama: string }[] };
 
+/** Records removed together with a kandang. */
+export type KandangDeleteImpact = Record<
+  | "flock" | "pipa" | "anakKandang" | "treatment" | "pemberianPakan" | "produksiTelur"
+  | "pengadaan" | "berkas" | "populasi" | "afkir" | "karantina" | "sampling",
+  number
+>;
+
 export type Pipa = { id: number; nama: string; kapasitas: number };
 
 export type FlockDetail = { id: number; nama: string; kandang: Kandang; pipas: Pipa[] };

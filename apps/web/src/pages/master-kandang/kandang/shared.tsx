@@ -20,6 +20,7 @@ export function SaveModal({
   save,
   successMessage,
   destructive,
+  submitDisabled,
   queryKey = "kandang",
   children,
 }: {
@@ -29,6 +30,7 @@ export function SaveModal({
   save: () => Promise<unknown>;
   successMessage: string;
   destructive?: boolean;
+  submitDisabled?: boolean;
   queryKey?: string;
   children?: ReactNode;
 }) {
@@ -51,6 +53,7 @@ export function SaveModal({
       description={description}
       onSubmit={() => mutation.mutate()}
       isPending={mutation.isPending}
+      submitDisabled={submitDisabled}
       submitLabel={destructive ? t.common.delete : t.common.save}
       pendingLabel={destructive ? t.common.deleting : t.common.saving}
       submitVariant={destructive ? "destructive" : "default"}
