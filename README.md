@@ -84,6 +84,7 @@ Run them in this order.
 
 - **Create the users before importing.** History is linked to users by email. Unmatched records are left without a user, and re-running the import does not fill them in, because existing records are skipped.
 - `create-admin` asks for the email and password. Running it again for the same email resets the password.
+- To reset any user's password, run `pnpm user:reset-password user@example.com`. It asks for the new password twice and leaves the roles alone. In production: `docker exec -it mern-poultry node dist/db/reset-password.js user@example.com`.
 - `make import` runs `treatments`, `pakan`, `telur`, `populasi`, `sampling`. Run a single one with, for example, `make import-pakan`.
 - The SPMS database (`SPMS_DATABASE_NAME`) must be on the same database server and readable by `DATABASE_USER`. It is only read. Uploaded files are not copied.
 - Back up the application database before importing in production.

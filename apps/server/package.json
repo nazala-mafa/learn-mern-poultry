@@ -14,6 +14,7 @@
     "prisma:studio": "prisma studio",
     "db:seed": "tsx --env-file=.env src/db/seed.ts",
     "db:create-admin": "tsx --env-file=.env src/db/create-admin.ts",
+    "db:reset-password": "tsx --env-file=.env src/db/reset-password.ts",
     "db:import-treatments": "tsx --env-file=.env src/db/import-spms-treatments.ts",
     "db:import-pakan": "tsx --env-file=.env src/db/import-spms-pakan.ts",
     "db:import-telur": "tsx --env-file=.env src/db/import-spms-telur.ts",
